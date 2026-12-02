@@ -78,20 +78,22 @@ h1 .en { font-size: 17px; font-weight: 500; color: var(--sub); letter-spacing: 0
 .lead { margin: 32px 0 0; font-size: 17px; }
 .cta { display: flex; flex-direction: column; gap: 14px; margin: 32px 0 0; }
 .cta .btn { width: 100%; border-radius: 10px; }
-/* 쓰레드 한 줄 상자: 아이디를 누르면 프로필, 팔로우는 팔로우 확인 창 */
-.th-box { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-radius: 14px; }
-.th-id { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: var(--ink); text-decoration: none; }
-.th-id b { font-size: 15px; }
-.th-id:hover b { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.th-av { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #000; color: #fff; flex: none; }
-.th-av svg { width: 17px; height: 17px; }
-.th-follow { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 8px; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; flex: none; transition: background .15s, color .15s; }
-.th-follow:hover { background: var(--ink); color: #fff; }
-/* 나머지 채널: 작은 알약 모양 버튼 */
-.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+/* SNS: 작은 알약 모양 버튼, 스레드만 검은 버튼 */
+.pills { display: flex; flex-wrap: nowrap; gap: 6px; }
 .pills a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
 .pills a:hover { background: var(--tint); color: var(--accent); }
 .pills .ico { width: 14px; height: 14px; flex: none; }
+.pills a { justify-content: center; }
+/* 아이폰: 스레드가 남는 폭을 채워 메일 버튼과 양 끝을 맞춘다 */
+.pills a.pill-th { flex: 1; background: #000; border-color: #000; color: #fff; font-weight: 700; }
+.pills a.pill-th:hover { background: #222; color: #fff; }
+/* PC: 메일 버튼과 SNS를 한 줄로, 메일 버튼이 남는 폭을 채워 본문 폭에 맞춘다 */
+@media (min-width: 721px) {
+  .cta { flex-direction: row; align-items: center; gap: 10px; }
+  .cta .btn { flex: 1; width: auto; min-width: 0; height: 40px; padding: 0 20px; }
+  .cta .pills { flex: none; }
+  .pills a.pill-th { flex: none; padding: 0 16px; }
+}
 
 .page-head { padding-top: 64px; padding-bottom: 8px; }
 .page-head h1 { font-size: 32px; }
