@@ -88,6 +88,7 @@ button { cursor: pointer; border: 0; background: none; }
 .m1 { background: var(--gold); color: #3a2c00; }
 .m2 { background: var(--silver); }
 .m3 { background: var(--bronze); }
+.mx { background: var(--fill); color: var(--label2); }
 
 @keyframes shake {
   10%, 90% { transform: translateX(-2px); }

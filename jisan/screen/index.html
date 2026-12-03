@@ -10,9 +10,8 @@
 <style>
   /* 16:9 프로젝터 기준. 글자 크기는 화면 높이(vh)에 맞춰 커집니다. */
   html, body { height: 100%; overflow: hidden; }
-  body { cursor: default; }
-  .stage { height: 100vh; display: flex; flex-direction: column; padding: 5vh 6vw; }
-  .top { display: flex; justify-content: space-between; align-items: center; color: var(--label2); font-size: 2.6vh; font-weight: 600; }
+  .stage { height: 100vh; display: flex; flex-direction: column; padding: 4vh 4vw; }
+  .top { display: flex; justify-content: space-between; align-items: center; color: var(--label2); font-size: 2.4vh; font-weight: 600; height: 4vh; }
   .dot { display: inline-block; width: 1.1vh; height: 1.1vh; border-radius: 50%; background: var(--green); margin-right: 1vh; vertical-align: 0.25vh; }
   .dot.off { background: var(--orange); }
 
@@ -27,26 +26,50 @@
   .count b { font-size: 6vh; font-weight: 800; font-variant-numeric: tabular-nums; }
   .count span { font-size: 2.8vh; color: var(--label2); font-weight: 600; }
 
-  /* 문제 진행·결과 화면 */
-  #v-quiz { flex: 1; display: flex; flex-direction: column; }
-  .q-head { text-align: center; margin-top: 3vh; }
-  .q-head .no { font-size: 4vh; font-weight: 700; color: var(--label2); }
-  .q-head .status { font-size: 9vh; font-weight: 800; letter-spacing: -0.03em; margin-top: 0.5vh; }
-  .q-head .status.live { color: var(--blue); }
-  .q-head .answer { font-size: 5vh; font-weight: 700; margin-top: 1.5vh; }
-  .q-head .answer b { color: var(--green); }
-  .slots { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.4vh; width: min(100%, 120vh); margin: 0 auto; }
-  .slot { display: flex; align-items: center; gap: 3vh; background: var(--card); border-radius: 3vh; padding: 2.6vh 3.6vh; min-height: 14vh; }
-  .slot .medal { font-size: 4.2vh; }
-  .slot .nick { flex: 1; font-size: 7vh; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .slot .ms { font-size: 3.2vh; color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .slot.empty .nick { color: var(--label3); font-weight: 600; font-size: 5vh; }
-  .slot.empty .medal { opacity: 0.35; }
-  .foot { display: flex; justify-content: space-between; align-items: flex-end; color: var(--label2); font-size: 2.6vh; font-weight: 600; }
-  .mini-qr { display: flex; align-items: center; gap: 2vh; }
-  .mini-qr img { width: 13vh; height: 13vh; background: #fff; padding: 1vh; border-radius: 1.6vh; }
-  .mini-qr b { color: var(--blue); font-size: 3vh; }
-  #fs { position: fixed; right: 2vh; top: 2vh; opacity: 0; transition: opacity 0.2s; }
+  /* 문제 화면: 왼쪽 문항, 오른쪽 순위 */
+  #v-quiz { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 33vw; gap: 3vw; margin-top: 2vh; }
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .badges { display: flex; gap: 1.4vh; align-items: center; }
+  .badge { font-size: 2.6vh; font-weight: 700; padding: 0.9vh 2vh; border-radius: 999px; background: var(--fill); color: var(--label2); }
+  .badge.no { background: var(--blue); color: #fff; }
+  .badge.live { color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+  .badge.live::before { content: ""; display: inline-block; width: 1.1vh; height: 1.1vh; border-radius: 50%; background: var(--blue); margin-right: 1vh; vertical-align: 0.3vh; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: 0.25; } }
+  .qtext { flex: 1; display: flex; align-items: center; font-weight: 800; letter-spacing: -0.03em; line-height: 1.28; word-break: keep-all; overflow-wrap: anywhere; white-space: pre-line; padding: 2vh 0; }
+  .qtext.s1 { font-size: 9vh; } .qtext.s2 { font-size: 7vh; } .qtext.s3 { font-size: 5.4vh; } .qtext.s4 { font-size: 4.2vh; }
+  .reveal { align-self: flex-start; display: flex; align-items: baseline; gap: 2vh; background: var(--card); border-radius: 2.4vh; padding: 2.2vh 3.4vh; margin-bottom: 3vh; }
+  .reveal span { font-size: 3vh; font-weight: 700; color: var(--label2); }
+  .reveal b { font-size: 6vh; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
+  .foot { display: flex; align-items: center; gap: 2.2vh; color: var(--label2); font-size: 2.4vh; font-weight: 600; }
+  .foot img { width: 12vh; height: 12vh; background: #fff; padding: 1vh; border-radius: 1.6vh; }
+  .foot b { display: block; color: var(--blue); font-size: 3vh; margin-top: 0.4vh; }
+  .foot .stats { margin-left: auto; text-align: right; line-height: 1.5; }
+
+  .side { background: var(--card); border-radius: 3vh; padding: 3vh 2.6vh; display: flex; flex-direction: column; min-height: 0; }
+  .side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0.6vh 1.8vh; }
+  .side-head h2 { font-size: 3.4vh; font-weight: 800; }
+  .side-head span { font-size: 2.4vh; color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .podium { display: grid; gap: 1.2vh; }
+  .p { display: flex; align-items: center; gap: 1.8vh; height: 10vh; padding: 0 2vh; border-radius: 2vh; background: var(--bg); }
+  .p .medal { font-size: 2.8vh; }
+  .p .nick { flex: 1; min-width: 0; font-size: 4vh; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p .ms, .r .ms { color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .p .ms { font-size: 2.3vh; }
+  .p.r1 { background: color-mix(in srgb, var(--gold) 22%, var(--card)); }
+  .p.r2 { background: color-mix(in srgb, var(--silver) 22%, var(--card)); }
+  .p.r3 { background: color-mix(in srgb, var(--bronze) 18%, var(--card)); }
+  .p.empty { background: var(--bg); }
+  .p.empty .nick { color: var(--label3); font-weight: 600; font-size: 2.8vh; }
+  .p.empty .medal { opacity: 0.35; }
+  .rest { margin-top: 1.4vh; flex: 1; min-height: 0; overflow: hidden; }
+  .r { display: flex; align-items: center; gap: 1.8vh; height: 5.6vh; padding: 0 2vh; font-size: 2.8vh; font-weight: 700; }
+  .r + .r { border-top: 0.5px solid var(--sep); }
+  .r .rank { width: 2.8vh; text-align: center; color: var(--label2); font-variant-numeric: tabular-nums; }
+  .r .nick { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r .ms { font-size: 2.1vh; }
+  .rest .hint { color: var(--label3); font-size: 2.4vh; font-weight: 600; text-align: center; padding-top: 3vh; }
+
+  #fs { position: fixed; right: 2vh; bottom: 2vh; opacity: 0; transition: opacity 0.2s; }
   body:hover #fs { opacity: 1; }
 </style>
 </head>
@@ -54,7 +77,7 @@
 <div class="stage">
   <div class="top">
     <div><span class="dot off" id="dot"></span><span data-title></span></div>
-    <div id="top-count"></div>
+    <div id="top-right"></div>
   </div>
 
   <section id="v-lobby">
@@ -62,22 +85,27 @@
     <div class="lobby-text">
       <h1>휴대폰으로<br>참여하세요</h1>
       <div class="url" data-url></div>
-      <p>QR코드를 찍고 닉네임을 정하세요.<br>정답을 가장 먼저 맞힌 3명이 여기에 나옵니다.</p>
+      <p>QR코드를 찍고 닉네임을 정하세요.<br>정답을 먼저 맞힌 순서대로 화면에 나옵니다.</p>
       <div class="count"><b data-count>0</b><span>명 참여 중</span></div>
     </div>
   </section>
 
   <section id="v-quiz" hidden>
-    <div class="q-head">
-      <div class="no">문제 <span id="qno"></span></div>
-      <div class="status" id="status"></div>
-      <div class="answer" id="answer" hidden>정답 <b></b></div>
+    <div class="main">
+      <div class="badges"><span class="badge no">문제 <span id="qno"></span></span><span class="badge" id="status"></span></div>
+      <div class="qtext" id="qtext"></div>
+      <div class="reveal" id="reveal" hidden><span>정답</span><b></b></div>
+      <div class="foot">
+        <img src="../qr.svg" alt="">
+        <div>지금 참여<b data-url></b></div>
+        <div class="stats" id="stats"></div>
+      </div>
     </div>
-    <div class="slots" id="slots"></div>
-    <div class="foot">
-      <div class="mini-qr"><img src="../qr.svg" alt=""><div>지금 참여<br><b data-url></b></div></div>
-      <div id="attempts"></div>
-    </div>
+    <aside class="side">
+      <div class="side-head"><h2>정답자</h2><span id="wcount"></span></div>
+      <div class="podium" id="podium"></div>
+      <div class="rest" id="rest"></div>
+    </aside>
   </section>
 </div>
 <button class="btn small gray" id="fs">전체 화면 (F)</button>
@@ -86,33 +114,48 @@
 <script>
 (() => {
   const C = QUIZ_CONFIG, $ = (id) => document.getElementById(id), esc = quizEsc;
+  const LIMIT = 10;
   document.title = C.title + " · 화면";
   document.querySelectorAll("[data-title]").forEach((el) => (el.textContent = C.title));
   document.querySelectorAll("[data-url]").forEach((el) => (el.textContent = C.joinUrl));
   let shown = [];
 
+  const sec = (ms) => `${(ms / 1000).toFixed(1)}초`;
+  function sizeClass(t) {
+    const n = Array.from(t).length;
+    return n <= 18 ? "s1" : n <= 40 ? "s2" : n <= 90 ? "s3" : "s4";
+  }
+
   function render(m) {
     document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = m.count));
-    $("top-count").textContent = m.phase === "lobby" ? "" : `${m.count}명 참여`;
     const lobby = m.phase === "lobby";
     $("v-lobby").hidden = !lobby;
     $("v-quiz").hidden = lobby;
     if (lobby) { shown = []; return; }
-    $("qno").textContent = m.qno;
+
     const live = m.phase === "open";
-    $("status").textContent = live ? "정답을 입력하세요" : "마감";
-    $("status").className = "status" + (live ? " live" : "");
-    $("answer").hidden = !m.answer;
-    if (m.answer) $("answer").querySelector("b").textContent = m.answer;
-    $("attempts").textContent = `답안 ${m.attempts.toLocaleString()}건`;
-    const key = m.winners.map((w) => w.nick);
-    $("slots").innerHTML = [0, 1, 2].map((i) => {
+    $("qno").textContent = m.qno;
+    $("status").textContent = live ? "정답 받는 중" : "마감";
+    $("status").className = "badge" + (live ? " live" : "");
+    const text = m.text || "앞 화면의 문제를 보고 정답을 입력하세요";
+    $("qtext").textContent = text;
+    $("qtext").className = "qtext " + sizeClass(text);
+    $("reveal").hidden = !m.answer;
+    if (m.answer) $("reveal").querySelector("b").textContent = m.answer;
+    $("stats").innerHTML = `${m.count}명 참여<br>답안 ${m.attempts.toLocaleString()}건`;
+    $("wcount").textContent = `${m.winners.length} / ${LIMIT}`;
+
+    const fresh = (w, i) => (shown[i] !== w.nick ? " pop" : "");
+    $("podium").innerHTML = [0, 1, 2].map((i) => {
       const w = m.winners[i];
-      if (!w) return `<div class="slot empty"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
-      const fresh = shown[i] !== w.nick ? " pop" : "";
-      return `<div class="slot${fresh}"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${(w.ms / 1000).toFixed(1)}초</span></div>`;
+      if (!w) return `<div class="p empty"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
+      return `<div class="p r${i + 1}${fresh(w, i)}"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${sec(w.ms)}</span></div>`;
     }).join("");
-    shown = key;
+    const rest = m.winners.slice(3, LIMIT);
+    $("rest").innerHTML = rest.length
+      ? rest.map((w, j) => `<div class="r${fresh(w, j + 3)}"><span class="rank">${j + 4}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${sec(w.ms)}</span></div>`).join("")
+      : (m.winners.length >= 3 && live ? `<div class="hint">4등부터 10등까지 여기에 나옵니다</div>` : "");
+    shown = m.winners.map((w) => w.nick);
   }
 
   quizConnect("screen", {

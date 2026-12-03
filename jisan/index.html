@@ -42,7 +42,7 @@
   <section id="v-join">
     <div class="eyebrow" data-title></div>
     <h1>퀴즈에 참여하기</h1>
-    <p class="lead">닉네임을 정하면 바로 입장합니다.<br>정답을 가장 먼저 맞힌 3명이 화면에 나옵니다.</p>
+    <p class="lead">닉네임을 정하면 바로 입장합니다.<br>먼저 맞힌 순서대로 10등까지 화면에 나옵니다.</p>
     <form id="f-join" autocomplete="off">
       <input class="field" id="nick" maxlength="10" placeholder="닉네임 (10자 이내)" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
       <div class="msg" id="join-msg"></div>
@@ -129,7 +129,7 @@
     if (!joined) return show("join");
     if (st.phase === "lobby") return show("wait");
     if (st.rank > 0) {
-      $("won-medal").className = `medal pop m${st.rank}`;
+      $("won-medal").className = `medal pop ${st.rank <= 3 ? "m" + st.rank : "mx"}`;
       $("won-medal").textContent = st.rank;
       $("won-title").textContent = `정답! ${st.rank}등이에요`;
       chip($("won-answer"), st.answer);
@@ -151,7 +151,7 @@
     chip($("closed-answer"), st.answer);
     const list = $("closed-list");
     list.hidden = !st.winners.length;
-    list.innerHTML = st.winners.map((n, i) => `<div><span class="medal m${i + 1}">${i + 1}</span>${esc(n)}</div>`).join("");
+    list.innerHTML = st.winners.map((n, i) => `<div><span class="medal ${i < 3 ? "m" + (i + 1) : "mx"}">${i + 1}</span>${esc(n)}</div>`).join("");
     show("closed");
   }
 
