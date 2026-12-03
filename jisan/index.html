@@ -276,8 +276,8 @@
     if (conn.send({ t: "answer", text })) $("ans-btn").disabled = true;
   });
 
-  quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣA-Z0-9]/g, upper: true });
-  quizLimit($("ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g });
+  quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣA-Z0-9]/g, upper: true, max: 8 });
+  quizLimit($("ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g, max: 8 });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && joined && navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});

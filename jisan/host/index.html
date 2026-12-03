@@ -246,8 +246,9 @@
   function editRow(q = { text: "", answers: [] }) {
     const div = document.createElement("div");
     div.className = "edit-row";
-    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보, 부일)">`;
-    div.querySelector(".ans").value = q.answers.join(", ");
+    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보,부일)">`;
+    div.querySelector(".ans").value = q.answers.join(",");
+    quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ,]/g, max: 8, sep: "," });
     div.querySelector(".text").value = q.text || "";
     div.querySelector("button").onclick = () => { div.remove(); numberRows(); };
     $("erows").appendChild(div);

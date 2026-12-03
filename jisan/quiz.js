@@ -36,14 +36,19 @@ window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) 
   };
 };
 
-// 입력하는 동안 허용하지 않는 글자를 지웁니다. 한글 조합 중에는 손대지 않습니다(키보드 오작동 방지).
-window.quizLimit = function (el, { strip, upper }) {
+// 입력하는 동안 허용하지 않는 글자를 지우고 글자 수를 자릅니다. 한글 조합 중에는 손대지 않습니다(키보드 오작동 방지).
+// sep를 주면 그 문자로 나눈 조각마다 max 글자까지 허용합니다(진행자 정답칸의 쉼표 구분).
+window.quizLimit = function (el, { strip, upper, max, sep }) {
   let composing = false;
   const fix = () => {
     if (composing) return;
     let v = el.value;
     if (upper) v = v.toUpperCase();
     v = v.replace(strip, "");
+    if (max) {
+      const cut = (t) => Array.from(t).slice(0, max).join("");
+      v = sep ? v.split(sep).map(cut).join(sep) : cut(v);
+    }
     if (v !== el.value) el.value = v;
   };
   el.addEventListener("compositionstart", () => (composing = true));
