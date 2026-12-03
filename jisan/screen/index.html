@@ -80,6 +80,9 @@
   .r .rank { width: 2.8vh; text-align: center; color: var(--label2); font-variant-numeric: tabular-nums; }
   .r .nick { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r .ms { font-size: 2.1vh; }
+  .tag { flex: none; font-size: 0.5em; font-weight: 700; color: var(--label2); background: var(--fill); padding: 0.35em 0.7em; border-radius: 999px; letter-spacing: 0; }
+  .p .tag { font-size: 1.9vh; }
+  .r .tag { font-size: 1.6vh; }
   .rest .hint { color: var(--label3); font-size: 2.4vh; font-weight: 600; text-align: center; padding-top: 3vh; }
 
   #fs { position: fixed; right: 2vh; bottom: 2vh; opacity: 0; transition: opacity 0.2s; }
@@ -139,7 +142,7 @@
   document.title = C.title + " · 화면";
   document.querySelectorAll("[data-title]").forEach((el) => (el.textContent = C.title));
   document.querySelectorAll("[data-url]").forEach((el) => (el.textContent = C.joinUrl));
-  let shown = [];
+  let shown = {};
 
   const sec = (ms) => `${(ms / 1000).toFixed(1)}초`;
   function sizeClass(t) {
@@ -158,10 +161,10 @@
       const no = $("ready-no");
       if (no.textContent !== `문제 ${m.qno}`) { no.textContent = `문제 ${m.qno}`; no.classList.remove("pop"); void no.offsetWidth; no.classList.add("pop"); }
       $("steps").innerHTML = Array.from({ length: m.total }, (_, i) => `<i class="${i + 1 < m.qno ? "done" : i + 1 === m.qno ? "now" : ""}"></i>`).join("");
-      shown = [];
+      shown = {};
       return;
     }
-    if (lobby) { shown = []; return; }
+    if (lobby) { shown = {}; return; }
 
     const live = m.phase === "open";
     $("qno").textContent = m.qno;
@@ -175,17 +178,22 @@
     $("stats").innerHTML = `${m.count}명 참여<br>답안 ${m.attempts.toLocaleString()}건`;
     $("wcount").textContent = `${m.winners.length} / ${LIMIT}`;
 
-    const fresh = (w, i) => (shown[i] !== w.nick ? " pop" : "");
-    $("podium").innerHTML = [0, 1, 2].map((i) => {
-      const w = m.winners[i];
-      if (!w) return `<div class="p empty"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
-      return `<div class="p r${i + 1}${fresh(w, i)}"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${sec(w.ms)}</span></div>`;
+    // 순위(rank)는 서버가 정합니다. 1등 경험자가 먼저 맞히면 1등 칸이 빈 채로 2등부터 찹니다.
+    const byRank = {};
+    for (const w of m.winners) byRank[w.rank] = w;
+    const fresh = (w) => (shown[w.rank] !== w.nick ? " pop" : "");
+    const tag = (w) => (w.champ ? `<span class="tag">1등 경험</span>` : "");
+    $("podium").innerHTML = [1, 2, 3].map((r) => {
+      const w = byRank[r];
+      if (!w) return `<div class="p empty"><span class="medal m${r}">${r}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
+      return `<div class="p r${r}${fresh(w)}"><span class="medal m${r}">${r}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`;
     }).join("");
-    const rest = m.winners.slice(3, LIMIT);
+    const rest = m.winners.filter((w) => w.rank > 3 && w.rank <= LIMIT);
     $("rest").innerHTML = rest.length
-      ? rest.map((w, j) => `<div class="r${fresh(w, j + 3)}"><span class="rank">${j + 4}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${sec(w.ms)}</span></div>`).join("")
+      ? rest.map((w) => `<div class="r${fresh(w)}"><span class="rank">${w.rank}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`).join("")
       : (m.winners.length >= 3 && live ? `<div class="hint">4등부터 10등까지 여기에 나옵니다</div>` : "");
-    shown = m.winners.map((w) => w.nick);
+    shown = {};
+    for (const w of m.winners) shown[w.rank] = w.nick;
   }
 
   quizConnect("screen", {

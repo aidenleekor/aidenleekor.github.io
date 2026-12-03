@@ -83,6 +83,7 @@
     <div class="big-medal"><span class="medal pop" id="won-medal"></span></div>
     <h2 id="won-title"></h2>
     <p>앞 화면에 닉네임이 나옵니다.</p>
+    <p id="won-champ" hidden style="margin-top:6px">1등은 한 번만 할 수 있어서 2등부터 받아요.</p>
     <div class="answer-chip" id="won-answer" hidden>정답 <b></b></div>
   </section>
 
@@ -142,6 +143,7 @@
       $("won-medal").className = `medal pop ${st.rank <= 3 ? "m" + st.rank : "mx"}`;
       $("won-medal").textContent = st.rank;
       $("won-title").textContent = `정답! ${st.rank}등이에요`;
+      $("won-champ").hidden = !st.champ;
       chip($("won-answer"), st.answer);
       return show("won");
     }
@@ -159,7 +161,7 @@
     chip($("closed-answer"), st.answer);
     const list = $("closed-list");
     list.hidden = !st.winners.length;
-    list.innerHTML = st.winners.map((n, i) => `<div><span class="medal ${i < 3 ? "m" + (i + 1) : "mx"}">${i + 1}</span>${esc(n)}</div>`).join("");
+    list.innerHTML = st.winners.map((w) => `<div><span class="medal ${w.rank <= 3 ? "m" + w.rank : "mx"}">${w.rank}</span>${esc(w.nick)}</div>`).join("");
     show("closed");
   }
 

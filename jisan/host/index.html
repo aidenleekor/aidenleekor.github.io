@@ -151,7 +151,7 @@
   }
 
   function winnersHtml(list, kick) {
-    return list.map((w, i) => `<div class="w"><span class="medal ${i < 3 ? "m" + (i + 1) : "mx"}">${i + 1}</span>${esc(w.nick)}<span class="ms">${(w.ms / 1000).toFixed(1)}초</span>${kick && w.id ? `<button class="x" data-kick="${esc(w.id)}" data-nick="${esc(w.nick)}">내보내기</button>` : ""}</div>`).join("");
+    return list.map((w, i) => { const r = w.rank || i + 1; return `<div class="w"><span class="medal ${r <= 3 ? "m" + r : "mx"}">${r}</span>${esc(w.nick)}${w.champ ? `<span class="caption">1등 경험</span>` : ""}<span class="ms">${(w.ms / 1000).toFixed(1)}초</span>${kick && w.id ? `<button class="x" data-kick="${esc(w.id)}" data-nick="${esc(w.nick)}">내보내기</button>` : ""}</div>`; }).join("");
   }
 
   function render() {
@@ -172,7 +172,7 @@
     $("lobby-btn").disabled = s.phase === "lobby";
     $("qlist").innerHTML = s.questions.length ? s.questions.map((q, i) => {
       const h = s.history[i];
-      const res = h ? (h.length ? h.slice(0, 3).map((w, k) => `${k + 1}. ${esc(w.nick)}`).join("  ") + (h.length > 3 ? `  외 ${h.length - 3}명` : "") : "정답자 없음") : "";
+      const res = h ? (h.length ? h.slice(0, 3).map((w, k) => `${w.rank || k + 1}. ${esc(w.nick)}`).join("  ") + (h.length > 3 ? `  외 ${h.length - 3}명` : "") : "정답자 없음") : "";
       return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">문제 ${i + 1}</div>${q.text ? `<div class="c" style="color:var(--label)">${esc(q.text)}</div>` : ""}<div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
     }).join("") : `<div class="empty">아직 문제가 없습니다. 아래 '문제 편집'에서 추가하세요.</div>`;
     renderLog();
@@ -217,7 +217,7 @@
   function logText() {
     return `${C.title} 결과\n\n` + rounds().map((e) =>
       `문제 ${e.qno}${e.round > 1 ? ` (${e.round}회차)` : ""} · ${hhmm(e.at)}\n` + (e.text ? `${e.text}\n` : "") + `정답: ${e.answers.join(", ")}\n` +
-      (e.winners.length ? e.winners.map((w, i) => `${i + 1}등 ${w.nick} (${(w.ms / 1000).toFixed(1)}초)`).join("\n") : "정답자 없음")
+      (e.winners.length ? e.winners.map((w, i) => `${w.rank || i + 1}등 ${w.nick}${w.champ ? " (1등 경험)" : ""} (${(w.ms / 1000).toFixed(1)}초)`).join("\n") : "정답자 없음")
     ).join("\n\n");
   }
   $("copy-btn").onclick = async () => {
@@ -227,11 +227,11 @@
   };
   $("csv-btn").onclick = () => {
     const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
-    const rows = [["날짜", "시각", "문제", "회차", "문항", "정답", "순위", "닉네임", "걸린 시간(초)"]];
+    const rows = [["날짜", "시각", "문제", "회차", "문항", "정답", "순위", "닉네임", "걸린 시간(초)", "1등 경험"]];
     for (const e of rounds()) {
       const base = [ymd(e.at), hhmm(e.at), e.qno, e.round, e.text, e.answers.join(", ")];
       if (!e.winners.length) rows.push([...base, "", "정답자 없음", ""]);
-      e.winners.forEach((w, i) => rows.push([...base, i + 1, w.nick, (w.ms / 1000).toFixed(1)]));
+      e.winners.forEach((w, i) => rows.push([...base, w.rank || i + 1, w.nick, (w.ms / 1000).toFixed(1), w.champ ? "예" : ""]));
     }
     const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
