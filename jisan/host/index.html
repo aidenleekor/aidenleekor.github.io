@@ -76,13 +76,13 @@
     <div class="tools"><button class="btn gray" id="edit-btn">문제 편집</button></div>
 
     <div id="editor" hidden>
-      <div class="section-title">문제 편집 · 정답이 여러 개면 쉼표(,)로 나눕니다</div>
+      <div class="section-title">문제 편집 · 정답은 띄어쓰기 없이 한글 1~8자, 여러 개면 쉼표(,)</div>
       <div class="card list" id="erows"></div>
       <div class="tools">
         <button class="btn gray" id="add-btn">문제 추가</button>
         <button class="btn" id="save-btn">저장</button>
       </div>
-      <p class="caption" style="margin:10px 4px">띄어쓰기·대소문자·문장부호는 무시하고 채점합니다. 문항은 정답창을 열 때 스크린에 나옵니다. 10명이 맞히면 자동 마감합니다.</p>
+      <p class="caption" style="margin:10px 4px">학생도 한글로만, 띄어쓰기 없이 입력합니다. 문항은 정답창을 열 때 스크린에 나옵니다. 10명이 맞히면 자동 마감합니다.</p>
     </div>
 
     <div class="section-title">결과 기록 · 마감할 때마다 자동 저장</div>
@@ -245,7 +245,7 @@
   function editRow(q = { text: "", answers: [] }) {
     const div = document.createElement("div");
     div.className = "edit-row";
-    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보, 부산 일보)">`;
+    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보, 부일)">`;
     div.querySelector(".ans").value = q.answers.join(", ");
     div.querySelector(".text").value = q.text || "";
     div.querySelector("button").onclick = () => { div.remove(); numberRows(); };
@@ -263,10 +263,16 @@
   $("save-btn").onclick = () => {
     const questions = [...$("erows").children].map((r) => ({
       text: r.querySelector(".text").value.trim(),
-      answers: r.querySelector(".ans").value.split(",").map((a) => a.trim()).filter(Boolean),
-    })).filter((q) => q.answers.length);
-    if (Object.keys(s.history).length && !confirm("저장하면 지금까지의 문제별 결과 기록이 지워집니다. 저장할까요?")) return;
-    conn.send({ t: "setQuestions", questions });
+      answers: r.querySelector(".ans").value.split(",").map((a) => a.normalize("NFC").trim()).filter(Boolean),
+    }));
+    for (const [i, q] of questions.entries()) {
+      const wrong = q.answers.filter((a) => !/^[가-힣]{1,8}$/.test(a));
+      if (wrong.length) return alert(`문제 ${i + 1}의 정답 '${wrong.join("', '")}'는 쓸 수 없습니다. 띄어쓰기 없이 한글 1~8자로 입력하세요.`);
+      if (!q.answers.length && q.text) return alert(`문제 ${i + 1}에 정답이 없습니다.`);
+    }
+    const filled = questions.filter((q) => q.answers.length);
+    if (Object.keys(s.history).length && !confirm("저장하면 문제 목록의 진행 표시가 초기화됩니다. 결과 기록은 남습니다. 저장할까요?")) return;
+    conn.send({ t: "setQuestions", questions: filled });
     editing = false;
     $("editor").hidden = true;
     $("edit-btn").textContent = "문제 편집";

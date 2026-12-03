@@ -36,6 +36,22 @@ window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) 
   };
 };
 
+// 입력하는 동안 허용하지 않는 글자를 지웁니다. 한글 조합 중에는 손대지 않습니다(키보드 오작동 방지).
+window.quizLimit = function (el, { strip, upper }) {
+  let composing = false;
+  const fix = () => {
+    if (composing) return;
+    let v = el.value;
+    if (upper) v = v.toUpperCase();
+    v = v.replace(strip, "");
+    if (v !== el.value) el.value = v;
+  };
+  el.addEventListener("compositionstart", () => (composing = true));
+  el.addEventListener("compositionend", () => { composing = false; fix(); });
+  el.addEventListener("input", (e) => { if (!e.isComposing) fix(); });
+  el.addEventListener("blur", () => { composing = false; fix(); });
+};
+
 window.quizStore = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },

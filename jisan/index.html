@@ -44,8 +44,8 @@
     <h1>퀴즈에 참여하기</h1>
     <p class="lead">닉네임을 정하면 바로 입장합니다.<br>먼저 맞힌 순서대로 10등까지 화면에 나옵니다.</p>
     <form id="f-join" autocomplete="off">
-      <input class="field" id="nick" maxlength="10" placeholder="닉네임 (10자 이내)" autocapitalize="off" spellcheck="false" enterkeyhint="go" required>
-      <div class="msg" id="join-msg"></div>
+      <input class="field" id="nick" placeholder="닉네임 (8자 이내)" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+      <div class="msg ok" id="join-msg">한글, 영어 대문자, 숫자만 쓸 수 있어요.</div>
       <button class="btn" id="join-btn">입장</button>
     </form>
   </section>
@@ -70,7 +70,7 @@
     <div class="qno">문제 <span data-qno></span></div>
     <p class="lead">앞 화면의 문제를 보고 정답을 입력하세요.</p>
     <form id="f-answer" autocomplete="off">
-      <input class="field" id="ans" maxlength="50" placeholder="정답" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      <input class="field" id="ans" placeholder="정답 (한글, 띄어쓰기 없이)" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
       <div class="msg" id="ans-msg"></div>
       <button class="btn" id="ans-btn">제출</button>
     </form>
@@ -111,7 +111,7 @@
 
   let joined = false, st = { phase: "lobby", qno: 0, rank: 0 }, lastQ = -1, cooldownTimer = null, blocked = false;
   const ERR = {
-    nick_length: "닉네임은 1~10자로 정해 주세요.",
+    nick_format: "한글·영어 대문자·숫자로 8자 이내로 정해 주세요.",
     nick_bad: "쓸 수 없는 단어가 들어 있어요.",
     nick_taken: "다른 사람이 쓰는 닉네임이에요. 다른 닉네임을 정해 주세요.",
     nick_blocked: "쓸 수 없는 닉네임이에요. 다른 닉네임을 정해 주세요.",
@@ -208,6 +208,9 @@
           $("ans").classList.add("shake");
           $("ans").select();
           cooldown(m.wait);
+        } else if (m.reason === "format") {
+          msg.className = "msg";
+          msg.textContent = "정답은 띄어쓰기 없이 한글로만, 8자 이내로 입력하세요.";
         } else if (m.reason === "cooldown") {
           cooldown(m.wait);
         }
@@ -216,7 +219,7 @@
         $("join-btn").disabled = false;
         if (m.code === "not_joined") { if (me.nick) conn.send({ t: "join", id: me.id, nick: me.nick }); return; }
         if (m.code === "banned") { blocked = true; $("join-btn").disabled = true; }
-        if (["nick_taken", "nick_bad", "nick_length", "nick_blocked"].includes(m.code)) { delete me.nick; quizStore.set(KEY, me); }
+        if (["nick_taken", "nick_bad", "nick_format", "nick_blocked"].includes(m.code)) { delete me.nick; quizStore.set(KEY, me); }
         $("join-msg").textContent = ERR[m.code] || "잠시 뒤 다시 시도해 주세요.";
         render();
       } else if (m.t === "kicked") {
@@ -242,8 +245,10 @@
 
   $("f-join").addEventListener("submit", (e) => {
     e.preventDefault();
-    const nick = $("nick").value.trim();
+    const nick = $("nick").value.normalize("NFC").trim().toUpperCase();
     if (!nick) return;
+    const bad = /[ㄱ-ㅎㅏ-ㅣ]/.test(nick) ? "글자를 끝까지 완성해 주세요." : !/^[가-힣A-Z0-9]{1,8}$/.test(nick) ? ERR.nick_format : "";
+    if (bad) { $("join-msg").className = "msg"; $("join-msg").textContent = bad; return; }
     me.nick = nick;
     $("join-msg").className = "msg";
     $("join-msg").textContent = "";
@@ -254,10 +259,15 @@
 
   $("f-answer").addEventListener("submit", (e) => {
     e.preventDefault();
-    const text = $("ans").value.trim();
+    const text = $("ans").value.normalize("NFC").replace(/\s/g, "");
     if (!text || $("ans-btn").disabled) return;
+    const bad = /[ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "글자를 끝까지 완성해 주세요." : !/^[가-힣]{1,8}$/.test(text) ? "정답은 띄어쓰기 없이 한글로만, 8자 이내로 입력하세요." : "";
+    if (bad) { $("ans-msg").className = "msg"; $("ans-msg").textContent = bad; return; }
     if (conn.send({ t: "answer", text })) $("ans-btn").disabled = true;
   });
+
+  quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣA-Z0-9]/g, upper: true });
+  quizLimit($("ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && joined && navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});
