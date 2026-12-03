@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>퀴즈 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../quiz.css">
+<style>
+  /* 16:9 프로젝터 기준. 글자 크기는 화면 높이(vh)에 맞춰 커집니다. */
+  html, body { height: 100%; overflow: hidden; }
+  body { cursor: default; }
+  .stage { height: 100vh; display: flex; flex-direction: column; padding: 5vh 6vw; }
+  .top { display: flex; justify-content: space-between; align-items: center; color: var(--label2); font-size: 2.6vh; font-weight: 600; }
+  .dot { display: inline-block; width: 1.1vh; height: 1.1vh; border-radius: 50%; background: var(--green); margin-right: 1vh; vertical-align: 0.25vh; }
+  .dot.off { background: var(--orange); }
+
+  /* 대기 화면 */
+  #v-lobby { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7vw; }
+  .qr-card { background: #fff; border-radius: 4vh; padding: 3.5vh; box-shadow: 0 1vh 5vh rgba(0, 0, 0, 0.08); }
+  .qr-card img { display: block; width: 52vh; height: 52vh; }
+  .lobby-text h1 { font-size: 9vh; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .lobby-text .url { font-size: 5vh; font-weight: 700; color: var(--blue); margin: 3vh 0 1vh; }
+  .lobby-text p { font-size: 3vh; color: var(--label2); line-height: 1.5; }
+  .count { margin-top: 5vh; display: inline-flex; align-items: baseline; gap: 1.2vh; background: var(--card); padding: 2vh 3.2vh; border-radius: 2.4vh; }
+  .count b { font-size: 6vh; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .count span { font-size: 2.8vh; color: var(--label2); font-weight: 600; }
+
+  /* 문제 진행·결과 화면 */
+  #v-quiz { flex: 1; display: flex; flex-direction: column; }
+  .q-head { text-align: center; margin-top: 3vh; }
+  .q-head .no { font-size: 4vh; font-weight: 700; color: var(--label2); }
+  .q-head .status { font-size: 9vh; font-weight: 800; letter-spacing: -0.03em; margin-top: 0.5vh; }
+  .q-head .status.live { color: var(--blue); }
+  .q-head .answer { font-size: 5vh; font-weight: 700; margin-top: 1.5vh; }
+  .q-head .answer b { color: var(--green); }
+  .slots { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.4vh; width: min(100%, 120vh); margin: 0 auto; }
+  .slot { display: flex; align-items: center; gap: 3vh; background: var(--card); border-radius: 3vh; padding: 2.6vh 3.6vh; min-height: 14vh; }
+  .slot .medal { font-size: 4.2vh; }
+  .slot .nick { flex: 1; font-size: 7vh; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot .ms { font-size: 3.2vh; color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .slot.empty .nick { color: var(--label3); font-weight: 600; font-size: 5vh; }
+  .slot.empty .medal { opacity: 0.35; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; color: var(--label2); font-size: 2.6vh; font-weight: 600; }
+  .mini-qr { display: flex; align-items: center; gap: 2vh; }
+  .mini-qr img { width: 13vh; height: 13vh; background: #fff; padding: 1vh; border-radius: 1.6vh; }
+  .mini-qr b { color: var(--blue); font-size: 3vh; }
+  #fs { position: fixed; right: 2vh; top: 2vh; opacity: 0; transition: opacity 0.2s; }
+  body:hover #fs { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top">
+    <div><span class="dot off" id="dot"></span><span data-title></span></div>
+    <div id="top-count"></div>
+  </div>
+
+  <section id="v-lobby">
+    <div class="qr-card"><img src="../qr.svg" alt="참여 QR코드"></div>
+    <div class="lobby-text">
+      <h1>휴대폰으로<br>참여하세요</h1>
+      <div class="url" data-url></div>
+      <p>QR코드를 찍고 닉네임을 정하세요.<br>정답을 가장 먼저 맞힌 3명이 여기에 나옵니다.</p>
+      <div class="count"><b data-count>0</b><span>명 참여 중</span></div>
+    </div>
+  </section>
+
+  <section id="v-quiz" hidden>
+    <div class="q-head">
+      <div class="no">문제 <span id="qno"></span></div>
+      <div class="status" id="status"></div>
+      <div class="answer" id="answer" hidden>정답 <b></b></div>
+    </div>
+    <div class="slots" id="slots"></div>
+    <div class="foot">
+      <div class="mini-qr"><img src="../qr.svg" alt=""><div>지금 참여<br><b data-url></b></div></div>
+      <div id="attempts"></div>
+    </div>
+  </section>
+</div>
+<button class="btn small gray" id="fs">전체 화면 (F)</button>
+<script src="../config.js"></script>
+<script src="../quiz.js"></script>
+<script>
+(() => {
+  const C = QUIZ_CONFIG, $ = (id) => document.getElementById(id), esc = quizEsc;
+  document.title = C.title + " · 화면";
+  document.querySelectorAll("[data-title]").forEach((el) => (el.textContent = C.title));
+  document.querySelectorAll("[data-url]").forEach((el) => (el.textContent = C.joinUrl));
+  let shown = [];
+
+  function render(m) {
+    document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = m.count));
+    $("top-count").textContent = m.phase === "lobby" ? "" : `${m.count}명 참여`;
+    const lobby = m.phase === "lobby";
+    $("v-lobby").hidden = !lobby;
+    $("v-quiz").hidden = lobby;
+    if (lobby) { shown = []; return; }
+    $("qno").textContent = m.qno;
+    const live = m.phase === "open";
+    $("status").textContent = live ? "정답을 입력하세요" : "마감";
+    $("status").className = "status" + (live ? " live" : "");
+    $("answer").hidden = !m.answer;
+    if (m.answer) $("answer").querySelector("b").textContent = m.answer;
+    $("attempts").textContent = `답안 ${m.attempts.toLocaleString()}건`;
+    const key = m.winners.map((w) => w.nick);
+    $("slots").innerHTML = [0, 1, 2].map((i) => {
+      const w = m.winners[i];
+      if (!w) return `<div class="slot empty"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
+      const fresh = shown[i] !== w.nick ? " pop" : "";
+      return `<div class="slot${fresh}"><span class="medal m${i + 1}">${i + 1}</span><span class="nick">${esc(w.nick)}</span><span class="ms">${(w.ms / 1000).toFixed(1)}초</span></div>`;
+    }).join("");
+    shown = key;
+  }
+
+  quizConnect("screen", {
+    onStatus: (ok) => ($("dot").className = "dot" + (ok ? "" : " off")),
+    onMessage: (m) => m.t === "screen" && render(m),
+  });
+
+  const fs = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+  $("fs").onclick = fs;
+  document.addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") fs(); });
+})();
+</script>
+</body>
+</html>

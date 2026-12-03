@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>진행자</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../quiz.css">
+<style>
+  main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 60px; }
+  h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 24px 4px 2px; }
+  .sub { color: var(--label2); font-size: 15px; margin: 0 4px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); margin-right: 6px; }
+  .dot.on { background: var(--green); }
+  .now { padding: 18px 16px 16px; margin-top: 18px; }
+  .now .phase { font-size: 22px; font-weight: 700; }
+  .now .meta { color: var(--label2); font-size: 15px; margin-top: 4px; }
+  .now .winners { margin: 14px 0 4px; }
+  .w { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 17px; font-weight: 600; }
+  .w .medal { font-size: 12px; }
+  .w .ms { margin-left: auto; color: var(--label2); font-weight: 500; font-size: 15px; }
+  .w .x { color: var(--red); font-size: 14px; font-weight: 500; padding: 4px 6px; }
+  .actions { display: grid; gap: 10px; margin-top: 14px; }
+  .actions .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .list { overflow: hidden; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .item + .item { border-top: 0.5px solid var(--sep); }
+  .item .body { flex: 1; min-width: 0; }
+  .item .t { font-size: 17px; font-weight: 600; }
+  .item .c { color: var(--label2); font-size: 14px; margin-top: 2px; overflow-wrap: anywhere; }
+  .item.cur { background: color-mix(in srgb, var(--blue) 10%, transparent); }
+  .edit-row { padding: 12px 16px; display: grid; gap: 8px; }
+  .edit-row + .edit-row { border-top: 0.5px solid var(--sep); }
+  .edit-row .head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .edit-row input { width: 100%; border: 0; outline: none; background: var(--fill); border-radius: 10px; padding: 11px 12px; font-size: 16px; }
+  .edit-row input:focus { box-shadow: 0 0 0 2px var(--blue) inset; }
+  .tools { display: flex; gap: 10px; margin-top: 10px; }
+  .tools .btn { flex: 1; }
+  .empty { padding: 16px; color: var(--label2); font-size: 15px; }
+  .search { width: 100%; border: 0; outline: none; background: var(--fill); border-radius: 10px; padding: 10px 12px; font-size: 16px; margin: 0 0 10px; }
+  .gate { margin-top: 30vh; }
+  .gate .field { margin: 14px 0 12px; }
+  .err { color: var(--red); font-size: 15px; min-height: 20px; margin: 0 4px 10px; }
+  a.link { color: var(--blue); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <!-- 진행자 키 입력 -->
+  <section id="gate" class="gate" hidden>
+    <h1>진행자</h1>
+    <p class="sub">진행자 키를 입력하세요.</p>
+    <form id="f-gate"><input class="field" id="key" type="password" autocomplete="off" placeholder="진행자 키"><div class="err" id="gate-err"></div><button class="btn">들어가기</button></form>
+  </section>
+
+  <section id="app" hidden>
+    <h1>진행자</h1>
+    <div class="sub"><span class="dot" id="dot"></span><span id="conn">연결 중</span> · <span data-title></span></div>
+
+    <div class="card now">
+      <div class="phase" id="phase"></div>
+      <div class="meta" id="meta"></div>
+      <div class="winners" id="winners"></div>
+      <div class="actions">
+        <button class="btn" id="main-btn"></button>
+        <div class="row">
+          <button class="btn gray" id="lobby-btn">대기 화면</button>
+          <a class="btn gray" id="screen-link" href="../screen/" target="_blank">스크린 열기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">문제 목록</div>
+    <div class="card list" id="qlist"></div>
+    <div class="tools"><button class="btn gray" id="edit-btn">문제 편집</button></div>
+
+    <div id="editor" hidden>
+      <div class="section-title">문제 편집 · 정답이 여러 개면 쉼표(,)로 나눕니다</div>
+      <div class="card list" id="erows"></div>
+      <div class="tools">
+        <button class="btn gray" id="add-btn">문제 추가</button>
+        <button class="btn" id="save-btn">저장</button>
+      </div>
+      <p class="caption" style="margin:10px 4px">띄어쓰기·대소문자·문장부호는 무시하고 채점합니다. 메모는 진행자에게만 보입니다.</p>
+    </div>
+
+    <div class="section-title">참여자</div>
+    <div class="card" style="padding:12px 16px">
+      <input class="search" id="search" placeholder="닉네임 검색" hidden>
+      <div id="plist"><button class="btn gray" id="plist-btn">참여자 목록 불러오기</button></div>
+    </div>
+
+    <div class="section-title">초기화</div>
+    <div class="card" style="padding:12px 16px">
+      <button class="btn red" id="reset-btn">참여자·결과 모두 지우기</button>
+      <p class="caption" style="margin-top:8px">문제와 정답은 남습니다. 학생들은 닉네임을 다시 정해야 합니다.</p>
+    </div>
+  </section>
+</main>
+<script src="../config.js"></script>
+<script src="../quiz.js"></script>
+<script>
+(() => {
+  const C = QUIZ_CONFIG, $ = (id) => document.getElementById(id), esc = quizEsc;
+  const KEY = `quizhost:${C.room}`;
+  document.title = C.title + " · 진행자";
+  document.querySelectorAll("[data-title]").forEach((el) => (el.textContent = C.title));
+
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get("k");
+  if (fromHash) { quizStore.set(KEY, fromHash); history.replaceState(null, "", location.pathname); }
+  let key = quizStore.get(KEY), conn = null, s = null, players = null, editing = false;
+
+  function start() {
+    $("gate").hidden = true;
+    $("app").hidden = false;
+    conn = quizConnect("host", {
+      key,
+      onStatus: (ok) => { $("dot").className = "dot" + (ok ? " on" : ""); $("conn").textContent = ok ? "연결됨" : "연결 중"; },
+      onMessage: (m) => {
+        if (m.t === "error" && m.code === "bad_key") {
+          quizStore.del(KEY);
+          conn.stop();
+          $("app").hidden = true;
+          $("gate").hidden = false;
+          $("gate-err").textContent = "키가 맞지 않습니다.";
+          return;
+        }
+        if (m.t === "error") return alert({ busy: "문제가 열려 있는 동안에는 저장할 수 없습니다. 먼저 마감하세요.", no_question: "문제가 없습니다. 먼저 문제를 추가하세요." }[m.code] || m.code);
+        if (m.t === "host") { s = m; render(); }
+        if (m.t === "players") { players = m.list; renderPlayers(); }
+      },
+    });
+  }
+
+  function nextIndex() {
+    if (!s.questions.length) return -1;
+    if (s.current >= 0) return s.current + 1 < s.questions.length ? s.current + 1 : -1;
+    const i = s.questions.findIndex((_, j) => !s.history[j]);
+    return i;
+  }
+
+  function winnersHtml(list, kick) {
+    return list.map((w, i) => `<div class="w"><span class="medal m${i + 1}">${i + 1}</span>${esc(w.nick)}<span class="ms">${(w.ms / 1000).toFixed(1)}초</span>${kick && w.id ? `<button class="x" data-kick="${esc(w.id)}" data-nick="${esc(w.nick)}">내보내기</button>` : ""}</div>`).join("");
+  }
+
+  function render() {
+    const n = nextIndex();
+    const phaseText = { lobby: "대기 중", open: `문제 ${s.qno} 정답 받는 중`, closed: `문제 ${s.qno} 마감` }[s.phase];
+    $("phase").textContent = phaseText;
+    $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
+    $("winners").innerHTML = s.phase === "lobby" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
+    const mb = $("main-btn");
+    if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "close" }); }
+    else {
+      mb.style.background = "";
+      mb.disabled = n < 0;
+      mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `문제 ${n + 1} 정답창 열기`;
+      mb.onclick = () => openQ(n);
+    }
+    $("lobby-btn").disabled = s.phase === "lobby";
+    $("qlist").innerHTML = s.questions.length ? s.questions.map((q, i) => {
+      const h = s.history[i];
+      const res = h ? (h.length ? h.map((w, k) => `${k + 1}. ${esc(w.nick)}`).join("  ") : "정답자 없음") : "";
+      return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">문제 ${i + 1}${q.memo ? ` · ${esc(q.memo)}` : ""}</div><div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
+    }).join("") : `<div class="empty">아직 문제가 없습니다. 아래 '문제 편집'에서 추가하세요.</div>`;
+    if (players && !refreshTimer) refreshTimer = setTimeout(() => { refreshTimer = null; conn.send({ t: "players" }); }, 2000);
+  }
+  let refreshTimer = null;
+
+  function openQ(i) {
+    if (s.phase === "open" && !confirm(`문제 ${s.qno}가 열려 있습니다. 마감하고 문제 ${i + 1}을 열까요?`)) return;
+    if (s.history[i] && !confirm(`문제 ${i + 1}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return;
+    conn.send({ t: "open", index: i });
+  }
+
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]");
+    if (o) return openQ(Number(o.dataset.open));
+    const k = e.target.closest("[data-kick]");
+    if (k && confirm(`'${k.dataset.nick}'을 내보낼까요? 이 기기는 다시 들어올 수 없고, 순위에서도 빠집니다.`)) conn.send({ t: "kick", id: k.dataset.kick });
+  });
+  $("lobby-btn").onclick = () => conn.send({ t: "lobby" });
+  $("reset-btn").onclick = () => confirm("참여자와 결과를 모두 지울까요? 되돌릴 수 없습니다.") && conn.send({ t: "reset" });
+
+  // 문제 편집
+  function editRow(q = { memo: "", answers: [] }) {
+    const div = document.createElement("div");
+    div.className = "edit-row";
+    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><input class="ans" placeholder="정답 (예: 부산일보, 부산 일보)"><input class="memo" placeholder="메모 (선택, 진행자만 봄)">`;
+    div.querySelector(".ans").value = q.answers.join(", ");
+    div.querySelector(".memo").value = q.memo;
+    div.querySelector("button").onclick = () => { div.remove(); numberRows(); };
+    $("erows").appendChild(div);
+    numberRows();
+  }
+  function numberRows() { [...$("erows").children].forEach((r, i) => (r.querySelector(".no").textContent = `문제 ${i + 1}`)); }
+  $("edit-btn").onclick = () => {
+    editing = !editing;
+    $("editor").hidden = !editing;
+    $("edit-btn").textContent = editing ? "편집 닫기" : "문제 편집";
+    if (editing) { $("erows").innerHTML = ""; (s.questions.length ? s.questions : [undefined]).forEach((q) => editRow(q)); }
+  };
+  $("add-btn").onclick = () => { editRow(); $("erows").lastChild.querySelector(".ans").focus(); };
+  $("save-btn").onclick = () => {
+    const questions = [...$("erows").children].map((r) => ({
+      memo: r.querySelector(".memo").value.trim(),
+      answers: r.querySelector(".ans").value.split(",").map((a) => a.trim()).filter(Boolean),
+    })).filter((q) => q.answers.length);
+    if (Object.keys(s.history).length && !confirm("저장하면 지금까지의 문제별 결과 기록이 지워집니다. 저장할까요?")) return;
+    conn.send({ t: "setQuestions", questions });
+    editing = false;
+    $("editor").hidden = true;
+    $("edit-btn").textContent = "문제 편집";
+  };
+
+  // 참여자
+  $("plist-btn").onclick = () => conn.send({ t: "players" });
+  $("search").oninput = renderPlayers;
+  function renderPlayers() {
+    $("search").hidden = false;
+    const q = $("search").value.trim();
+    const list = players.filter((p) => !q || p.nick.includes(q));
+    $("plist").innerHTML = list.length
+      ? list.slice(0, 200).map((p) => `<div class="w">${esc(p.nick)}<button class="x" style="margin-left:auto" data-kick="${esc(p.id)}" data-nick="${esc(p.nick)}">내보내기</button></div>`).join("") + (list.length > 200 ? `<div class="caption">200명까지만 보입니다. 검색하세요.</div>` : "")
+      : `<div class="caption">${players.length ? "검색 결과가 없습니다." : "아직 참여자가 없습니다."}</div>`;
+  }
+
+  $("f-gate").addEventListener("submit", (e) => {
+    e.preventDefault();
+    key = $("key").value.trim();
+    if (!key) return;
+    quizStore.set(KEY, key);
+    $("gate-err").textContent = "";
+    start();
+  });
+  if (key) start(); else $("gate").hidden = false;
+})();
+</script>
+</body>
+</html>

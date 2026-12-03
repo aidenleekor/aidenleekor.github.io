@@ -1,0 +1,102 @@
+/* 애플 기본 앱 톤: 시스템 서체, 회색 배경 위 흰 카드, 시스템 파랑 */
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --fill: rgba(118, 118, 128, 0.12);
+  --label: #000000;
+  --label2: rgba(60, 60, 67, 0.6);
+  --label3: rgba(60, 60, 67, 0.3);
+  --sep: rgba(60, 60, 67, 0.18);
+  --blue: #007aff;
+  --green: #34c759;
+  --red: #ff3b30;
+  --orange: #ff9500;
+  --gold: #ffcc00;
+  --silver: #aeaeb2;
+  --bronze: #d1874b;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --fill: rgba(118, 118, 128, 0.24);
+    --label: #ffffff;
+    --label2: rgba(235, 235, 245, 0.6);
+    --label3: rgba(235, 235, 245, 0.3);
+    --sep: rgba(84, 84, 88, 0.6);
+    --blue: #0a84ff;
+    --green: #30d158;
+    --red: #ff453a;
+    --orange: #ff9f0a;
+    --gold: #ffd60a;
+    --silver: #98989d;
+    --bronze: #c97d43;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", Pretendard,
+    "Malgun Gothic", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--label);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+
+.btn {
+  display: block; width: 100%; padding: 15px 16px; border-radius: 14px;
+  background: var(--blue); color: #fff; font-size: 17px; font-weight: 600;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); opacity: 0.85; }
+.btn:disabled { opacity: 0.35; transform: none; cursor: default; }
+.btn.gray { background: var(--fill); color: var(--blue); }
+.btn.red { background: var(--fill); color: var(--red); }
+.btn.small { display: inline-block; width: auto; padding: 7px 14px; font-size: 15px; border-radius: 999px; }
+
+.field {
+  width: 100%; padding: 15px 16px; border-radius: 14px; border: 0; outline: none;
+  background: var(--card); font-size: 19px; box-shadow: 0 0 0 0.5px var(--sep) inset;
+}
+.field:focus { box-shadow: 0 0 0 2px var(--blue) inset; }
+
+.card { background: var(--card); border-radius: 14px; }
+.caption { color: var(--label2); font-size: 13px; }
+.section-title { color: var(--label2); font-size: 13px; text-transform: uppercase; margin: 22px 16px 7px; }
+
+.pill {
+  position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  background: var(--card); color: var(--label2); font-size: 13px; font-weight: 600;
+  padding: 7px 14px; border-radius: 999px; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12); z-index: 10;
+}
+.pill::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--orange); margin-right: 7px; vertical-align: 1px;
+}
+
+.medal {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 1.9em; height: 1.9em; border-radius: 50%; font-weight: 800; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.m1 { background: var(--gold); color: #3a2c00; }
+.m2 { background: var(--silver); }
+.m3 { background: var(--bronze); }
+
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+.shake { animation: shake 0.45s; }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+
+a.btn { text-align: center; text-decoration: none; }
