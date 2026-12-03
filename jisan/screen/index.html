@@ -17,15 +17,19 @@
   .dot.off { background: var(--orange); }
 
   /* 대기 화면 */
-  #v-lobby { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7vw; }
-  .qr-card { background: #fff; border-radius: 4vh; padding: 3.5vh; box-shadow: 0 1vh 5vh rgba(0, 0, 0, 0.08); }
-  .qr-card img { display: block; width: 52vh; height: 52vh; }
-  .lobby-text h1 { font-size: 9vh; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-  .lobby-text .url { font-size: 5vh; font-weight: 700; color: var(--blue); margin: 3vh 0 1vh; }
-  .lobby-text p { font-size: 3vh; color: var(--label2); line-height: 1.5; }
-  .count { margin-top: 5vh; display: inline-flex; align-items: baseline; gap: 1.2vh; background: var(--card); padding: 2vh 3.2vh; border-radius: 2.4vh; }
-  .count b { font-size: 6vh; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .count span { font-size: 2.8vh; color: var(--label2); font-weight: 600; }
+  /* 대기 화면: 왼쪽 QR·안내, 오른쪽 참여자 닉네임 알약 */
+  #v-lobby { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 33vw; gap: 3vw; margin-top: 2vh; }
+  .lobby-main { display: flex; align-items: center; justify-content: center; gap: 4vw; min-width: 0; }
+  .qr-card { flex: none; background: #fff; border-radius: 4vh; padding: 3.2vh; box-shadow: 0 1vh 5vh rgba(0, 0, 0, 0.08); }
+  .qr-card img { display: block; width: 46vh; height: 46vh; }
+  .lobby-text h1 { font-size: 7.6vh; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+  .lobby-text .url { font-size: 4.4vh; font-weight: 700; color: var(--blue); margin: 3vh 0 1.2vh; }
+  .lobby-text p { font-size: 2.7vh; color: var(--label2); line-height: 1.5; }
+  .chips { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.1vh; padding: 0 0.2vh; }
+  .chip { font-size: 2.6vh; font-weight: 700; padding: 0.9vh 1.9vh; border-radius: 999px; background: var(--bg); white-space: nowrap; transition: background 0.6s, color 0.6s, box-shadow 0.6s; }
+  .chip.new { background: color-mix(in srgb, var(--blue) 14%, var(--card)); color: var(--blue); box-shadow: 0 0 0 0.25vh var(--blue) inset; }
+  .more { padding: 1.6vh 0.6vh 0; color: var(--label2); font-size: 2.4vh; font-weight: 600; text-align: center; }
+  .side .empty-note { color: var(--label3); font-size: 2.6vh; font-weight: 600; text-align: center; line-height: 1.6; padding-top: 12vh; }
 
   /* 범퍼: 다음 문제 번호만 */
   #v-ready { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -63,6 +67,7 @@
   .side-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0.6vh 1.8vh; }
   .side-head h2 { font-size: 3.4vh; font-weight: 800; }
   .side-head span { font-size: 2.4vh; color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .side-head span b { color: var(--label); font-size: 3.4vh; font-weight: 800; margin-right: 0.3vh; }
   .podium { display: grid; gap: 1.2vh; }
   .p { display: flex; align-items: center; gap: 1.8vh; height: 10vh; padding: 0 2vh; border-radius: 2vh; background: var(--bg); }
   .p .medal { font-size: 2.8vh; }
@@ -98,13 +103,19 @@
   </div>
 
   <section id="v-lobby">
-    <div class="qr-card"><img src="../qr.svg" alt="참여 QR코드"></div>
-    <div class="lobby-text">
-      <h1>휴대폰으로<br>참여하세요</h1>
-      <div class="url" data-url></div>
-      <p>QR코드를 찍고 닉네임을 정하세요.<br>정답을 먼저 맞힌 순서대로 화면에 나옵니다.</p>
-      <div class="count"><b data-count>0</b><span>명 참여 중</span></div>
+    <div class="lobby-main">
+      <div class="qr-card"><img src="../qr.svg" alt="참여 QR코드"></div>
+      <div class="lobby-text">
+        <h1>휴대폰으로<br>참여하세요</h1>
+        <div class="url" data-url></div>
+        <p>QR코드를 찍고<br>닉네임을 정하세요.</p>
+      </div>
     </div>
+    <aside class="side">
+      <div class="side-head"><h2>참여자</h2><span><b data-count>0</b>명</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="more" id="more" hidden></div>
+    </aside>
   </section>
 
   <section id="v-ready" hidden>
@@ -165,7 +176,7 @@
       shown = {};
       return;
     }
-    if (lobby) { shown = {}; return; }
+    if (lobby) { shown = {}; renderChips(m); return; }
 
     const live = m.phase === "open";
     $("qno").textContent = m.qno;
@@ -195,6 +206,34 @@
       : (m.winners.length >= 3 && live ? `<div class="hint">4등부터 10등까지 여기에 나옵니다</div>` : "");
     shown = {};
     for (const w of m.winners) shown[w.rank] = w.nick;
+  }
+
+  // 참여자 알약: 최신순으로 채우고, 칸을 넘치는 오래된 닉네임은 빼고 "외 N명"으로 표시합니다.
+  let seen = null; // 이미 화면에 나온 닉네임(처음 불러올 때는 강조하지 않음)
+  function renderChips(m) {
+    const box = $("chips"), more = $("more");
+    const list = m.recent || [];
+    if (!list.length) {
+      box.innerHTML = `<div class="empty-note" style="width:100%">아직 참여자가 없습니다<br>QR을 찍으면 여기에 닉네임이 나와요</div>`;
+      more.hidden = true;
+      seen = new Set();
+      return;
+    }
+    const fresh = seen ? list.filter((n) => !seen.has(n)) : [];
+    box.innerHTML = list.map((n) => `<span class="chip${fresh.includes(n) ? " new pop" : ""}">${esc(n)}</span>`).join("");
+    more.hidden = false; // 칸 높이를 먼저 확정한 뒤 넘치는 알약을 뺍니다
+    more.textContent = " ";
+    const limit = box.clientHeight;
+    let shownCount = 0;
+    for (const el of [...box.children]) {
+      if (el.offsetTop - box.offsetTop + el.offsetHeight > limit) el.remove();
+      else shownCount++;
+    }
+    const rest = m.count - shownCount;
+    more.hidden = rest <= 0;
+    more.textContent = rest > 0 ? `외 ${rest.toLocaleString()}명` : "";
+    seen = new Set(list);
+    if (fresh.length) setTimeout(() => box.querySelectorAll(".chip.new").forEach((el) => el.classList.remove("new")), 2500);
   }
 
   quizConnect("screen", {
