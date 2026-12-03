@@ -57,6 +57,13 @@
     <p>문제가 열리면 이 화면에 정답칸이 나타납니다.<br>화면을 켜 두세요.</p>
   </section>
 
+  <!-- 2-1. 다음 문제 준비(범퍼) -->
+  <section id="v-ready" class="center" hidden>
+    <div class="glyph breath" data-qno></div>
+    <h2>문제 <span data-qno></span> 곧 시작해요</h2>
+    <p>앞 화면에 문제가 나오면<br>이 화면에 정답칸이 열립니다.</p>
+  </section>
+
   <!-- 3. 정답 입력 -->
   <section id="v-answer" hidden>
     <div class="eyebrow">지금 정답을 받는 중</div>
@@ -112,7 +119,7 @@
   };
 
   function show(view) {
-    ["join", "wait", "answer", "won", "closed"].forEach((v) => ($("v-" + v).hidden = v !== view));
+    ["join", "wait", "ready", "answer", "won", "closed"].forEach((v) => ($("v-" + v).hidden = v !== view));
     $("me").hidden = view === "join";
   }
   function fill() {
@@ -128,6 +135,7 @@
     fill();
     if (!joined) return show("join");
     if (st.phase === "lobby") return show("wait");
+    if (st.phase === "ready") { lastQ = -1; return show("ready"); }
     if (st.rank > 0) {
       $("won-medal").className = `medal pop ${st.rank <= 3 ? "m" + st.rank : "mx"}`;
       $("won-medal").textContent = st.rank;

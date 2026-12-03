@@ -26,6 +26,19 @@
   .count b { font-size: 6vh; font-weight: 800; font-variant-numeric: tabular-nums; }
   .count span { font-size: 2.8vh; color: var(--label2); font-weight: 600; }
 
+  /* 범퍼: 다음 문제 번호만 */
+  #v-ready { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #v-ready .kicker { font-size: 3.4vh; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; }
+  #v-ready .big { font-size: 22vh; font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin: 1vh 0 2vh; }
+  #v-ready .sub { font-size: 3.4vh; color: var(--label2); font-weight: 600; }
+  .steps { display: flex; gap: 1.4vh; margin-top: 6vh; }
+  .steps i { width: 1.6vh; height: 1.6vh; border-radius: 50%; background: var(--fill); }
+  .steps i.done { background: var(--label3); }
+  .steps i.now { background: var(--blue); transform: scale(1.35); }
+  #v-ready .corner { position: fixed; left: 4vw; bottom: 4vh; display: flex; align-items: center; gap: 2vh; color: var(--label2); font-size: 2.4vh; font-weight: 600; text-align: left; }
+  #v-ready .corner img { width: 12vh; height: 12vh; background: #fff; padding: 1vh; border-radius: 1.6vh; }
+  #v-ready .corner b { display: block; color: var(--blue); font-size: 3vh; margin-top: 0.4vh; }
+
   /* 문제 화면: 왼쪽 문항, 오른쪽 순위 */
   #v-quiz { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 33vw; gap: 3vw; margin-top: 2vh; }
   .main { display: flex; flex-direction: column; min-width: 0; }
@@ -90,6 +103,14 @@
     </div>
   </section>
 
+  <section id="v-ready" hidden>
+    <div class="kicker">다음 문제</div>
+    <div class="big pop" id="ready-no"></div>
+    <div class="sub">곧 시작합니다 · 휴대폰을 준비하세요</div>
+    <div class="steps" id="steps"></div>
+    <div class="corner"><img src="../qr.svg" alt=""><div>지금 참여<b data-url></b></div></div>
+  </section>
+
   <section id="v-quiz" hidden>
     <div class="main">
       <div class="badges"><span class="badge no">문제 <span id="qno"></span></span><span class="badge" id="status"></span></div>
@@ -130,7 +151,16 @@
     document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = m.count));
     const lobby = m.phase === "lobby";
     $("v-lobby").hidden = !lobby;
-    $("v-quiz").hidden = lobby;
+    const ready = m.phase === "ready";
+    $("v-ready").hidden = !ready;
+    $("v-quiz").hidden = lobby || ready;
+    if (ready) {
+      const no = $("ready-no");
+      if (no.textContent !== `문제 ${m.qno}`) { no.textContent = `문제 ${m.qno}`; no.classList.remove("pop"); void no.offsetWidth; no.classList.add("pop"); }
+      $("steps").innerHTML = Array.from({ length: m.total }, (_, i) => `<i class="${i + 1 < m.qno ? "done" : i + 1 === m.qno ? "now" : ""}"></i>`).join("");
+      shown = [];
+      return;
+    }
     if (lobby) { shown = []; return; }
 
     const live = m.phase === "open";

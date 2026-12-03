@@ -146,16 +146,17 @@
 
   function render() {
     const n = nextIndex();
-    const phaseText = { lobby: "대기 중", open: `문제 ${s.qno} 정답 받는 중`, closed: `문제 ${s.qno} 마감` }[s.phase];
+    const phaseText = { lobby: "대기 중", ready: `문제 ${s.qno} 준비 화면(범퍼)`, open: `문제 ${s.qno} 정답 받는 중`, closed: `문제 ${s.qno} 마감` }[s.phase];
     $("phase").textContent = phaseText;
     $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
-    $("winners").innerHTML = s.phase === "lobby" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
+    $("winners").innerHTML = s.phase === "lobby" || s.phase === "ready" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
     const mb = $("main-btn");
-    if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "close" }); }
+    if (s.phase === "ready") { mb.textContent = `문제 ${s.qno} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "open", index: s.current }); }
+    else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "close" }); }
     else {
       mb.style.background = "";
       mb.disabled = n < 0;
-      mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `문제 ${n + 1} 정답창 열기`;
+      mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `문제 ${n + 1} 준비 화면 띄우기`;
       mb.onclick = () => openQ(n);
     }
     $("lobby-btn").disabled = s.phase === "lobby";
@@ -171,7 +172,7 @@
   function openQ(i) {
     if (s.phase === "open" && !confirm(`문제 ${s.qno}가 열려 있습니다. 마감하고 문제 ${i + 1}을 열까요?`)) return;
     if (s.history[i] && !confirm(`문제 ${i + 1}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return;
-    conn.send({ t: "open", index: i });
+    conn.send({ t: "ready", index: i });
   }
 
   document.addEventListener("click", (e) => {
