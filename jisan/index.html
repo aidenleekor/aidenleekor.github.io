@@ -114,7 +114,7 @@
     nick_length: "닉네임은 1~10자로 정해 주세요.",
     nick_bad: "쓸 수 없는 단어가 들어 있어요.",
     nick_taken: "다른 사람이 쓰는 닉네임이에요. 다른 닉네임을 정해 주세요.",
-    banned: "진행자가 이 기기의 참여를 막았습니다.",
+    nick_blocked: "쓸 수 없는 닉네임이에요. 다른 닉네임을 정해 주세요.",
     full: "참여 인원이 가득 찼어요.",
   };
 
@@ -216,8 +216,17 @@
         $("join-btn").disabled = false;
         if (m.code === "not_joined") { if (me.nick) conn.send({ t: "join", id: me.id, nick: me.nick }); return; }
         if (m.code === "banned") { blocked = true; $("join-btn").disabled = true; }
-        if (m.code === "nick_taken" || m.code === "nick_bad" || m.code === "nick_length") { delete me.nick; quizStore.set(KEY, me); }
+        if (["nick_taken", "nick_bad", "nick_length", "nick_blocked"].includes(m.code)) { delete me.nick; quizStore.set(KEY, me); }
         $("join-msg").textContent = ERR[m.code] || "잠시 뒤 다시 시도해 주세요.";
+        render();
+      } else if (m.t === "kicked") {
+        joined = false;
+        delete me.nick;
+        quizStore.set(KEY, me);
+        lastQ = -1;
+        $("nick").value = "";
+        $("join-msg").className = "msg";
+        $("join-msg").textContent = "진행자가 닉네임을 정리했어요. 새 닉네임으로 다시 입장하세요.";
         render();
       } else if (m.t === "reset") {
         joined = false;
