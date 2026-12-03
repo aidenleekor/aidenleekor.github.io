@@ -77,7 +77,7 @@
     <div class="tools"><button class="btn gray" id="edit-btn">문제 편집</button></div>
 
     <div id="editor" hidden>
-      <div class="section-title">문제 편집 · 정답은 띄어쓰기 없이 한글 1~8자, 여러 개면 쉼표(,)</div>
+      <div class="section-title">문제 편집 · 정답은 하나, 띄어쓰기 없이 한글 1~8자</div>
       <div class="card list" id="erows"></div>
       <div class="tools">
         <button class="btn gray" id="add-btn">문제 추가</button>
@@ -246,9 +246,9 @@
   function editRow(q = { text: "", answers: [] }) {
     const div = document.createElement("div");
     div.className = "edit-row";
-    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보,부일)">`;
-    div.querySelector(".ans").value = q.answers.join(",");
-    quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ,]/g, max: 8, sep: "," });
+    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보)">`;
+    div.querySelector(".ans").value = q.answers[0] || "";
+    quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g, max: 8 });
     div.querySelector(".text").value = q.text || "";
     div.querySelector("button").onclick = () => { div.remove(); numberRows(); };
     $("erows").appendChild(div);
@@ -265,7 +265,7 @@
   $("save-btn").onclick = () => {
     const questions = [...$("erows").children].map((r) => ({
       text: r.querySelector(".text").value.trim(),
-      answers: r.querySelector(".ans").value.split(",").map((a) => a.normalize("NFC").trim()).filter(Boolean),
+      answers: [r.querySelector(".ans").value.normalize("NFC").trim()].filter(Boolean),
     }));
     for (const [i, q] of questions.entries()) {
       const wrong = q.answers.filter((a) => !/^[가-힣]{1,8}$/.test(a));
