@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>업무보고 · 복직 전 이사 검토 및 써밋 임대·매매 전략</title>
+<link rel="icon" href="saebom-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@700;900&display=swap">
+<style>
+:root{
+  --ink:#000; --sub:#333; --muted:#666; --navy:#1E2F6B; --lav:#EEEFFB;
+  --green:#2E7D4F; --green-bg:#EAF4EE; --orange:#B8571B; --orange-bg:#FBEFE6;
+  --gray:#8A93A3; --gray-bg:#F1F3F6; --dnavy:#1F3A5F; --navy-soft:#E9EEF5;
+  --head:"Noto Sans KR",sans-serif; --myeong:"Nanum Myeongjo",serif; --gulim:"Nanum Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#D9DCE1;color:var(--ink);word-break:keep-all;font-family:var(--myeong)}
+.desk{padding:32px 0 48px;display:flex;flex-direction:column;align-items:center}
+.fit{width:794px;position:relative}
+.scaler{width:794px;transform-origin:0 0}
+.page{width:794px;height:1123px;background:#fff;position:relative;padding:40px 56px 56px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 34px rgba(0,0,0,.14);overflow:hidden}
+.page + .page{margin-top:28px}
+.pno{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:var(--gulim);font-size:11.5px;color:var(--muted)}
+
+/* ===== header ===== */
+.slogan{display:flex;align-items:center;gap:9px;height:46px;margin-bottom:4px}
+.slogan img{width:42px;height:42px}
+.slogan .s1{font-family:var(--gulim);font-size:11px;font-weight:700;color:#D6337F;letter-spacing:.02em;line-height:1.2}
+.slogan .s2{font-family:var(--head);font-weight:900;font-size:17px;line-height:1.2;letter-spacing:-0.02em;
+  background:linear-gradient(90deg,#E83E8C,#7B4BC4 55%,#1F3A5F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr{display:grid;grid-template-columns:206px 1fr 262px;align-items:start;gap:10px}
+table.reg{border-collapse:collapse;font-family:var(--gulim);font-size:11.5px;width:206px}
+.reg td{border:1px solid #000;height:22px;padding:0 6px;text-align:center;white-space:nowrap}
+.reg td:first-child{width:62px;letter-spacing:.04em}
+.upmu{font-family:var(--head);font-weight:900;font-size:50px;letter-spacing:-0.02em;text-align:center;line-height:1;padding-top:20px}
+table.sign{border-collapse:collapse;font-family:var(--gulim);width:262px;table-layout:fixed}
+.sign td{border:1px solid #000;text-align:center;font-size:11px}
+.sign tr.r1 td{height:34px;letter-spacing:.02em}
+.sign tr.r2 td{height:54px;vertical-align:bottom;padding-bottom:8px;font-size:13px;font-weight:700;position:relative;letter-spacing:.06em}
+.sign .dt{position:absolute;top:5px;right:5px;font-size:9.5px;font-weight:400;letter-spacing:0}
+
+.title{display:flex;gap:10px;align-items:baseline;margin-top:16px;padding-bottom:5px;
+  border-bottom:3px double #000;font-family:var(--head);font-weight:900}
+.title .lbl{font-size:23px;white-space:nowrap;letter-spacing:.12em}
+.title .tx{font-size:23px;letter-spacing:-0.03em}
+.gist{margin-top:8px;background:var(--lav);border-top:1.5px solid #000;border-bottom:1.5px solid #000;
+  padding:7px 16px;font-size:15.5px;line-height:1.65;text-indent:1em;letter-spacing:-0.01em}
+
+/* ===== body ===== */
+.sec{display:flex;align-items:center;gap:12px;margin:15px 0 6px}
+.sec .rn{width:30px;height:30px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Times New Roman",serif;font-size:19px;font-weight:700}
+.sec h2{font-family:var(--head);font-weight:900;font-size:20px;letter-spacing:.06em}
+.sec h2 small{font-size:20px;letter-spacing:-0.02em}
+.it{position:relative;padding-left:24px;font-size:15px;line-height:1.62;margin-top:3px;letter-spacing:-0.02em}
+.it::before{content:"❍";position:absolute;left:2px;top:0;font-size:14px}
+.it b,.dash b{font-weight:800}
+.dash{position:relative;padding-left:40px;font-size:14.5px;line-height:1.6;margin-top:1px;letter-spacing:-0.02em}
+.dash::before{content:"-";position:absolute;left:26px;top:0}
+.ref{font-size:13px;line-height:1.55;color:var(--sub);letter-spacing:-0.02em}
+.ref.h{padding-left:24px;margin-top:5px;font-weight:800;color:#000}
+.ref.d{position:relative;padding-left:40px}
+.ref.d::before{content:"-";position:absolute;left:26px;top:0}
+.lead-flex{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lead-flex .to{flex:none;font-weight:800;color:var(--navy)}
+
+table.t{width:100%;border-collapse:collapse;font-family:var(--gulim);font-size:12.8px;line-height:1.5;margin-top:6px;border-top:2px solid #000;border-bottom:2px solid #000}
+.t th,.t td{border:1px solid #444;padding:5px 8px;vertical-align:middle}
+.t tr > :first-child{border-left:0} .t tr > :last-child{border-right:0}
+.t thead th{background:#E6E6E6;font-weight:800;text-align:center;letter-spacing:.04em}
+.t tbody th{background:#F4F4F4;font-weight:800;text-align:center;width:17%}
+.t td.g{background:var(--green-bg)} .t td.b{background:var(--orange-bg)}
+.t .mk{font-weight:800;margin-right:6px}
+.t .g .mk{color:var(--green)} .t .b .mk{color:var(--orange)}
+.unit{text-align:right;font-family:var(--gulim);font-size:11px;color:var(--muted);margin-top:3px}
+
+.lab{display:grid;grid-template-columns:76px 1fr;padding-left:24px;position:relative;font-size:15px;line-height:1.62;margin-top:3px;letter-spacing:-0.02em}
+.lab::before{content:"❍";position:absolute;left:2px;top:0;font-size:14px}
+.lab .k{font-weight:800;white-space:pre}
+.attach{margin-top:12px;display:flex;justify-content:space-between;font-size:14.5px;letter-spacing:-0.01em}
+.attach .k{font-weight:800;margin-right:14px}
+
+/* ===== page 2 ===== */
+.att-tag{display:inline-block;border:1.5px solid #000;font-family:var(--head);font-weight:700;font-size:14px;padding:3px 12px;letter-spacing:.06em}
+.att-title{text-align:center;margin:10px 0 4px}
+.att-title .a1{font-family:var(--head);font-weight:900;font-size:24px;letter-spacing:.06em}
+.att-title .a2{font-family:var(--myeong);font-weight:800;font-size:15.5px;margin-top:2px;color:var(--sub)}
+.legend{display:flex;justify-content:center;gap:18px;font-family:var(--gulim);font-size:11.5px;color:var(--sub);margin:8px 0 10px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border:1.5px solid;border-radius:2px}
+.dg-box{width:640px;height:792px;position:relative;margin:0 auto}
+.dg{position:absolute;left:0;top:0;width:800px;height:990px;transform:scale(.8);transform-origin:0 0;font-family:var(--gulim)}
+.dg .box{position:absolute;border-radius:8px;border:2px solid #9AA5B5;background:#fff;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.3}
+.dg .t{font-size:19px;font-weight:800}
+.dg .d{font-size:15.5px;color:#444;margin-top:5px;line-height:1.45}
+.dg .q{background:var(--dnavy);border-color:var(--dnavy)} .dg .q .t{color:#fff}
+.dg .opt2{border:2.5px solid var(--dnavy)} .dg .opt2 .t{color:var(--dnavy)}
+.dg .green{background:var(--green-bg);border-color:var(--green)} .dg .green .t{color:#1F6B41}
+.dg .orange{background:var(--orange-bg);border-color:var(--orange)} .dg .orange .t{color:#9A4716}
+.dg .gray{background:var(--gray-bg);border-color:var(--gray)}
+.dg .navy{background:var(--navy-soft);border-color:var(--dnavy)} .dg .navy .t{color:var(--dnavy)}
+.dg .common{position:absolute;left:28px;width:744px;top:912px;border-radius:8px;background:var(--dnavy);color:#fff;padding:14px 18px;text-align:center;font-size:17px;line-height:1.45}
+.dg .common b{font-weight:800}
+.dg svg{position:absolute;left:0;top:0;width:800px;height:990px;overflow:visible}
+.dg .lbl{font-size:14px;font-weight:700;fill:#444;font-family:inherit}
+.emblem{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:12px}
+.emblem img{width:52px;height:52px}
+.emblem .w1{font-family:var(--head);font-weight:900;font-size:25px;letter-spacing:-0.01em;color:#2B2B2B;line-height:1.1}
+.emblem .w2{font-family:var(--gulim);font-size:12px;color:var(--muted);letter-spacing:.45em;text-align:center;margin-top:2px}
+
+.print-btn{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:10;border:0;background:var(--navy);color:#fff;font-family:var(--gulim);font-weight:800;font-size:14px;border-radius:999px;padding:11px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .desk{padding:0;display:block}
+  .fit{width:auto!important;height:auto!important}
+  .scaler{transform:none!important;width:auto}
+  .page,.page + .page{margin:0!important;box-shadow:none;width:210mm;height:297mm;break-after:page}
+  .page:last-child{break-after:auto}
+  .print-btn{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="desk"><div class="fit" id="fit"><div class="scaler">
+
+<!-- ================= page 1 ================= -->
+<article class="page">
+  <div class="slogan">
+    <img src="saebom-logo.png" alt="새봄광역시 로고">
+    <div><div class="s1">웃음 대전환의 중심</div><div class="s2">새봄수도 우리집</div></div>
+  </div>
+  <div class="hdr">
+    <table class="reg">
+      <tr><td>등록번호</td><td>우리집생활과-1204</td></tr>
+      <tr><td>등록일자</td><td>2026. 12. 4.</td></tr>
+      <tr><td>결재일자</td><td>2026. 12. 4.</td></tr>
+      <tr><td>공개구분</td><td>온 가족 공개</td></tr>
+    </table>
+    <div class="upmu">업무보고</div>
+    <table class="sign">
+      <tr class="r1"><td>주무관</td><td>생활국장</td><td>가장</td></tr>
+      <tr class="r2"><td>이새봄</td><td>이상배</td><td><span class="dt">2026. 12. 4.</span>오현진</td></tr>
+    </table>
+  </div>
+
+  <div class="title"><span class="lbl">제 목 :</span><span class="tx">복직 전 이사 검토 및 써밋 임대·매매 전략</span></div>
+  <div class="gist">복직 전 이사를 위해 써밋 전월세를 매매와 함께 지금 내놓을지 검토한 결과 보고임.</div>
+
+  <div class="sec"><span class="rn">Ⅰ</span><h2>결정할 것</h2></div>
+  <div class="it"><b>전월세를 지금 내놓을지 여부</b></div>
+  <div class="dash"><b>1안. 전월세도 내놓기:</b> 전세 5.5억(최저 5.4억), 월세 5,000/200(최저 180)*</div>
+  <div class="dash"><b>2안. 현행 유지(매매만):</b> 8월(취득세 추징 종료·디아이엘 입주장 이후)에 시장 보고 임대 여부 판단</div>
+  <div class="ref h">*최저선 근거</div>
+  <div class="ref d"><b>전세 5.4억</b>: 대출 상환 4.8억 + 추징·수수료 약 0.08억 + 봄여름4차 월세 보증금 0.5억 = 5.38억. 이보다 낮으면 이사 자금 부족</div>
+  <div class="ref d"><b>월세 5,000/180</b>: 2027-07부터 시작되는 써밋 원리금(약 180만 원)을 월세로 상쇄</div>
+
+  <div class="sec"><span class="rn">Ⅱ</span><h2>두 안의 장단점</h2></div>
+  <div class="it">1안은 <b>생활(라이딩)</b> 쪽, 2안은 <b>자산(팔 자유·돈)</b> 쪽에 유리</div>
+  <table class="t">
+    <thead><tr><th>비 교</th><th>1안. 매매 + 전월세</th><th>2안. 매매만</th></tr></thead>
+    <tbody>
+      <tr><th>라이딩</th><td class="g"><span class="mk">유리</span>성사되면 바로 끝</td><td class="b"><span class="mk">불리</span>6개월(8월까지) 넘게 유지 가능성</td></tr>
+      <tr><th>써밋 팔 자유</th><td class="b"><span class="mk">불리</span>임대되면 최대 2031년 초까지 묶임</td><td class="g"><span class="mk">유리</span>언제든 매도 가능</td></tr>
+      <tr><th>한 번에 드는 돈</th><td class="b"><span class="mk">불리</span>추징·수수료 약 800만 원</td><td class="g"><span class="mk">유리</span>0원</td></tr>
+      <tr><th>매달 주거비</th><td class="g"><span class="mk">유리</span>월세 성사 시 월 30만 원 절약</td><td>변화 없음</td></tr>
+      <tr><th>성사 가능성</th><td class="g">상대적으로 높음: 전월세 매물 부족</td><td class="b">상대적으로 낮음: 부동산 매수세 약함</td></tr>
+    </tbody>
+  </table>
+  <div class="unit">(초록 = 유리, 주황 = 불리)</div>
+
+  <div class="sec"><span class="rn">Ⅲ</span><h2>핵심 판단</h2></div>
+  <div class="it lead-flex"><span>복직 후 출퇴근 라이딩(하루 약 1시간)을 6개월까지 감수할 수 있는가?</span><span class="to">→ 2안 유리</span></div>
+  <div class="it lead-flex"><span>임대가 성사되면 써밋을 2031년 초까지 보유해도 괜찮은가?</span><span class="to">→ 1안 유리</span></div>
+
+  <div class="sec"><span class="rn">Ⅳ</span><h2>권고 : <small>1안(매매 + 전월세 같이 내놓기)</small></h2></div>
+  <div class="lab"><span class="k">(근  거)</span><span>안 나가도 손해 없음<br>2안도 결국 임대로 갈 가능성 큼(부산 집값 6개월 연속 하락, 거래 전년 대비 20~30% 감소)</span></div>
+  <div class="lab"><span class="k">(단  점)</span><span>추징 약 700만 원, 2031년 초까지 매도 어려움, 추후 시장 예측 어려움(신축빨 감소 위험)</span></div>
+  <div class="lab"><span class="k">(장  점)</span><span>복직 전 이사 성공 시 라이딩 약 5~6개월(100시간 이상) 제거, 긴급 상황 대처 유연성 확보</span></div>
+
+  <div class="attach"><span><span class="k">붙임</span>경우의 수 도식 1부.</span><span>끝.</span></div>
+  <div class="pno">- 1 -</div>
+</article>
+
+<!-- ================= page 2 ================= -->
+<article class="page">
+  <span class="att-tag">붙임 1</span>
+  <div class="att-title"><div class="a1">경우의 수</div><div class="a2">1안이 안 나가면 2안과 같은 길로 합쳐짐</div></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--green-bg);border-color:var(--green)"></i>봄여름4차로 이사</span>
+    <span><i class="sw" style="background:var(--orange-bg);border-color:var(--orange)"></i>출퇴근 라이딩</span>
+    <span><i class="sw" style="background:var(--gray-bg);border-color:var(--gray)"></i>기다림·유지</span>
+  </div>
+  <div class="dg-box">
+    <div class="dg" id="dg">
+      <div class="box q" id="Q" style="left:200px;top:18px;width:400px;height:58px"><div class="t">지금 결정: 전월세도 같이 내놓을까?</div></div>
+      <div class="box opt2" id="O1" style="left:28px;top:136px;width:372px;height:80px"><div class="t">1안: 매매 + 전월세 같이</div><div class="d">전세 5.5억 · 월세 5,000/200</div></div>
+      <div class="box opt2" id="O2" style="left:490px;top:136px;width:282px;height:80px"><div class="t">2안: 매매만</div><div class="d">8월에 임대 다시 판단</div></div>
+      <div class="box gray" id="J" style="left:28px;top:284px;width:148px;height:78px"><div class="t">전세 계약</div><div class="d">5.4억 이상</div></div>
+      <div class="box gray" id="W" style="left:192px;top:284px;width:164px;height:78px"><div class="t">월세 계약</div><div class="d">5,000/180 이상</div></div>
+      <div class="box gray" id="N" style="left:410px;top:284px;width:140px;height:78px"><div class="t">안 나감</div><div class="d">2안과 같은 길</div></div>
+      <div class="box green" id="M1" style="left:28px;top:430px;width:262px;height:136px"><div class="t">봄여름4차로 이사</div><div class="d">2월 전 계약이면 라이딩 0<br>추징·수수료 약 800만 원<br>2031-02까지 써밋 보유</div></div>
+      <div class="box orange" id="R" style="left:450px;top:440px;width:322px;height:116px"><div class="t">3월부터 라이딩</div><div class="d">하루 약 1시간 추가<br>1안은 임대 매물 유지·5월 점검</div></div>
+      <div class="box navy" id="A" style="left:420px;top:636px;width:352px;height:84px"><div class="t">8월 재판단</div><div class="d">추징 끝 · 디아이엘 입주장 이후</div></div>
+      <div class="box green" id="L" style="left:236px;top:786px;width:300px;height:96px"><div class="t">임대 놓고 이사</div><div class="d">추징 0<br>2031-02까지 써밋 보유</div></div>
+      <div class="box gray" id="K" style="left:570px;top:786px;width:202px;height:96px"><div class="t">매매만 계속</div><div class="d">라이딩 계속</div></div>
+      <div class="common"><b>공통</b> · 어느 시점이든 매매가 9.2억 이상에 성사되면 매도 후 이사<br>(잔금이 8월 이후면 추징 0)</div>
+      <svg id="arrows" viewBox="0 0 800 990"><defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+        <marker id="ahg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2E7D4F"/></marker>
+      </defs></svg>
+    </div>
+  </div>
+  <div class="emblem">
+    <img src="saebom-logo.png" alt="">
+    <div><div class="w1">새봄광역시</div><div class="w2">(생활국)</div></div>
+  </div>
+  <div class="pno">- 2 -</div>
+</article>
+
+</div></div></div>
+<button class="print-btn" type="button" onclick="window.print()">인쇄 · PDF 저장</button>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("arrows");
+  const G = "#2E7D4F", S = "#6B7280";
+  const R = id => { const e = document.getElementById(id); const l = e.offsetLeft, t = e.offsetTop, w = e.offsetWidth, h = e.offsetHeight; return { left: l, top: t, width: w, height: h, right: l + w, bottom: t + h }; };
+  const cx = r => r.left + r.width / 2;
+  function path(d, green) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none");
+    p.setAttribute("stroke", green ? G : S); p.setAttribute("stroke-width", "2.2"); p.setAttribute("marker-end", green ? "url(#ahg)" : "url(#ah)"); svg.appendChild(p); }
+  function pill(x, y, label, green) { const g = document.createElementNS(NS, "g"); const t = document.createElementNS(NS, "text");
+    t.setAttribute("class", "lbl"); t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "central");
+    if (green) t.style.fill = G; t.textContent = label; g.appendChild(t); svg.appendChild(g); const b = t.getBBox();
+    const r = document.createElementNS(NS, "rect"); r.setAttribute("x", b.x - 8); r.setAttribute("y", b.y - 3); r.setAttribute("width", b.width + 16);
+    r.setAttribute("height", b.height + 6); r.setAttribute("rx", (b.height + 6) / 2); r.setAttribute("fill", "#fff");
+    r.setAttribute("stroke", green ? G : "#9AA5B5"); r.setAttribute("stroke-width", "1.4"); g.insertBefore(r, t); g.setAttribute("transform", `translate(${x},${y})`); }
+  function text(x, y, label, green) { const t = document.createElementNS(NS, "text"); t.setAttribute("class", "lbl"); t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle"); if (green) t.style.fill = G; t.textContent = label; svg.appendChild(t); }
+  function elbow(x1, y1, yb, x2, y2, green) { const r = 10, s = x2 > x1 ? 1 : -1;
+    path(`M${x1},${y1} L${x1},${yb - r} Q${x1},${yb} ${x1 + s * r},${yb} L${x2 - s * r},${yb} Q${x2},${yb} ${x2},${yb + r} L${x2},${y2}`, green); }
+  function draw() {
+    const Q = R("Q"), O1 = R("O1"), O2 = R("O2"), J = R("J"), W = R("W"), N = R("N"), M1 = R("M1"), RR = R("R"), A = R("A"), L = R("L"), K = R("K");
+    const yb1 = (Q.bottom + O1.top) / 2;
+    elbow(cx(Q) - 40, Q.bottom + 1, yb1, cx(O1), O1.top - 3); elbow(cx(Q) + 40, Q.bottom + 1, yb1, cx(O2), O2.top - 3);
+    pill((cx(Q) - 40 + cx(O1)) / 2, yb1, "예"); pill((cx(Q) + 40 + cx(O2)) / 2, yb1, "아니오");
+    const yb2 = (O1.bottom + J.top) / 2;
+    [J, W, N].forEach(B => elbow(cx(O1), O1.bottom + 1, yb2, cx(B), B.top - 3));
+    path(`M${cx(J)},${J.bottom + 1} L${cx(J)},${M1.top - 3}`, true); path(`M${cx(W)},${W.bottom + 1} L${cx(W)},${M1.top - 3}`, true);
+    path(`M${cx(N)},${N.bottom + 1} L${cx(N)},${RR.top - 3}`); path(`M${cx(O2)},${O2.bottom + 1} L${cx(O2)},${RR.top - 3}`);
+    pill(cx(O2), (O2.bottom + N.top + N.height / 2) / 2 + 20, "안 팔리면");
+    const ym = M1.top + M1.height / 2, mx = (RR.left + M1.right) / 2;
+    path(`M${RR.left - 1},${ym} L${M1.right + 3},${ym}`, true); pill(mx, ym - 20, "3~7월 임대 계약(1안)", true); text(mx, ym + 24, "추징 내고 이사", true);
+    path(`M${cx(RR)},${RR.bottom + 1} L${cx(RR)},${A.top - 3}`); pill(cx(RR), (RR.bottom + A.top) / 2, "7월까지 무성사");
+    const yb3 = (A.bottom + L.top) / 2;
+    elbow(cx(A) - 30, A.bottom + 1, yb3, cx(L), L.top - 3, true); pill((cx(A) - 30 + cx(L)) / 2, yb3, "매수세 약하면", true);
+    path(`M${cx(K)},${A.bottom + 1} L${cx(K)},${K.top - 3}`); pill(cx(K), (A.bottom + K.top) / 2, "매수세 회복되면");
+  }
+  const scaler = document.querySelector(".scaler"), box = document.getElementById("fit");
+  function fit() { const s = Math.min(1, (document.documentElement.clientWidth - 24) / 794); const h = scaler.offsetHeight;
+    scaler.style.transform = s < 1 ? `scale(${s})` : ""; box.style.width = 794 * s + "px"; box.style.height = h * s + "px"; }
+  fit(); window.addEventListener("resize", fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { draw(); fit(); });
+})();
+</script>
+</body>
+</html>
