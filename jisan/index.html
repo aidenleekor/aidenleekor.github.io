@@ -62,14 +62,14 @@
   <!-- 2-1. 다음 문제 준비(범퍼) -->
   <section id="v-ready" class="center" hidden>
     <div class="glyph breath" data-qno></div>
-    <h2>문제 <span data-qno></span> 곧 시작해요</h2>
+    <h2><span data-qlabel></span> 곧 시작해요</h2>
     <p>앞 화면에 문제가 나오면<br>이 화면에 정답칸이 열립니다.</p>
   </section>
 
   <!-- 3. 정답 입력 -->
   <section id="v-answer" hidden>
     <div class="eyebrow">지금 정답을 받는 중</div>
-    <div class="qno">문제 <span data-qno></span></div>
+    <div class="qno"><span data-qlabel></span></div>
     <p class="lead">앞 화면의 문제를 보고 정답을 입력하세요.</p>
     <form id="f-answer" autocomplete="off">
       <input class="field" id="ans" placeholder="정답 (한글, 띄어쓰기 없이)" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
@@ -90,7 +90,7 @@
   <!-- 5. 마감 -->
   <section id="v-closed" class="center" hidden>
     <div class="glyph gray">✓</div>
-    <h2>문제 <span data-qno></span> 마감</h2>
+    <h2><span data-qlabel></span> 마감</h2>
     <p>다음 문제를 기다려 주세요.</p>
     <div class="answer-chip" id="closed-answer" hidden>정답 <b></b></div>
     <div class="list card" id="closed-list" hidden></div>
@@ -128,6 +128,7 @@
   function fill() {
     document.querySelectorAll("[data-nick]").forEach((el) => (el.textContent = me.nick || ""));
     document.querySelectorAll("[data-qno]").forEach((el) => (el.textContent = st.qno));
+    document.querySelectorAll("[data-qlabel]").forEach((el) => (el.textContent = st.practice ? "연습 문제" : `문제 ${st.qno}`));
   }
   function chip(el, answer) {
     el.hidden = !answer;
@@ -149,8 +150,8 @@
       return show("won");
     }
     if (st.phase === "open") {
-      if (lastQ !== st.qno) {
-        lastQ = st.qno;
+      if (lastQ !== st.qi) {
+        lastQ = st.qi;
         $("ans").value = "";
         $("ans-msg").textContent = "";
         endCooldown();

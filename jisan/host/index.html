@@ -83,7 +83,7 @@
         <button class="btn gray" id="add-btn">문제 추가</button>
         <button class="btn" id="save-btn">저장</button>
       </div>
-      <p class="caption" style="margin:10px 4px">학생도 한글로만, 띄어쓰기 없이 입력합니다. 문항은 정답창을 열 때 스크린에 나옵니다. 10명이 맞히면 자동 마감합니다.</p>
+      <p class="caption" style="margin:10px 4px">학생도 한글로만, 띄어쓰기 없이 입력합니다. 문항은 정답창을 열 때 스크린에 나옵니다. 1~5등이 차고 10명 이상 맞히면 자동 마감합니다. 연습 문제는 상품 기록을 남기지 않습니다.</p>
     </div>
 
     <div class="section-title">결과 기록 · 마감할 때마다 자동 저장</div>
@@ -151,30 +151,39 @@
     return i;
   }
 
+  // 연습 문제는 '연습 문제', 본문제는 연습을 뺀 순서대로 번호를 매깁니다.
+  function L(i, qs = s.questions) {
+    const q = qs[i];
+    if (q?.practice) return "연습 문제";
+    return `문제 ${q ? qs.slice(0, i + 1).filter((x) => !x.practice).length : i + 1}`;
+  }
+  const LE = (e) => (e.practice ? "연습 문제" : `문제 ${e.qno}`);
+
   function winnersHtml(list, kick) {
     return list.map((w, i) => { const r = w.rank || i + 1; return `<div class="w"><span class="medal ${r <= 3 ? "m" + r : "mx"}">${r}</span>${esc(w.nick)}${w.champ ? `<span class="caption">상품 받음</span>` : ""}<span class="ms">${(w.ms / 1000).toFixed(1)}초</span>${kick && w.id ? `<button class="x" data-kick="${esc(w.id)}" data-nick="${esc(w.nick)}">내보내기</button>` : ""}</div>`; }).join("");
   }
 
   function render() {
     const n = nextIndex();
-    const phaseText = { lobby: "대기 중", ready: `문제 ${s.qno} 준비 화면(범퍼)`, open: `문제 ${s.qno} 정답 받는 중`, closed: `문제 ${s.qno} 마감` }[s.phase];
+    const cur = L(s.current);
+    const phaseText = { lobby: "대기 중", ready: `${cur} 준비 화면(범퍼)`, open: `${cur} 정답 받는 중`, closed: `${cur} 마감` }[s.phase];
     $("phase").textContent = phaseText;
     $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
     $("winners").innerHTML = s.phase === "lobby" || s.phase === "ready" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
     const mb = $("main-btn");
-    if (s.phase === "ready") { mb.textContent = `문제 ${s.qno} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "open", index: s.current }); }
+    if (s.phase === "ready") { mb.textContent = `${cur} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "open", index: s.current }); }
     else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "close" }); }
     else {
       mb.style.background = "";
       mb.disabled = n < 0;
-      mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `문제 ${n + 1} 준비 화면 띄우기`;
+      mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `${L(n)} 준비 화면 띄우기`;
       mb.onclick = () => openQ(n);
     }
     $("lobby-btn").disabled = s.phase === "lobby";
     $("qlist").innerHTML = s.questions.length ? s.questions.map((q, i) => {
       const h = s.history[i];
       const res = h ? (h.length ? h.slice(0, 5).map((w, k) => `${w.rank || k + 1}. ${esc(w.nick)}`).join("  ") + (h.length > 5 ? `  외 ${h.length - 5}명` : "") : "정답자 없음") : "";
-      return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">문제 ${i + 1}</div>${q.text ? `<div class="c" style="color:var(--label)">${esc(q.text)}</div>` : ""}<div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
+      return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">${L(i)}${q.practice ? ` <span class="caption">· 상품 기록 안 함</span>` : ""}</div>${q.text ? `<div class="c" style="color:var(--label)">${esc(q.text)}</div>` : ""}<div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
     }).join("") : `<div class="empty">아직 문제가 없습니다. 아래 '문제 편집'에서 추가하세요.</div>`;
     renderLog();
     if (players && !refreshTimer) refreshTimer = setTimeout(() => { refreshTimer = null; conn.send({ t: "players" }); }, 2000);
@@ -182,8 +191,8 @@
   let refreshTimer = null;
 
   function openQ(i) {
-    if (s.phase === "open" && !confirm(`문제 ${s.qno}가 열려 있습니다. 마감하고 문제 ${i + 1}을 열까요?`)) return;
-    if (s.history[i] && !confirm(`문제 ${i + 1}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return;
+    if (s.phase === "open" && !confirm(`${L(s.current)}가 열려 있습니다. 마감하고 ${L(i)}을 열까요?`)) return;
+    if (s.history[i] && !confirm(`${L(i)}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return;
     conn.send({ t: "ready", index: i });
   }
 
@@ -203,12 +212,12 @@
   const ymd = (t) => { const d = new Date(t); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; };
   function rounds() {
     const seen = {};
-    return s.log.map((e) => ({ ...e, round: (seen[e.qno] = (seen[e.qno] || 0) + 1) }));
+    return s.log.map((e) => { const k = LE(e); return { ...e, round: (seen[k] = (seen[k] || 0) + 1) }; });
   }
   function renderLog() {
     const list = rounds();
     $("log").innerHTML = list.length ? list.map((e) => `<div class="item" style="align-items:flex-start"><div class="body">
-      <div class="t">문제 ${e.qno}${e.round > 1 ? ` (${e.round}회차)` : ""} <span class="caption">· ${ymd(e.at)} ${hhmm(e.at)} · 답안 ${e.attempts}건</span></div>
+      <div class="t">${LE(e)}${e.round > 1 ? ` (${e.round}회차)` : ""} <span class="caption">· ${ymd(e.at)} ${hhmm(e.at)} · 답안 ${e.attempts}건</span></div>
       ${e.text ? `<div class="c" style="color:var(--label)">${esc(e.text)}</div>` : ""}
       <div class="c">정답: ${esc(e.answers.join(", "))}</div>
       ${e.winners.length ? winnersHtml(e.winners, false) : `<div class="c">정답자 없음</div>`}
@@ -217,7 +226,7 @@
   }
   function logText() {
     return `${C.title} 결과\n\n` + rounds().map((e) =>
-      `문제 ${e.qno}${e.round > 1 ? ` (${e.round}회차)` : ""} · ${hhmm(e.at)}\n` + (e.text ? `${e.text}\n` : "") + `정답: ${e.answers.join(", ")}\n` +
+      `${LE(e)}${e.round > 1 ? ` (${e.round}회차)` : ""} · ${hhmm(e.at)}\n` + (e.text ? `${e.text}\n` : "") + `정답: ${e.answers.join(", ")}\n` +
       (e.winners.length ? e.winners.map((w, i) => `${w.rank || i + 1}등 ${w.nick}${w.champ ? " (상품 받음)" : ""} (${(w.ms / 1000).toFixed(1)}초)`).join("\n") : "정답자 없음")
     ).join("\n\n");
   }
@@ -230,7 +239,7 @@
     const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
     const rows = [["날짜", "시각", "문제", "회차", "문항", "정답", "순위", "닉네임", "걸린 시간(초)", "이전 상품"]];
     for (const e of rounds()) {
-      const base = [ymd(e.at), hhmm(e.at), e.qno, e.round, e.text, e.answers.join(", ")];
+      const base = [ymd(e.at), hhmm(e.at), e.practice ? "연습" : e.qno, e.round, e.text, e.answers.join(", ")];
       if (!e.winners.length) rows.push([...base, "", "정답자 없음", ""]);
       e.winners.forEach((w, i) => rows.push([...base, w.rank || i + 1, w.nick, (w.ms / 1000).toFixed(1), w.champ ? "예" : ""]));
     }
@@ -246,15 +255,18 @@
   function editRow(q = { text: "", answers: [] }) {
     const div = document.createElement("div");
     div.className = "edit-row";
-    div.innerHTML = `<div class="head"><span class="no"></span><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보)">`;
+    div.innerHTML = `<div class="head"><span class="no"></span><label class="caption" style="margin-left:auto;margin-right:10px;display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" class="practice"> 연습 문제</label><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보)">`;
     div.querySelector(".ans").value = q.answers[0] || "";
     quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g, max: 8 });
     div.querySelector(".text").value = q.text || "";
+    div.querySelector(".practice").checked = !!q.practice;
+    div.querySelector(".practice").onchange = numberRows;
     div.querySelector("button").onclick = () => { div.remove(); numberRows(); };
     $("erows").appendChild(div);
     numberRows();
   }
-  function numberRows() { [...$("erows").children].forEach((r, i) => (r.querySelector(".no").textContent = `문제 ${i + 1}`)); }
+  function rowQs() { return [...$("erows").children].map((r) => ({ practice: r.querySelector(".practice").checked })); }
+  function numberRows() { const qs = rowQs(); [...$("erows").children].forEach((r, i) => (r.querySelector(".no").textContent = L(i, qs))); }
   $("edit-btn").onclick = () => {
     editing = !editing;
     $("editor").hidden = !editing;
@@ -266,11 +278,12 @@
     const questions = [...$("erows").children].map((r) => ({
       text: r.querySelector(".text").value.trim(),
       answers: [r.querySelector(".ans").value.normalize("NFC").trim()].filter(Boolean),
+      practice: r.querySelector(".practice").checked,
     }));
     for (const [i, q] of questions.entries()) {
       const wrong = q.answers.filter((a) => !/^[가-힣]{1,8}$/.test(a));
-      if (wrong.length) return alert(`문제 ${i + 1}의 정답 '${wrong.join("', '")}'는 쓸 수 없습니다. 띄어쓰기 없이 한글 1~8자로 입력하세요.`);
-      if (!q.answers.length && q.text) return alert(`문제 ${i + 1}에 정답이 없습니다.`);
+      if (wrong.length) return alert(`${L(i, questions)}의 정답 '${wrong.join("', '")}'는 쓸 수 없습니다. 띄어쓰기 없이 한글 1~8자로 입력하세요.`);
+      if (!q.answers.length && q.text) return alert(`${L(i, questions)}에 정답이 없습니다.`);
     }
     const filled = questions.filter((q) => q.answers.length);
     if (Object.keys(s.history).length && !confirm("저장하면 문제 목록의 진행 표시가 초기화됩니다. 결과 기록은 남습니다. 저장할까요?")) return;

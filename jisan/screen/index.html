@@ -133,7 +133,7 @@
 
   <section id="v-quiz" hidden>
     <div class="main">
-      <div class="badges"><span class="badge no">문제 <span id="qno"></span></span><span class="badge" id="status"></span></div>
+      <div class="badges"><span class="badge no" id="qno"></span><span class="badge" id="status"></span></div>
       <div class="qtext" id="qtext"></div>
       <div class="reveal" id="reveal" hidden><span>정답</span><b></b></div>
       <div class="foot">
@@ -176,7 +176,8 @@
     $("v-quiz").hidden = lobby || ready;
     if (ready) {
       const no = $("ready-no");
-      if (no.textContent !== `문제 ${m.qno}`) { no.textContent = `문제 ${m.qno}`; no.classList.remove("pop"); void no.offsetWidth; no.classList.add("pop"); }
+      const label = m.practice ? "연습 문제" : `문제 ${m.qno}`;
+      if (no.textContent !== label) { no.textContent = label; no.classList.remove("pop"); void no.offsetWidth; no.classList.add("pop"); }
       $("steps").innerHTML = Array.from({ length: m.total }, (_, i) => `<i class="${i + 1 < m.qno ? "done" : i + 1 === m.qno ? "now" : ""}"></i>`).join("");
       shown = {};
       return;
@@ -184,7 +185,7 @@
     if (lobby) { shown = {}; renderChips(m); return; }
 
     const live = m.phase === "open";
-    $("qno").textContent = m.qno;
+    $("qno").textContent = m.practice ? "연습 문제" : `문제 ${m.qno}`;
     $("status").textContent = live ? "정답 받는 중" : "마감";
     $("status").className = "badge" + (live ? " live" : "");
     const text = m.text || "앞 화면의 문제를 보고 정답을 입력하세요";
