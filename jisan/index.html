@@ -44,7 +44,7 @@
   <section id="v-join">
     <div class="eyebrow" data-title></div>
     <h1>퀴즈에 참여하기</h1>
-    <p class="lead">닉네임을 정하면 바로 입장합니다.<br>먼저 맞힌 순서대로 10등까지 화면에 나옵니다.</p>
+    <p class="lead">닉네임을 정하면 바로 입장합니다.<br>먼저 맞힌 순서대로 화면에 나옵니다.<br>5등 안에는 한 번만 들 수 있어요.</p>
     <form id="f-join" autocomplete="off">
       <input class="field" id="nick" placeholder="닉네임 (8자 이내)" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
       <div class="msg ok" id="join-msg">한글, 영어 대문자, 숫자만 쓸 수 있어요.</div>
@@ -83,7 +83,7 @@
     <div class="big-medal"><span class="medal pop" id="won-medal"></span></div>
     <h2 id="won-title"></h2>
     <p>앞 화면에 닉네임이 나옵니다.</p>
-    <p id="won-champ" hidden style="margin-top:6px">1등은 한 번만 할 수 있어서 2등부터 받아요.</p>
+    <p id="won-champ" hidden style="margin-top:6px">이미 5등 안에 든 적이 있어서 6등부터 받아요.</p>
     <div class="answer-chip" id="won-answer" hidden>정답 <b></b></div>
   </section>
 
@@ -144,6 +144,7 @@
       $("won-medal").textContent = st.rank;
       $("won-title").textContent = `정답! ${st.rank}등이에요`;
       $("won-champ").hidden = !st.champ;
+      $("won-champ").textContent = `이미 ${st.prize || 5}등 안에 든 적이 있어서 ${(st.prize || 5) + 1}등부터 받아요.`;
       chip($("won-answer"), st.answer);
       return show("won");
     }

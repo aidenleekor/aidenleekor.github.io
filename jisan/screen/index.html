@@ -69,7 +69,7 @@
   .side-head span { font-size: 2.4vh; color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
   .side-head span b { color: var(--label); font-size: 3.4vh; font-weight: 800; margin-right: 0.3vh; }
   .podium { display: grid; gap: 1.2vh; }
-  .p { display: flex; align-items: center; gap: 1.8vh; height: 10vh; padding: 0 2vh; border-radius: 2vh; background: var(--bg); }
+  .p { display: flex; align-items: center; gap: 1.8vh; height: 8.6vh; padding: 0 2vh; border-radius: 2vh; background: var(--bg); }
   .p .medal { font-size: 2.8vh; }
   .p .nick { flex: 1; min-width: 0; font-size: 4vh; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .p .ms, .r .ms { color: var(--label2); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -81,15 +81,20 @@
   .p.empty .nick { color: var(--label3); font-weight: 600; font-size: 2.8vh; }
   .p.empty .medal { opacity: 0.35; }
   .rest { margin-top: 1.4vh; flex: 1; min-height: 0; overflow: hidden; }
-  .r { display: flex; align-items: center; gap: 1.8vh; height: 5.6vh; padding: 0 2vh; font-size: 2.8vh; font-weight: 700; }
+  .r { display: flex; align-items: center; gap: 1.8vh; height: 5vh; padding: 0 2vh; font-size: 2.8vh; font-weight: 700; }
   .r + .r { border-top: 0.5px solid var(--sep); }
-  .r .rank { width: 2.8vh; text-align: center; color: var(--label2); font-variant-numeric: tabular-nums; }
+  .r .rank { width: 3.6vh; text-align: center; color: var(--label2); font-variant-numeric: tabular-nums; }
   .r .nick { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .r .ms { font-size: 2.1vh; }
   .tag { flex: none; font-size: 0.5em; font-weight: 700; color: var(--label2); background: var(--fill); padding: 0.35em 0.7em; border-radius: 999px; letter-spacing: 0; }
   .p .tag { font-size: 1.9vh; }
   .r .tag { font-size: 1.6vh; }
-  .rest .hint { color: var(--label3); font-size: 2.4vh; font-weight: 600; text-align: center; padding-top: 3vh; }
+  .r.empty .nick { color: var(--label3); font-weight: 600; font-size: 2.4vh; }
+  .r.empty .rank { opacity: 0.45; }
+  .r.prize .rank { color: var(--label); }
+  .cut { display: flex; align-items: center; gap: 1.2vh; margin: 1vh 0 0.4vh; color: var(--label3); font-size: 1.9vh; font-weight: 700; }
+  .cut::before, .cut::after { content: ""; flex: 1; border-top: 0.5px solid var(--sep); }
+  .cut + .r { border-top: 0; }
 
   #fs { position: fixed; right: 2vh; bottom: 2vh; opacity: 0; transition: opacity 0.2s; }
   body:hover #fs { opacity: 1; }
@@ -188,22 +193,26 @@
     $("reveal").hidden = !m.answer;
     if (m.answer) $("reveal").querySelector("b").textContent = m.answer;
     $("stats").innerHTML = `${m.count}명 참여<br>답안 ${m.attempts.toLocaleString()}건`;
-    $("wcount").textContent = `${m.winners.length} / ${LIMIT}`;
+    const P = m.prize || 5;
+    $("wcount").textContent = `상품 ${m.winners.filter((w) => w.rank <= P).length} / ${P}`;
 
-    // 순위(rank)는 서버가 정합니다. 1등 경험자가 먼저 맞히면 1등 칸이 빈 채로 2등부터 찹니다.
+    // 순위(rank)는 서버가 정합니다. 상품 받은 학생이 먼저 맞히면 상품 칸(1~P등)은 비워 두고 P+1등부터 찹니다.
     const byRank = {};
     for (const w of m.winners) byRank[w.rank] = w;
     const fresh = (w) => (shown[w.rank] !== w.nick ? " pop" : "");
-    const tag = (w) => (w.champ ? `<span class="tag">1등 경험</span>` : "");
+    const tag = (w) => (w.champ ? `<span class="tag">상품 받음</span>` : "");
     $("podium").innerHTML = [1, 2, 3].map((r) => {
       const w = byRank[r];
       if (!w) return `<div class="p empty"><span class="medal m${r}">${r}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
       return `<div class="p r${r}${fresh(w)}"><span class="medal m${r}">${r}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`;
     }).join("");
-    const rest = m.winners.filter((w) => w.rank > 3 && w.rank <= LIMIT);
-    $("rest").innerHTML = rest.length
-      ? rest.map((w) => `<div class="r${fresh(w)}"><span class="rank">${w.rank}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`).join("")
-      : (m.winners.length >= 3 && live ? `<div class="hint">4등부터 10등까지 여기에 나옵니다</div>` : "");
+    const row = (w, cls = "") => `<div class="r${cls}${fresh(w)}"><span class="rank">${w.rank}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`;
+    // 4~P등(상품 칸)은 빈 칸도 보여 주고, 그 아래에 "상품은 P등까지" 구분선, 이어서 P+1~10등.
+    let html = "";
+    for (let r = 4; r <= P; r++) html += byRank[r] ? row(byRank[r], " prize") : `<div class="r empty"><span class="rank">${r}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
+    html += `<div class="cut">상품은 ${P}등까지</div>`;
+    html += m.winners.filter((w) => w.rank > P && w.rank <= LIMIT).map((w) => row(w)).join("");
+    $("rest").innerHTML = html;
     shown = {};
     for (const w of m.winners) shown[w.rank] = w.nick;
   }
