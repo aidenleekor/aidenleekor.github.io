@@ -7,7 +7,6 @@
 <meta name="theme-color" content="#f2f2f7">
 <meta name="color-scheme" content="light">
 <title>실시간 퀴즈</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="quiz.css">
 <style>
   main { max-width: 480px; margin: 0 auto; padding: max(56px, env(safe-area-inset-top)) 20px 40px; min-height: 100dvh; display: flex; flex-direction: column; }
@@ -94,6 +93,8 @@
     <h2 id="won-title"></h2>
     <p>앞 화면에 닉네임이 나옵니다.</p>
     <p id="won-champ" hidden style="margin-top:6px">이미 5등 안에 든 적이 있어서 6등부터 받아요.</p>
+    <p id="won-note" hidden style="margin-top:10px;color:var(--blue);font-weight:600"></p>
+    <div class="answer-chip" id="won-code" hidden>확인 코드 <b></b></div>
     <div class="answer-chip" id="won-answer" hidden>정답 <b></b></div>
   </section>
 
@@ -185,11 +186,19 @@
       return show("final");
     }
     if (st.rank > 0) {
+      const P = st.prize || 5;
+      const wonPrize = !st.practice && st.rank <= P;
       $("won-medal").className = `medal pop ${st.rank <= 3 ? "m" + st.rank : "mx"}`;
       $("won-medal").textContent = st.rank;
       $("won-title").textContent = `정답! ${st.rank}등이에요`;
-      $("won-champ").hidden = !st.champ;
-      $("won-champ").textContent = `이미 ${st.prize || 5}등 안에 든 적이 있어서 ${(st.prize || 5) + 1}등부터 받아요.`;
+      $("won-champ").hidden = st.practice || !st.champ;
+      $("won-champ").textContent = `이미 ${P}등 안에 든 적이 있어서 ${P + 1}등부터 받아요.`;
+      const note = $("won-note");
+      note.hidden = !(st.practice || wonPrize);
+      note.textContent = st.practice ? "연습 문제예요 · 상품은 본문제부터!" : "상품 대상이에요! 끝날 때까지 이 창을 닫지 마세요.";
+      const codeEl = $("won-code");
+      codeEl.hidden = !(wonPrize && st.code);
+      if (wonPrize && st.code) codeEl.querySelector("b").textContent = st.code;
       chip($("won-answer"), st.answer);
       return show("won");
     }
@@ -233,7 +242,7 @@
       const left = Math.ceil((end - Date.now()) / 1000);
       if (left <= 0) {
         endCooldown();
-        ans.select();
+        ans.value = "";
         return;
       }
       btn.textContent = `정답이 아닙니다 (${left})`;
@@ -255,13 +264,14 @@
         me.nick = m.nick;
         quizStore.set(KEY, me);
         $("join-btn").disabled = false;
+        if (!$("ans-btn").classList.contains("wrong")) $("ans-btn").disabled = false;
       } else if (m.t === "state") {
         st = m;
         render();
       } else if (m.t === "result") {
         const msg = $("ans-msg"), btn = $("ans-btn");
         btn.disabled = false;
-        if (m.ok) { st.rank = m.rank; render(); return; }
+        if (m.ok) { st.rank = m.rank; if (m.code) st.code = m.code; render(); return; }
         if (m.reason === "wrong") {
           msg.textContent = "";
           $("ans").classList.remove("shake");
@@ -277,7 +287,11 @@
       } else if (m.t === "error") {
         joined = false;
         $("join-btn").disabled = false;
-        if (m.code === "not_joined") { if (me.nick) conn.send({ t: "join", id: me.id, nick: me.nick }); return; }
+        if (m.code === "not_joined") {
+          if (me.nick) { conn.send({ t: "join", id: me.id, nick: me.nick }); return; }
+          render();
+          return;
+        }
         if (m.code === "banned") { blocked = true; $("join-btn").disabled = true; }
         if (["nick_taken", "nick_bad", "nick_format", "nick_blocked"].includes(m.code)) { delete me.nick; quizStore.set(KEY, me); }
         $("join-msg").textContent = ERR[m.code] || "잠시 뒤 다시 시도해 주세요.";
@@ -327,8 +341,8 @@
     else { $("ans-msg").className = "msg"; $("ans-msg").textContent = "연결 중이에요. 잠시 뒤 다시 눌러 주세요."; }
   });
 
-  quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣA-Z0-9]/g, upper: true, max: 8 });
-  quizLimit($("ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g, max: 8 });
+  quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣㆍᆢ·A-Z0-9]/g, upper: true, max: 8 });
+  quizLimit($("ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣㆍᆢ·]/g, max: 8 });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && joined && navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {});

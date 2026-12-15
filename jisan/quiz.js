@@ -1,38 +1,77 @@
-// 서버 연결 도우미: 끊기면 자동으로 다시 붙고, 20초마다 신호를 보내 연결을 유지합니다.
+// 서버 연결 도우미: 끊기면 자동으로 다시 붙고, 20초마다 신호를 보내 반쪽 단절(좀비 연결)을 감지합니다.
 window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) {
   const C = window.QUIZ_CONFIG;
-  let ws, timer, retry = 0, stopped = false;
+  let ws, timer, pongTimer, retryTimer, retry = 0, stopped = false;
   const url = () => {
     const p = new URLSearchParams({ room: C.room, role });
     if (key) p.set("key", key);
     return `${C.ws}?${p}`;
   };
+  function probe() {
+    if (!ws || ws.readyState !== 1) return;
+    try { ws.send("ping"); } catch { return; }
+    clearTimeout(pongTimer);
+    pongTimer = setTimeout(() => {
+      if (ws && ws.readyState === 1) try { ws.close(); } catch {}
+    }, 4500);
+  }
+  function reconnectNow() {
+    if (stopped) return;
+    if (ws && ws.readyState === 1) { probe(); return; }
+    if (ws && ws.readyState === 0) return;
+    clearTimeout(retryTimer);
+    retry = 0;
+    open();
+  }
   function open() {
-    ws = new WebSocket(url());
-    ws.onopen = () => {
+    clearTimeout(retryTimer);
+    const sock = (ws = new WebSocket(url()));
+    sock.onopen = () => {
+      if (ws !== sock) return;
       retry = 0;
       onStatus && onStatus(true);
       clearInterval(timer);
-      timer = setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000);
+      timer = setInterval(probe, 20000);
       onOpen && onOpen();
     };
-    ws.onmessage = (e) => {
+    sock.onmessage = (e) => {
+      if (ws !== sock) return;
+      clearTimeout(pongTimer);
       if (e.data === "pong") return;
       let m;
       try { m = JSON.parse(e.data); } catch { return; }
       onMessage && onMessage(m);
     };
-    ws.onclose = (e) => {
+    sock.onclose = (e) => {
+      if (ws !== sock) return;
       clearInterval(timer);
+      clearTimeout(pongTimer);
       onStatus && onStatus(false);
       if (stopped || e.code === 4003 || e.code === 4001) return;
-      setTimeout(open, Math.min(5000, 600 * 2 ** retry++) + Math.random() * 400);
+      retryTimer = setTimeout(open, Math.min(5000, 600 * 2 ** retry++) + Math.random() * 400);
     };
   }
+  const onVis = () => { if (document.visibilityState === "visible") reconnectNow(); };
+  const onPageShow = (e) => { if (e.persisted) reconnectNow(); };
+  document.addEventListener("visibilitychange", onVis);
+  window.addEventListener("online", reconnectNow);
+  window.addEventListener("pageshow", onPageShow);
   open();
   return {
-    send: (obj) => ws && ws.readyState === 1 && (ws.send(JSON.stringify(obj)), true),
-    stop: () => { stopped = true; ws && ws.close(); },
+    send: (obj) => {
+      if (!ws || ws.readyState !== 1) return false;
+      try { ws.send(JSON.stringify(obj)); return true; } catch { return false; }
+    },
+    stop: () => {
+      stopped = true;
+      clearInterval(timer);
+      clearTimeout(pongTimer);
+      clearTimeout(retryTimer);
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("online", reconnectNow);
+      window.removeEventListener("pageshow", onPageShow);
+      ws && ws.close();
+    },
   };
 };
 

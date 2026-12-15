@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <title>진행자</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../quiz.css">
 <style>
   main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 60px; }
@@ -149,7 +148,28 @@
 
   const fromHash = new URLSearchParams(location.hash.slice(1)).get("k");
   if (fromHash) { quizStore.set(KEY, fromHash); history.replaceState(null, "", location.pathname); }
-  let key = quizStore.get(KEY), conn = null, s = null, players = null, editing = false;
+  let key = fromHash || quizStore.get(KEY), conn = null, s = null, players = null, editing = false;
+  let lastWinnersKey = "", lastQlistKey = "", lastLogKey = "", lastPrizesKey = "";
+
+  function keepAwake() { if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {}); }
+  document.addEventListener("click", keepAwake, { once: true });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+
+  function sendOrWarn(obj) {
+    if (conn && conn.send(obj)) return true;
+    toast("연결이 끊겼습니다. 잠시 뒤 다시 눌러 주세요", true);
+    return false;
+  }
+
+  function renderMeta() {
+    if (!s) return;
+    if (s.phase === "final") {
+      const list = s.prizes || [];
+      $("meta").textContent = `수령 ${list.filter((w) => w.given).length} / ${list.length}명`;
+      return;
+    }
+    $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
+  }
 
   function start() {
     $("gate").hidden = true;
@@ -168,6 +188,7 @@
         }
         if (m.t === "error") return alert({ busy: "문제가 열려 있는 동안에는 저장할 수 없습니다. 먼저 마감하세요.", no_question: "문제가 없습니다. 먼저 문제를 추가하세요." }[m.code] || m.code);
         if (m.t === "host") { s = m; render(); }
+        if (m.t === "attempts" && s) { s.attempts = m.attempts; renderMeta(); }
         if (m.t === "players") { players = m.list; renderPlayers(); }
       },
     });
@@ -175,9 +196,9 @@
 
   function nextIndex() {
     if (!s.questions.length) return -1;
-    if (s.current >= 0) return s.current + 1 < s.questions.length ? s.current + 1 : -1;
-    const i = s.questions.findIndex((_, j) => !s.history[j]);
-    return i;
+    const start = s.current >= 0 ? s.current + 1 : 0;
+    for (let j = start; j < s.questions.length; j++) if (!s.history[j]) return j;
+    return s.questions.findIndex((_, j) => !s.history[j]);
   }
 
   // 연습 문제는 '연습 문제', 본문제는 연습을 뺀 순서대로 번호를 매깁니다.
@@ -192,65 +213,92 @@
     return list.map((w, i) => { const r = w.rank || i + 1; return `<div class="w"><span class="medal ${r <= 3 ? "m" + r : "mx"}">${r}</span>${esc(w.nick)}${w.champ ? `<span class="caption">상품 받음</span>` : ""}<span class="ms">${(w.ms / 1000).toFixed(1)}초</span>${kick && w.id ? `<button class="x" data-kick="${esc(w.id)}" data-nick="${esc(w.nick)}">내보내기</button>` : ""}</div>`; }).join("");
   }
 
+  function lockMain(ms = 1000) {
+    lockUntil = Date.now() + ms;
+    const mb = $("main-btn");
+    mb.classList.add("cool");
+    clearTimeout(coolTimer);
+    coolTimer = setTimeout(() => mb.classList.remove("cool"), ms);
+  }
+
   function render() {
     const n = nextIndex();
     const cur = L(s.current);
     const phaseText = { lobby: "대기 중", ready: `${cur} 준비 화면(범퍼)`, open: `${cur} 정답 받는 중`, closed: `${cur} 마감`, final: "퀴즈 끝 · 상품 명단" }[s.phase];
     $("phase").textContent = phaseText;
-    $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
-    $("winners").innerHTML = s.phase === "lobby" || s.phase === "ready" || s.phase === "final" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
+    renderMeta();
+    const wKey = s.phase === "lobby" || s.phase === "ready" || s.phase === "final" ? "" : JSON.stringify(s.winners);
+    if (wKey !== lastWinnersKey) {
+      lastWinnersKey = wKey;
+      $("winners").innerHTML = !wKey ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
+    }
     const mb = $("main-btn");
-    if (s.phase === "ready") { mb.textContent = `${cur} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = guard(() => conn.send({ t: "open", index: s.current })); }
-    else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = guard(() => conn.send({ t: "close" })); }
-    else if (s.phase === "final") { mb.textContent = "스크린에 상품 명단을 띄우는 중"; mb.style.background = ""; mb.disabled = true; }
-    else if (n < 0 && s.questions.length && Object.keys(s.history).length) { mb.textContent = "퀴즈 마치고 상품 명단 띄우기"; mb.style.background = "var(--gold)"; mb.style.color = "#1b1b1f"; mb.disabled = false; mb.onclick = guard(goFinal); }
+    const isGold = s.phase !== "ready" && s.phase !== "open" && s.phase !== "final" && n < 0 && s.questions.length && Object.keys(s.history).length;
+    if (s.phase === "ready") { mb.textContent = `${cur} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = guard(() => sendOrWarn({ t: "open", index: s.current })); }
+    else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = guard(() => sendOrWarn({ t: "close" })); }
+    else if (s.phase === "final") { mb.textContent = "스크린에 상품 명단을 띄우는 중"; mb.style.background = ""; mb.disabled = true; mb.onclick = null; }
+    else if (isGold) { mb.textContent = "퀴즈 마치고 상품 명단 띄우기"; mb.style.background = "var(--gold)"; mb.style.color = "#1b1b1f"; mb.disabled = false; mb.onclick = guard(goFinal); }
     else {
       mb.style.background = "";
       mb.disabled = n < 0;
       mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `${L(n)} 준비 화면 띄우기`;
       mb.onclick = guard(() => openQ(n));
     }
-    if (s.phase !== "final" && !(n < 0 && s.questions.length && Object.keys(s.history).length)) mb.style.color = "";
+    if (!isGold) mb.style.color = "";
     // 버튼 역할이 바뀐 직후 1초는 누름을 무시합니다(마감을 누르는 순간 자동 마감되면 다음 문제로 넘어가는 사고 방지).
     if (mb.textContent !== lastRole) {
       lastRole = mb.textContent;
-      lockUntil = Date.now() + 1000;
-      mb.classList.add("cool");
-      clearTimeout(coolTimer);
-      coolTimer = setTimeout(() => mb.classList.remove("cool"), 1000);
+      lockMain(1000);
     }
     $("lobby-btn").disabled = s.phase === "lobby";
     $("final-btn").disabled = s.phase === "final";
     $("prizes").hidden = s.phase !== "final";
     if (s.phase === "final") renderPrizes();
-    $("qlist").innerHTML = s.questions.length ? s.questions.map((q, i) => {
-      const h = s.history[i];
-      const res = h ? (h.length ? h.slice(0, 5).map((w, k) => `${w.rank || k + 1}. ${esc(w.nick)}`).join("  ") + (h.length > 5 ? `  외 ${h.length - 5}명` : "") : "정답자 없음") : "";
-      return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">${L(i)}${q.practice ? ` <span class="caption">· 상품 기록 안 함</span>` : ""}</div>${q.text ? `<div class="c" style="color:var(--label)">${esc(q.text)}</div>` : ""}<div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
-    }).join("") : `<div class="empty">아직 문제가 없습니다. 아래 '문제 편집'에서 추가하세요.</div>`;
-    renderLog();
+    const qKey = JSON.stringify([s.current, s.questions, s.history]);
+    if (qKey !== lastQlistKey) {
+      lastQlistKey = qKey;
+      $("qlist").innerHTML = s.questions.length ? s.questions.map((q, i) => {
+        const h = s.history[i];
+        const res = h ? (h.length ? h.slice(0, 5).map((w, k) => `${w.rank || k + 1}. ${esc(w.nick)}`).join("  ") + (h.length > 5 ? `  외 ${h.length - 5}명` : "") : "정답자 없음") : "";
+        return `<div class="item${i === s.current ? " cur" : ""}"><div class="body"><div class="t">${L(i)}${q.practice ? ` <span class="caption">· 상품 기록 안 함</span>` : ""}</div>${q.text ? `<div class="c" style="color:var(--label)">${esc(q.text)}</div>` : ""}<div class="c">정답: ${esc(q.answers.join(", "))}</div>${res ? `<div class="c">결과: ${res}</div>` : ""}</div><button class="btn small gray" data-open="${i}">${h ? "다시" : "열기"}</button></div>`;
+      }).join("") : `<div class="empty">아직 문제가 없습니다. 아래 '문제 편집'에서 추가하세요.</div>`;
+    }
+    const lKey = JSON.stringify(s.log);
+    if (lKey !== lastLogKey) { lastLogKey = lKey; renderLog(); }
     if (players && !refreshTimer) refreshTimer = setTimeout(() => { refreshTimer = null; conn.send({ t: "players" }); }, 2000);
   }
   let refreshTimer = null, lastRole = "", lockUntil = 0, coolTimer = null;
-  const guard = (fn) => () => { if (Date.now() >= lockUntil) fn(); };
+  const guard = (fn) => () => { if (Date.now() >= lockUntil && fn() !== false) lockMain(1000); };
 
   function openQ(i) {
-    if (s.phase === "open" && !confirm(`${L(s.current)}가 열려 있습니다. 마감하고 ${L(i)}을 열까요?`)) return;
-    if (s.history[i] && !confirm(`${L(i)}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return;
-    conn.send({ t: "ready", index: i });
+    if (!s) return false;
+    if (s.phase === "open" && !confirm(`${L(s.current)}가 열려 있습니다. 마감하고 ${L(i)}을 열까요?`)) return false;
+    if (s.history[i] && !confirm(`${L(i)}을 다시 열면 기존 결과가 지워집니다. 열까요?`)) return false;
+    return sendOrWarn({ t: "ready", index: i });
   }
 
   document.addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]");
     if (o) return openQ(Number(o.dataset.open));
     const k = e.target.closest("[data-kick]");
-    if (k && confirm(`'${k.dataset.nick}'을 내보낼까요? 순위에서 빠지고, 그 학생은 새 닉네임으로 다시 들어와야 합니다. 이 닉네임은 다시 쓸 수 없습니다.`)) conn.send({ t: "kick", id: k.dataset.kick });
+    if (k && s && confirm(`'${k.dataset.nick}'을 내보낼까요? 순위에서 빠지고, 그 학생은 새 닉네임으로 다시 들어와야 합니다. 이 닉네임은 다시 쓸 수 없습니다.`)) {
+      const id = k.dataset.kick;
+      const inPastPrize = (s.prizes || []).some((w) => w.id === id) && !(s.phase === "closed" && (s.winners || []).some((w) => w.id === id));
+      const dropPrize = inPastPrize && confirm(`'${k.dataset.nick}'은 이전 문제 상품 명단에 있습니다.\n상품 명단에서도 제외할까요?\n\n확인 = 상품 박탈 / 취소 = 닉네임만 정리하고 상품 유지`);
+      sendOrWarn({ t: "kick", id, dropPrize });
+    }
   });
-  $("lobby-btn").onclick = () => conn.send({ t: "lobby" });
+  $("lobby-btn").onclick = () => {
+    if (!s) return;
+    if (s.phase === "open" && !confirm("정답창이 열려 있습니다. 마감하고 대기 화면으로 돌아갈까요?")) return;
+    if (s.phase === "final" && !confirm("상품 명단을 내리고 대기 화면으로 돌아갈까요?")) return;
+    sendOrWarn({ t: "lobby" });
+  };
   function goFinal() {
-    if (s.phase === "open" && !confirm("정답창이 열려 있습니다. 마감하고 상품 명단으로 넘어갈까요?")) return;
-    if (s.phase !== "open" && nextIndex() >= 0 && !confirm("아직 진행하지 않은 문제가 있습니다. 상품 명단으로 넘어갈까요?")) return;
-    conn.send({ t: "final" });
+    if (!s) return false;
+    if (s.phase === "open" && !confirm("정답창이 열려 있습니다. 마감하고 상품 명단으로 넘어갈까요?")) return false;
+    if (s.phase !== "open" && nextIndex() >= 0 && !confirm("아직 진행하지 않은 문제가 있습니다. 상품 명단으로 넘어갈까요?")) return false;
+    return sendOrWarn({ t: "final" });
   }
   $("final-btn").onclick = goFinal;
   // 상품 명단: 줄을 누르면 수령 체크/해제. 스크린과 학생 휴대폰에 바로 반영됩니다.
@@ -263,14 +311,16 @@
     return "0–9";
   }
   const kind = (g) => (g === "A–Z" ? 1 : g === "0–9" ? 2 : 0);
-  function renderPrizes() {
+  function renderPrizes(force) {
     const list = s.prizes || [];
     const q = $("psearch").value.trim().toUpperCase();
+    const pKey = JSON.stringify([q, list]);
+    if (!force && pKey === lastPrizesKey) return;
+    lastPrizesKey = pKey;
     const shown = (q ? list.filter((w) => w.nick.toUpperCase().includes(q) || w.code.includes(q)) : list.slice())
       .map((w) => ({ ...w, g: groupOf(w.nick) }))
       .sort((a, b) => kind(a.g) - kind(b.g) || a.nick.localeCompare(b.nick, "ko"));
-    const done = list.filter((w) => w.given).length;
-    $("meta").textContent = `수령 ${done} / ${list.length}명`;
+    renderMeta();
     const groups = [...new Set(shown.map((w) => w.g))];
     $("jump").innerHTML = q ? "" : groups.map((g) => `<button type="button" data-jump="${g}">${g === "A–Z" ? "A" : g === "0–9" ? "1" : g}</button>`).join("");
     let prev = "";
@@ -281,7 +331,7 @@
     }).join("") : `<div class="caption">${list.length ? "찾는 닉네임이 없습니다." : "상품 기록이 없습니다."}</div>`;
   }
   $("jump").onclick = (e) => { const g = e.target.dataset.jump; if (g) document.getElementById("pg-" + g)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  $("psearch").oninput = renderPrizes;
+  $("psearch").oninput = () => renderPrizes(true);
   // 확인 코드 4자리를 치면 바로 수령 체크. 알림의 '되돌리기'로 취소, 이미 받은 학생은 빨간 경고.
   let toastTimer = null, undoId = null;
   function toast(msg, bad, id) {
@@ -294,26 +344,42 @@
     toastTimer = setTimeout(() => ($("toast").hidden = true), bad ? 3500 : 4000);
   }
   $("toast-undo").onclick = () => {
-    if (undoId) conn.send({ t: "give", id: undoId, on: false });
+    if (undoId && !sendOrWarn({ t: "give", id: undoId, on: false })) return;
     $("toast").hidden = true;
     $("pcode").focus();
   };
   $("pcode").oninput = () => {
+    if (!s) return;
     const el = $("pcode");
     el.value = el.value.replace(/\D/g, "").slice(0, 4);
     if (el.value.length < 4) return;
     const code = el.value, hit = (s.prizes || []).filter((w) => w.code === code);
     el.value = "";
     if (!hit.length) return toast(`${code}: 명단에 없는 코드입니다`, true);
-    if (hit.length > 1) { $("psearch").value = ""; toast(`${code}: 코드가 같은 학생이 ${hit.length}명입니다. 닉네임을 보고 눌러 주세요`, true); $("plist2").querySelectorAll(".pz").forEach((r) => (r.hidden = !hit.some((w) => r.querySelector("[data-give]").dataset.give === w.id))); return; }
+    if (hit.length > 1) {
+      $("psearch").value = code;
+      renderPrizes(true);
+      return toast(`${code}: 코드가 같은 학생이 ${hit.length}명입니다. 닉네임을 보고 눌러 주세요`, true);
+    }
     const w = hit[0], who = `${w.nick} · 문제 ${w.qno} · ${w.rank}등`;
     if (w.given) return toast(`이미 받은 학생입니다: ${who}`, true);
-    conn.send({ t: "give", id: w.id, on: true });
+    if (!sendOrWarn({ t: "give", id: w.id, on: true })) return;
     toast(`수령 체크: ${who}`, false, w.id);
   };
-  $("plist2").onchange = (e) => { const id = e.target.dataset.give; if (id) conn.send({ t: "give", id, on: e.target.checked }); };
-  $("reset-btn").onclick = () => confirm("참여자를 초기화할까요? 결과 기록은 남습니다.") && conn.send({ t: "reset" }) && players && conn.send({ t: "players" });
-  $("clearlog-btn").onclick = () => confirm("결과 기록을 모두 지울까요? 되돌릴 수 없습니다.") && conn.send({ t: "clearLog" });
+  $("plist2").onchange = (e) => {
+    const id = e.target.dataset.give;
+    if (!id) return;
+    if (!sendOrWarn({ t: "give", id, on: e.target.checked })) e.target.checked = !e.target.checked;
+  };
+  $("reset-btn").onclick = () => {
+    if (!s) return;
+    const hasProgress = (s.prizes || []).length || Object.keys(s.history || {}).length;
+    if (hasProgress) {
+      if (prompt("상품 기록과 확인 코드가 모두 지워집니다.\n계속하려면 '초기화'를 입력하세요.") !== "초기화") return;
+    } else if (!confirm("참여자를 초기화할까요? 결과 기록은 남습니다.")) return;
+    if (sendOrWarn({ t: "reset" }) && players) conn.send({ t: "players" });
+  };
+  $("clearlog-btn").onclick = () => s && confirm("결과 기록을 모두 지울까요? 되돌릴 수 없습니다.") && sendOrWarn({ t: "clearLog" });
 
   // 결과 기록
   const two = (n) => String(n).padStart(2, "0");
@@ -349,7 +415,7 @@
     const rows = [["날짜", "시각", "문제", "회차", "문항", "정답", "순위", "닉네임", "걸린 시간(초)", "이전 상품"]];
     for (const e of rounds()) {
       const base = [ymd(e.at), hhmm(e.at), e.practice ? "연습" : e.qno, e.round, e.text, e.answers.join(", ")];
-      if (!e.winners.length) rows.push([...base, "", "정답자 없음", ""]);
+      if (!e.winners.length) rows.push([...base, "", "정답자 없음", "", ""]);
       e.winners.forEach((w, i) => rows.push([...base, w.rank || i + 1, w.nick, (w.ms / 1000).toFixed(1), w.champ ? "예" : ""]));
     }
     const blob = new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
@@ -366,7 +432,7 @@
     div.className = "edit-row";
     div.innerHTML = `<div class="head"><span class="no"></span><label class="caption" style="margin-left:auto;margin-right:10px;display:flex;align-items:center;gap:4px;white-space:nowrap"><input type="checkbox" class="practice"> 연습 문제</label><button class="btn small red" type="button">삭제</button></div><textarea class="text" rows="3" placeholder="문항 (스크린에 크게 나옵니다)"></textarea><input class="ans" placeholder="정답 (예: 부산일보)">`;
     div.querySelector(".ans").value = q.answers[0] || "";
-    quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣ]/g, max: 8 });
+    quizLimit(div.querySelector(".ans"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣㆍᆢ·]/g, max: 8 });
     div.querySelector(".text").value = q.text || "";
     div.querySelector(".practice").checked = !!q.practice;
     div.querySelector(".practice").onchange = numberRows;
@@ -377,6 +443,7 @@
   function rowQs() { return [...$("erows").children].map((r) => ({ practice: r.querySelector(".practice").checked })); }
   function numberRows() { const qs = rowQs(); [...$("erows").children].forEach((r, i) => (r.querySelector(".no").textContent = L(i, qs))); }
   $("edit-btn").onclick = () => {
+    if (!s) return;
     editing = !editing;
     $("editor").hidden = !editing;
     $("edit-btn").textContent = editing ? "편집 닫기" : "문제 편집";
@@ -384,6 +451,8 @@
   };
   $("add-btn").onclick = () => { editRow(); $("erows").lastChild.querySelector(".ans").focus(); };
   $("save-btn").onclick = () => {
+    if (!s) return;
+    if (s.phase === "open") return alert("문제가 열려 있는 동안에는 저장할 수 없습니다. 먼저 마감하세요.");
     const questions = [...$("erows").children].map((r) => ({
       text: r.querySelector(".text").value.trim(),
       answers: [r.querySelector(".ans").value.normalize("NFC").trim()].filter(Boolean),
@@ -394,21 +463,23 @@
       if (wrong.length) return alert(`${L(i, questions)}의 정답 '${wrong.join("', '")}'는 쓸 수 없습니다. 띄어쓰기 없이 한글 1~8자로 입력하세요.`);
       if (!q.answers.length && q.text) return alert(`${L(i, questions)}에 정답이 없습니다.`);
     }
+    const emptyMid = questions.some((q, i) => !q.answers.length && questions.slice(i + 1).some((x) => x.answers.length));
+    if (emptyMid && Object.keys(s.history).length && !confirm("중간에 비어 있는 문제가 있어 저장하면 뒤 문제들의 순서가 밀립니다. 그래도 저장할까요?")) return;
     const filled = questions.filter((q) => q.answers.length);
     if (Object.keys(s.history).length && !confirm("이미 진행한 문제의 결과는 같은 순서 자리에 그대로 남습니다. 문제 순서를 바꾸거나 중간 문제를 지우면 결과가 엉킬 수 있으니 문구·정답만 고치세요. 저장할까요?")) return;
-    conn.send({ t: "setQuestions", questions: filled });
+    if (!sendOrWarn({ t: "setQuestions", questions: filled })) return;
     editing = false;
     $("editor").hidden = true;
     $("edit-btn").textContent = "문제 편집";
   };
 
   // 참여자
-  $("plist-btn").onclick = () => conn.send({ t: "players" });
+  $("plist-btn").onclick = () => sendOrWarn({ t: "players" });
   $("search").oninput = renderPlayers;
   function renderPlayers() {
     $("search").hidden = false;
-    const q = $("search").value.trim();
-    const list = players.filter((p) => !q || p.nick.includes(q));
+    const q = $("search").value.trim().toUpperCase();
+    const list = players.filter((p) => !q || p.nick.toUpperCase().includes(q));
     $("plist").innerHTML = list.length
       ? list.slice(0, 200).map((p) => `<div class="w">${esc(p.nick)}<button class="x" style="margin-left:auto" data-kick="${esc(p.id)}" data-nick="${esc(p.nick)}">내보내기</button></div>`).join("") + (list.length > 200 ? `<div class="caption">200명까지만 보입니다. 검색하세요.</div>` : "")
       : `<div class="caption">${players.length ? "검색 결과가 없습니다." : "아직 참여자가 없습니다."}</div>`;

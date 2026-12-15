@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <title>퀴즈 화면</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../quiz.css">
 <style>
   /* 16:9 프로젝터 기준. 글자 크기는 화면 높이(vh)에 맞춰 커집니다. */
@@ -177,7 +176,7 @@
   document.title = C.title + " · 화면";
   document.querySelectorAll("[data-title]").forEach((el) => (el.textContent = C.title));
   document.querySelectorAll("[data-url]").forEach((el) => (el.textContent = C.joinUrl));
-  let shown = {};
+  let shown = {}, lastMsg = null;
 
   const sec = (ms) => `${(ms / 1000).toFixed(1)}초`;
   function sizeClass(t) {
@@ -186,6 +185,7 @@
   }
 
   function render(m) {
+    lastMsg = m;
     document.querySelectorAll("[data-count]").forEach((el) => (el.textContent = m.count));
     const lobby = m.phase === "lobby";
     $("v-lobby").hidden = !lobby;
@@ -216,7 +216,7 @@
     if (m.answer) $("reveal").querySelector("b").textContent = m.answer;
     $("stats").innerHTML = `${m.count}명 참여<br>답안 ${m.attempts.toLocaleString()}건`;
     const P = m.prize || 5;
-    $("wcount").textContent = `상품 ${m.winners.filter((w) => w.rank <= P).length} / ${P}`;
+    $("wcount").textContent = m.practice ? `정답자 ${m.winners.length}명` : `상품 ${m.winners.filter((w) => w.rank <= P).length} / ${P}`;
 
     // 순위(rank)는 서버가 정합니다. 상품 받은 학생이 먼저 맞히면 상품 칸(1~P등)은 비워 두고 P+1등부터 찹니다.
     const byRank = {};
@@ -229,10 +229,10 @@
       return `<div class="p r${r}${fresh(w)}"><span class="medal m${r}">${r}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`;
     }).join("");
     const row = (w, cls = "") => `<div class="r${cls}${fresh(w)}"><span class="rank">${w.rank}</span><span class="nick">${esc(w.nick)}</span>${tag(w)}<span class="ms">${sec(w.ms)}</span></div>`;
-    // 4~P등(상품 칸)은 빈 칸도 보여 주고, 그 아래에 "상품은 P등까지" 구분선, 이어서 P+1~10등.
+    // 4~P등(상품 칸)은 빈 칸도 보여 주고, 그 아래에 구분선, 이어서 P+1~10등.
     let html = "";
     for (let r = 4; r <= P; r++) html += byRank[r] ? row(byRank[r], " prize") : `<div class="r empty"><span class="rank">${r}</span><span class="nick">${live ? "기다리는 중" : "—"}</span></div>`;
-    html += `<div class="cut">상품은 ${P}등까지</div>`;
+    html += `<div class="cut">${m.practice ? "연습 문제 · 상품은 본문제부터" : `상품은 ${P}등까지`}</div>`;
     html += m.winners.filter((w) => w.rank > P && w.rank <= LIMIT).map((w) => row(w)).join("");
     $("rest").innerHTML = html;
     shown = {};
@@ -283,10 +283,23 @@
 
   quizConnect("screen", {
     onStatus: (ok) => ($("dot").className = "dot" + (ok ? "" : " off")),
-    onMessage: (m) => m.t === "screen" && render(m),
+    onMessage: (m) => {
+      if (m.t === "screen") render(m);
+      else if (m.t === "attempts" && lastMsg) {
+        lastMsg.attempts = m.attempts;
+        $("stats").innerHTML = `${lastMsg.count}명 참여<br>답안 ${m.attempts.toLocaleString()}건`;
+      }
+    },
   });
 
-  const fs = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
+  const keepAwake = () => { if (navigator.wakeLock) navigator.wakeLock.request("screen").catch(() => {}); };
+  document.addEventListener("click", keepAwake, { once: true });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+  const refitLobby = () => { if (lastMsg && lastMsg.phase === "lobby") renderChips(lastMsg); };
+  window.addEventListener("resize", refitLobby);
+  document.addEventListener("fullscreenchange", refitLobby);
+
+  const fs = () => { keepAwake(); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); };
   $("fs").onclick = fs;
   document.addEventListener("keydown", (e) => { if (e.key === "f" || e.key === "F") fs(); });
 })();
