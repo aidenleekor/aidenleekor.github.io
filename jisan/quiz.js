@@ -7,13 +7,23 @@ window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) 
     if (key) p.set("key", key);
     return `${C.ws}?${p}`;
   };
+  // 응답 없는 연결은 버리고 바로 새로 붙습니다. close()만 하면 죽은 연결에서는 종료 알림이 늦게(수십 초) 올 수 있습니다.
+  function abandon(sock) {
+    if (ws !== sock || stopped) return;
+    ws = null;
+    clearInterval(timer);
+    clearTimeout(pongTimer);
+    try { sock.close(); } catch {}
+    onStatus && onStatus(false);
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(open, 300 + Math.random() * 400);
+  }
   function probe() {
     if (!ws || ws.readyState !== 1) return;
-    try { ws.send("ping"); } catch { return; }
+    const sock = ws;
+    try { sock.send("ping"); } catch { return abandon(sock); }
     clearTimeout(pongTimer);
-    pongTimer = setTimeout(() => {
-      if (ws && ws.readyState === 1) try { ws.close(); } catch {}
-    }, 4500);
+    pongTimer = setTimeout(() => abandon(sock), 4500);
   }
   function reconnectNow() {
     if (stopped) return;
@@ -26,7 +36,10 @@ window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) 
   function open() {
     clearTimeout(retryTimer);
     const sock = (ws = new WebSocket(url()));
+    // 연결 시도가 8초 넘게 안 끝나면(망 전환 중 등) 버리고 다시 시도합니다.
+    const connectTimer = setTimeout(() => { if (sock.readyState === 0) abandon(sock); }, 8000);
     sock.onopen = () => {
+      clearTimeout(connectTimer);
       if (ws !== sock) return;
       retry = 0;
       onStatus && onStatus(true);
@@ -43,6 +56,7 @@ window.quizConnect = function (role, { key, onOpen, onMessage, onStatus } = {}) 
       onMessage && onMessage(m);
     };
     sock.onclose = (e) => {
+      clearTimeout(connectTimer);
       if (ws !== sock) return;
       clearInterval(timer);
       clearTimeout(pongTimer);
