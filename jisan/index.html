@@ -244,7 +244,11 @@
 
   const conn = quizConnect("student", {
     onStatus: (ok) => ($("pill").hidden = ok),
-    onOpen: () => { if (me.nick && !blocked) conn.send({ t: "join", id: me.id, nick: me.nick }); },
+    onOpen: () => {
+      // 제출 직후 끊겨 결과를 못 받았으면 버튼이 잠긴 채 남으므로 풉니다(오답 3초 대기 중이면 그대로).
+      if (!$("ans-btn").classList.contains("wrong")) $("ans-btn").disabled = false;
+      if (me.nick && !blocked) conn.send({ t: "join", id: me.id, nick: me.nick });
+    },
     onMessage: (m) => {
       if (m.t === "joined") {
         joined = true;
@@ -320,6 +324,7 @@
     const bad = /[ㄱ-ㅎㅏ-ㅣ]/.test(text) ? "글자를 끝까지 완성해 주세요." : !/^[가-힣]{1,8}$/.test(text) ? "정답은 띄어쓰기 없이 한글로만, 8자 이내로 입력하세요." : "";
     if (bad) { $("ans-msg").className = "msg"; $("ans-msg").textContent = bad; return; }
     if (conn.send({ t: "answer", text })) $("ans-btn").disabled = true;
+    else { $("ans-msg").className = "msg"; $("ans-msg").textContent = "연결 중이에요. 잠시 뒤 다시 눌러 주세요."; }
   });
 
   quizLimit($("nick"), { strip: /[^가-힣ㄱ-ㅎㅏ-ㅣA-Z0-9]/g, upper: true, max: 8 });

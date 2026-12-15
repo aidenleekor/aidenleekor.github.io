@@ -57,6 +57,7 @@
   .codein { width: 100%; border: 0; outline: none; background: var(--fill); border-radius: 12px; padding: 12px; margin: 0 0 8px; font-size: 28px; font-weight: 800; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
   .codein:focus { box-shadow: 0 0 0 2px var(--green) inset; }
   .codein::placeholder { font-size: 17px; font-weight: 600; letter-spacing: 0; color: var(--label3); }
+  #main-btn.cool { opacity: 0.45; }
   .toast { position: fixed; left: 12px; right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9; display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: var(--green); color: #fff; font-size: 18px; font-weight: 700; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); }
   .toast.bad { background: var(--red); }
   .toast span { flex: 1; min-width: 0; }
@@ -199,17 +200,25 @@
     $("meta").textContent = `참여 ${s.count}명` + (s.phase !== "lobby" ? ` · 답안 ${s.attempts}건` : "") + (s.answer ? ` · 정답 ${s.answer}` : "");
     $("winners").innerHTML = s.phase === "lobby" || s.phase === "ready" || s.phase === "final" ? "" : (winnersHtml(s.winners, true) || `<div class="caption">아직 정답자가 없습니다.</div>`);
     const mb = $("main-btn");
-    if (s.phase === "ready") { mb.textContent = `${cur} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "open", index: s.current }); }
-    else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = () => conn.send({ t: "close" }); }
+    if (s.phase === "ready") { mb.textContent = `${cur} 공개하고 정답창 열기`; mb.style.background = "var(--green)"; mb.disabled = false; mb.onclick = guard(() => conn.send({ t: "open", index: s.current })); }
+    else if (s.phase === "open") { mb.textContent = "지금 마감"; mb.style.background = "var(--red)"; mb.disabled = false; mb.onclick = guard(() => conn.send({ t: "close" })); }
     else if (s.phase === "final") { mb.textContent = "스크린에 상품 명단을 띄우는 중"; mb.style.background = ""; mb.disabled = true; }
-    else if (n < 0 && s.questions.length && Object.keys(s.history).length) { mb.textContent = "퀴즈 마치고 상품 명단 띄우기"; mb.style.background = "var(--gold)"; mb.style.color = "#1b1b1f"; mb.disabled = false; mb.onclick = goFinal; }
+    else if (n < 0 && s.questions.length && Object.keys(s.history).length) { mb.textContent = "퀴즈 마치고 상품 명단 띄우기"; mb.style.background = "var(--gold)"; mb.style.color = "#1b1b1f"; mb.disabled = false; mb.onclick = guard(goFinal); }
     else {
       mb.style.background = "";
       mb.disabled = n < 0;
       mb.textContent = n < 0 ? (s.questions.length ? "모든 문제를 진행했습니다" : "문제를 먼저 추가하세요") : `${L(n)} 준비 화면 띄우기`;
-      mb.onclick = () => openQ(n);
+      mb.onclick = guard(() => openQ(n));
     }
     if (s.phase !== "final" && !(n < 0 && s.questions.length && Object.keys(s.history).length)) mb.style.color = "";
+    // 버튼 역할이 바뀐 직후 1초는 누름을 무시합니다(마감을 누르는 순간 자동 마감되면 다음 문제로 넘어가는 사고 방지).
+    if (mb.textContent !== lastRole) {
+      lastRole = mb.textContent;
+      lockUntil = Date.now() + 1000;
+      mb.classList.add("cool");
+      clearTimeout(coolTimer);
+      coolTimer = setTimeout(() => mb.classList.remove("cool"), 1000);
+    }
     $("lobby-btn").disabled = s.phase === "lobby";
     $("final-btn").disabled = s.phase === "final";
     $("prizes").hidden = s.phase !== "final";
@@ -222,7 +231,8 @@
     renderLog();
     if (players && !refreshTimer) refreshTimer = setTimeout(() => { refreshTimer = null; conn.send({ t: "players" }); }, 2000);
   }
-  let refreshTimer = null;
+  let refreshTimer = null, lastRole = "", lockUntil = 0, coolTimer = null;
+  const guard = (fn) => () => { if (Date.now() >= lockUntil) fn(); };
 
   function openQ(i) {
     if (s.phase === "open" && !confirm(`${L(s.current)}가 열려 있습니다. 마감하고 ${L(i)}을 열까요?`)) return;
@@ -385,7 +395,7 @@
       if (!q.answers.length && q.text) return alert(`${L(i, questions)}에 정답이 없습니다.`);
     }
     const filled = questions.filter((q) => q.answers.length);
-    if (Object.keys(s.history).length && !confirm("저장하면 문제 목록의 진행 표시가 초기화됩니다. 결과 기록은 남습니다. 저장할까요?")) return;
+    if (Object.keys(s.history).length && !confirm("이미 진행한 문제의 결과는 같은 순서 자리에 그대로 남습니다. 문제 순서를 바꾸거나 중간 문제를 지우면 결과가 엉킬 수 있으니 문구·정답만 고치세요. 저장할까요?")) return;
     conn.send({ t: "setQuestions", questions: filled });
     editing = false;
     $("editor").hidden = true;
