@@ -34,6 +34,16 @@
   .list div { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-size: 17px; font-weight: 600; }
   .list div + div { border-top: 0.5px solid var(--sep); }
   .list .medal { font-size: 13px; }
+  /* 상품 명단 단계: 수령 대상 학생에게 보여 줄 '수령증' */
+  .ticket { width: 100%; margin-top: 22px; background: var(--card); border-radius: 22px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); }
+  .ticket .band { background: var(--gold); color: #1b1b1f; font-size: 15px; font-weight: 800; padding: 10px; letter-spacing: 0.02em; }
+  .ticket .tnick { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 22px 12px 4px; word-break: keep-all; }
+  .ticket .tmeta { color: var(--label2); font-size: 17px; font-weight: 600; }
+  .ticket .tcode { margin: 20px 20px 24px; padding: 14px; border-radius: 14px; background: var(--bg); }
+  .ticket .tcode span { display: block; color: var(--label2); font-size: 14px; font-weight: 600; }
+  .ticket .tcode b { font-size: 38px; font-weight: 800; letter-spacing: 0.18em; font-variant-numeric: tabular-nums; }
+  .ticket.done .band { background: var(--green); color: #fff; }
+  .ticket.done .tnick { color: var(--label3); text-decoration: line-through; }
   footer { text-align: center; color: var(--label3); font-size: 13px; margin-top: auto; padding-top: 24px; }
 </style>
 </head>
@@ -96,6 +106,25 @@
     <div class="list card" id="closed-list" hidden></div>
   </section>
 
+  <!-- 6. 퀴즈 끝: 상품 대상이면 수령증, 아니면 인사 -->
+  <section id="v-final" class="center" hidden>
+    <div id="final-win" hidden style="width:100%">
+      <h2 id="final-title">축하해요!</h2>
+      <p id="final-sub">앞으로 나와 이 화면을 보여 주세요.</p>
+      <div class="ticket" id="ticket">
+        <div class="band" id="ticket-band">상품 수령 대상</div>
+        <div class="tnick" id="ticket-nick"></div>
+        <div class="tmeta" id="ticket-meta"></div>
+        <div class="tcode"><span>확인 코드</span><b id="ticket-code"></b></div>
+      </div>
+    </div>
+    <div id="final-thanks" hidden>
+      <div class="glyph gray">✓</div>
+      <h2>퀴즈가 끝났어요</h2>
+      <p>참여해 주셔서 고마워요!</p>
+    </div>
+  </section>
+
   <footer id="me" hidden><span data-nick></span> · <span data-title></span></footer>
 </main>
 <script src="config.js"></script>
@@ -122,7 +151,7 @@
   };
 
   function show(view) {
-    ["join", "wait", "ready", "answer", "won", "closed"].forEach((v) => ($("v-" + v).hidden = v !== view));
+    ["join", "wait", "ready", "answer", "won", "closed", "final"].forEach((v) => ($("v-" + v).hidden = v !== view));
     $("me").hidden = view === "join";
   }
   function fill() {
@@ -140,6 +169,21 @@
     if (!joined) return show("join");
     if (st.phase === "lobby") return show("wait");
     if (st.phase === "ready") { lastQ = -1; return show("ready"); }
+    if (st.phase === "final") {
+      const w = st.mine;
+      $("final-win").hidden = !w;
+      $("final-thanks").hidden = !!w;
+      if (w) {
+        $("ticket").classList.toggle("done", w.given);
+        $("ticket-band").textContent = w.given ? "상품 수령 완료" : "상품 수령 대상";
+        $("final-title").textContent = w.given ? "상품을 받았어요" : "축하해요!";
+        $("final-sub").textContent = w.given ? "끝까지 참여해 주셔서 고마워요." : "앞으로 나와 이 화면을 보여 주세요.";
+        $("ticket-nick").textContent = w.nick;
+        $("ticket-meta").textContent = `문제 ${w.qno} · ${w.rank}등`;
+        $("ticket-code").textContent = w.code;
+      }
+      return show("final");
+    }
     if (st.rank > 0) {
       $("won-medal").className = `medal pop ${st.rank <= 3 ? "m" + st.rank : "mx"}`;
       $("won-medal").textContent = st.rank;
