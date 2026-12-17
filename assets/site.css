@@ -73,7 +73,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* 첫 화면 */
 .hero { padding-top: 72px; padding-bottom: 40px; }
 .id { display: flex; align-items: center; gap: 24px; }
-.avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--tint); object-fit: cover; object-position: top; flex: none; }
+.avatar { width: 120px; height: 120px; border-radius: 50%; background: var(--tint); object-fit: cover; object-position: top; flex: none; }
 h1 { font-size: 40px; line-height: 1.2; font-weight: 700; margin: 0; }
 h1 .en { font-size: 17px; font-weight: 500; color: var(--sub); letter-spacing: 0; margin-left: 10px; }
 .tagline { margin: 6px 0 0; font-size: 15px; color: var(--sub); }
@@ -246,7 +246,7 @@ footer p { margin: 0; }
   .tabs a { padding: 0 14px; }
   .hero { padding-top: 40px; padding-bottom: 32px; }
   .id { gap: 16px; }
-  .avatar { width: 72px; height: 72px; }
+  .avatar { width: 88px; height: 88px; }
   h1 { font-size: 32px; }
   h1 .en { display: block; margin: 2px 0 0; font-size: 15px; }
   .lead { margin-top: 24px; font-size: 16px; }
@@ -297,6 +297,15 @@ footer p { margin: 0; }
 .tag { font-weight: 700; color: var(--accent); margin-right: 6px; }
 
 /* 약력 페이지 */
+.profile-head { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+.profile-portrait img { width: 220px; height: 220px; border-radius: 14px; background: var(--tint); object-fit: cover; object-position: top; box-shadow: 0 0 0 1px var(--line); }
+.profile-portrait figcaption { margin-top: 8px; font-size: 13px; color: var(--sub); text-align: center; }
+.profile-head-body h1 { margin-top: 4px; }
+@media (max-width: 720px) {
+  .profile-head { grid-template-columns: 1fr; gap: 20px; }
+  .profile-portrait { width: 200px; }
+  .profile-portrait img { width: 200px; height: 200px; }
+}
 .profile-text { margin: 0; }
 .faq > div + div { margin-top: 28px; }
 .faq h3 { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 700; }
