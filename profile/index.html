@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -35,22 +35,14 @@
   "url": "https://sangbae.com/profile/",
   "name": "이상배 약력 | 부산일보 기자",
   "inLanguage": "ko",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-30",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://sangbae.com/#person",
     "name": "이상배",
-    "alternateName": [
-      "Lee Sang-bae",
-      "Sangbae Lee",
-      "부산일보 이상배 기자"
-    ],
+    "alternateName": ["Lee Sang-bae", "Sangbae Lee", "부산일보 이상배 기자"],
     "jobTitle": "기자",
-    "worksFor": {
-      "@type": "NewsMediaOrganization",
-      "name": "부산일보",
-      "url": "https://www.busan.com"
-    },
+    "worksFor": {"@type": "NewsMediaOrganization", "name": "부산일보", "url": "https://www.busan.com"},
     "url": "https://sangbae.com/",
     "email": "mailto:sangbae@busan.com",
     "image": {
@@ -61,10 +53,7 @@
       "caption": "부산일보 이상배 기자",
       "name": "부산일보 이상배 기자 프로필 사진",
       "representativeOfPage": true,
-      "creator": {
-        "@type": "Person",
-        "name": "이상배"
-      },
+      "creator": {"@type": "Person", "name": "이상배"},
       "creditText": "이상배 (sangbae.com)",
       "copyrightNotice": "© 이상배",
       "license": "https://sangbae.com/",
@@ -84,126 +73,200 @@
       "https://www.threads.com/@baesang2_"
     ]
   },
-  "primaryImageOfPage": {
-    "@id": "https://sangbae.com/#profile-photo"
-  },
-  "author": {
-    "@id": "https://sangbae.com/#person"
-  },
-  "publisher": {
-    "@id": "https://sangbae.com/#person"
-  }
+  "primaryImageOfPage": {"@id": "https://sangbae.com/#profile-photo"},
+  "author": {"@id": "https://sangbae.com/#person"},
+  "publisher": {"@id": "https://sangbae.com/#person"}
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/" aria-current="page">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container profile-head">
-  <figure class="profile-portrait">
-    <img src="/images/lee-sangbae-busan-ilbo-reporter.jpg" alt="부산일보 이상배 기자 프로필 사진" title="부산일보 이상배 기자" width="800" height="800" fetchpriority="high">
-    <figcaption>부산일보 이상배 기자</figcaption>
-  </figure>
-  <div class="profile-head-body">
-    <h1>이상배 약력</h1>
-    <p>이상배는 부산일보 기자입니다. 2018년 11월 입사해 사회부 경찰팀, 디지털미디어부, 해양수산부, 사회부 교육팀을 거쳐 2026년부터 편집부에 있습니다.</p>
-    <a class="home-link" href="/">홈 바로 가기 →</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head">
+        <h1 class="hero-title">이상배 약력</h1>
+        <p class="hero-role">부산일보 편집부 기자</p>
+      </div>
+
+      <figure class="portrait-card">
+        <div class="portrait-frame">
+          <img src="/images/lee-sangbae-busan-ilbo-reporter.jpg" alt="부산일보 이상배 기자 프로필 사진" title="부산일보 이상배 기자" width="800" height="800" fetchpriority="high">
+        </div>
+      </figure>
+
+      <div class="hero-body">
+        <p class="hero-lead">이상배는 부산일보 기자입니다. 2018년 11월 입사해 사회부 경찰팀, 디지털미디어부, 해양수산부, 사회부 교육팀을 거쳐 2026년부터 편집부에 있습니다.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary copy-btn" data-copy="sangbae@busan.com" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span class="copy-label">sangbae@busan.com</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<main class="container">
-  <section class="sec" id="career">
-    <h2>경력</h2>
-    <div class="sec-body">
-      <ul class="rows">
-        <li><span class="y">2026</span><span class="t">편집부</span></li>
-        <li><span class="y">2025</span><span class="t">사회부 교육팀</span></li>
-        <li><span class="y">2024</span><span class="t">해양수산부<span class="m">부산공동어시장, 부산항만공사 등 부산의 해양·수산 기관 취재</span></span></li>
-        <li><span class="y">2022</span><span class="t">디지털미디어부<span class="m">2022~2023, 2030팀, 기획 보도 산복빨래방</span></span></li>
-        <li><span class="y">2018</span><span class="t">사회부 경찰팀<span class="m">2018~2021, 2018년 11월 부산일보 입사</span></span></li>
+<main>
+  <section class="ed-sec" id="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">01 / Career</span>
+          <h2>경력</h2>
+        </div>
+      </div>
+      <ul class="ledger">
+        <li><span class="yr">2026</span><div class="item-title">부산일보 편집부</div></li>
+        <li><span class="yr">2025</span><div class="item-title">부산일보 사회부 교육팀</div></li>
+        <li><span class="yr">2024</span><div class="item-title">부산일보 해양수산부<span class="item-sub">부산공동어시장, 부산항만공사 등 부산의 해양·수산 기관 취재</span></div></li>
+        <li><span class="yr">2022</span><div class="item-title">부산일보 디지털미디어부<span class="item-sub">2022~2023, 2030팀, 기획 보도 ‘산복빨래방’</span></div></li>
+        <li><span class="yr">2018</span><div class="item-title">부산일보 사회부 경찰팀<span class="item-sub">2018~2021, 2018년 11월 입사</span></div></li>
       </ul>
     </div>
   </section>
 
-  <section class="sec" id="reports">
-    <h2>대표 보도</h2>
-    <div class="sec-body">
-      <ul class="rows">
-          <li><span class="y">2022</span><span class="t"><a href="/reports/sanbok/">산복빨래방</a><span class="m">부산 산복도로 호천마을에 무료 빨래방을 열고, 6개월 동안 세탁비 대신 주민들의 이야기를 받아 기록했습니다. 2022.05 – 2022.11, 기사 24건</span></span></li>
-          <li><span class="y">2025</span><span class="t"><a href="/reports/edu-election/">4·2 부산시교육감 재선거</a><span class="m">보수·진보 단일화 변수 속에 치러진 교육감 재선거를 여론조사와 선거 일정, 쟁점별 팩트체크로 따라갔습니다. 2025.03 – 2025.04, 기사 37건</span></span></li>
-          <li><span class="y">2023</span><span class="t"><a href="/reports/busanpedia/">부산피디아</a><span class="m">최동원, 부산어묵, BIFF처럼 부산의 인물과 음식, 역사를 회차별로 풀어내고 관련 인물을 인터뷰한 기획입니다. 2023.04 – 2023.11, 기사 26건</span></span></li>
-          <li><span class="y">2024</span><span class="t"><a href="/reports/bukhang/">북항을 글로벌 핫플로</a><span class="m">고베·요코하마 등 해외 항만 재개발 사례를 취재해 부산 북항 재개발의 과제를 짚었습니다. 2024.03 – 2024.09, 기사 12건</span></span></li>
-          <li><span class="y">2021</span><span class="t"><a href="/reports/funeral/">존엄한 죽음, 공영장례</a><span class="m">무연고 사망자 10명 중 7명에게 연고가 있었다는 사실을 밝히고, 부산의 공영장례제 도입 과정까지 따라갔습니다. 2021.08 – 2021.10, 기사 8건</span></span></li>
-          <li><span class="y">2021</span><span class="t"><a href="/reports/council/">우리 동네 ‘일꾼’ 성적표</a><span class="m">부산 구·군 조례 10개 중 9개가 서로 베낀 것임을 자치법규 분석으로 밝히고, 기초의회의 입법 환경을 짚었습니다. 2021.07 – 2021.10, 기사 11건</span></span></li>
-          <li><span class="y">2020</span><span class="t"><a href="/reports/maritime/">해양대 실습생 의문의 죽음</a><span class="m">승선 실습 중 숨진 한국해양대 실습생 사건의 경위를 추적하고, 실습 제도의 문제를 짚었습니다. 2020.02 – 2020.08, 기사 12건</span></span></li>
-          <li><span class="y">2019</span><span class="t"><a href="/reports/youth/">부산청년 미래보고서</a><span class="m">부산 청년의 일자리와 주거 실태를 조사 결과와 현장 취재로 살폈습니다. 2019.09 – 2019.10, 기사 13건</span></span></li>
-          <li><span class="y">2019</span><span class="t"><a href="/reports/isolated/">고립된 그들, 이젠 공존으로</a><span class="m">조현병 환자를 둘러싼 의료·복지의 빈틈과 낙인 문제를 짚고, 공존의 길을 찾았습니다. 2019.03 – 2019.05, 기사 8건</span></span></li>
+  <section class="ed-sec ed-sec--warm" id="reports">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">02 / Selected Works</span>
+          <h2>대표 보도 · 수상 · 저서</h2>
+        </div>
+        <a class="sec-more" href="/reports/"><span>보도 전체 보기</span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+
+      <p class="sub-label">대표 기획 보도</p>
+      <ul class="ledger">
+        <li><span class="yr">2025</span><div class="item-title"><a href="/reports/edu-election/">4·2 부산시교육감 재선거</a><span class="item-sub">2025.03 – 2025.04 · 기사 37건</span></div></li>
+        <li><span class="yr">2024</span><div class="item-title"><a href="/reports/bukhang/">북항을 글로벌 핫플로</a><span class="item-sub">2024.03 – 2024.09 · 기사 12건</span></div></li>
+        <li><span class="yr">2023</span><div class="item-title"><a href="/reports/busanpedia/">부산피디아</a><span class="item-sub">2023.04 – 2023.11 · 기사 26건</span></div></li>
+        <li><span class="yr">2022</span><div class="item-title"><a href="/reports/sanbok/">산복빨래방</a><span class="item-sub">2022.05 – 2022.11 · 기사 24건, 영상 39편</span></div></li>
+        <li><span class="yr">2021</span><div class="item-title"><a href="/reports/funeral/">존엄한 죽음, 공영장례</a><span class="item-sub">2021.08 – 2021.10 · 기사 8건</span></div></li>
+        <li><span class="yr">2021</span><div class="item-title"><a href="/reports/council/">우리 동네 ‘일꾼’ 성적표</a><span class="item-sub">2021.07 – 2021.10 · 기사 11건</span></div></li>
+        <li><span class="yr">2020</span><div class="item-title"><a href="/reports/maritime/">해양대 실습생 의문의 죽음</a><span class="item-sub">2020.02 – 2020.08 · 기사 12건</span></div></li>
+        <li><span class="yr">2019</span><div class="item-title"><a href="/reports/youth/">부산청년 미래보고서</a><span class="item-sub">2019.09 – 2019.10 · 기사 13건</span></div></li>
+        <li><span class="yr">2019</span><div class="item-title"><a href="/reports/isolated/">고립된 그들, 이젠 공존으로</a><span class="item-sub">2019.03 – 2019.05 · 기사 8건</span></div></li>
       </ul>
+
+      <div class="awards-box" id="awards">
+        <p class="sub-label">수상</p>
+        <ul class="awards-grid">
+          <li><span class="yr">2023</span><div><span class="aw-title">한국기자상</span><span class="aw-org">한국기자협회</span></div></li>
+          <li><span class="yr">2023</span><div><span class="aw-title">한국신문상</span><span class="aw-org">한국신문협회</span></div></li>
+          <li><span class="yr">2022</span><div><span class="aw-title">제14회 한국기독언론대상 최우수상</span><span class="aw-org">한국기독언론인연합회</span></div></li>
+          <li><span class="yr">2022</span><div><span class="aw-title">지역신문 컨퍼런스 대상</span><span class="aw-org">지역신문발전위원회</span></div></li>
+          <li><span class="yr">2022</span><div><span class="aw-title">제386회 이달의 기자상</span><span class="aw-org">한국기자협회 · 지역 기획보도 부문</span></div></li>
+          <li><span class="yr">2022</span><div><span class="aw-title">제26회 일경언론상 대상</span><span class="aw-org">일경언론문화재단</span></div></li>
+        </ul>
+      </div>
+
+      <div class="awards-box" id="book">
+        <p class="sub-label">저서 · 강연 · AI 수료</p>
+        <ul class="ledger">
+          <li><span class="yr">2023</span><div class="item-title">『세탁비는 이야기로 받습니다, 산복빨래방』<span class="item-sub">김준용·이상배 지음, 남해의봄날 · 2024 원북원부산 올해의 책(일반 부문)</span></div></li>
+          <li><span class="yr">2020–</span><div class="item-title"><a href="/lectures/">학교 · 도서관 · 공공기관 · 언론사 강연 44회</a><span class="item-sub">산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용</span></div></li>
+          <li><span class="yr">2026</span><div class="item-title"><a href="/credentials/">AI 교육 과정 19개 수료</a><span class="item-sub">University of Helsinki, Anthropic Claude Academy, OpenAI Academy, Google Skills</span></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="sec" id="awards">
-    <h2>수상</h2>
-    <div class="sec-body">
-      <ul class="rows">
-        <li><span class="y">2023</span><span class="t">한국기자상<span class="m">한국기자협회</span></span></li>
-        <li><span class="y">2023</span><span class="t">한국신문상<span class="m">한국신문협회</span></span></li>
-        <li><span class="y">2022</span><span class="t">제14회 한국기독언론대상 최우수상<span class="m">한국기독언론인연합회</span></span></li>
-        <li><span class="y">2022</span><span class="t">지역신문 컨퍼런스 대상<span class="m">지역신문발전위원회</span></span></li>
-        <li><span class="y">2022</span><span class="t">제386회 이달의 기자상<span class="m">한국기자협회 · 지역 기획보도 부문</span></span></li>
-        <li><span class="y">2022</span><span class="t">제26회 일경언론상 대상<span class="m">일경언론문화재단</span></span></li>
-      </ul>
-    </div>
-  </section>
+  <section class="ed-sec ed-sec--last" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">03 / FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+      </div>
 
-  <section class="sec" id="book">
-    <h2>저서</h2>
-    <div class="sec-body">
-      <ul class="rows">
-        <li><span class="y">2023</span><span class="t">세탁비는 이야기로 받습니다, 산복빨래방<span class="m">김준용·이상배 지음, 남해의봄날. 2024 원북원부산 올해의 책(일반 부문)</span></span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" id="lectures">
-    <h2>강연</h2>
-    <div class="sec-body">
-      <p class="profile-text">2020년부터 학교, 도서관, 공공기관, 언론사에서 44차례 강연했습니다. 주제는 산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용입니다. <a href="/lectures/">전체 강연 이력 보기</a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <h2>자주 묻는 질문</h2>
-    <div class="sec-body">
-      <div class="faq">
-        <div><h3>부산일보 이상배 기자는 누구인가요?</h3><p>부산일보 편집부 기자입니다. 2018년 11월 입사했고, 『세탁비는 이야기로 받습니다, 산복빨래방』을 김준용 기자와 함께 썼습니다.</p></div>
-        <div><h3>산복빨래방은 무엇인가요?</h3><p>부산일보 디지털미디어부 기자 2명과 PD 2명이 2022년 5월부터 10월까지 부산진구 범천동 호천마을에서 운영한 무료 빨래방이자 기획 보도입니다. 세탁비 대신 주민 이야기를 받아 기사 24개와 영상 39개로 기록했습니다.</p></div>
-        <div><h3>어떤 상을 받았나요?</h3><p>산복빨래방으로 2023년 한국기자상과 한국신문상 등 6개 상을 받았습니다.</p></div>
-        <div><h3>어떤 주제로 강연하나요?</h3><p>산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용을 주제로 2020년부터 44차례 강연했습니다.</p></div>
-        <div><h3>연락은 어떻게 하나요?</h3><p>sangbae@busan.com으로 메일을 보내 주세요.</p></div>
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>부산일보 이상배 기자는 누구인가요?</h3>
+          <p>부산일보 편집부 기자입니다. 2018년 11월 입사했고, 『세탁비는 이야기로 받습니다, 산복빨래방』을 김준용 기자와 함께 썼습니다.</p>
+        </article>
+        <article class="faq-card">
+          <h3>산복빨래방은 무엇인가요?</h3>
+          <p>부산일보 디지털미디어부 기자 2명과 PD 2명이 2022년 5월부터 10월까지 부산진구 범천동 호천마을에서 운영한 무료 빨래방이자 기획 보도입니다. 세탁비 대신 주민 이야기를 받아 기사 24개와 영상 39개로 기록했습니다.</p>
+        </article>
+        <article class="faq-card">
+          <h3>어떤 상을 받았나요?</h3>
+          <p>산복빨래방으로 2023년 한국기자상과 한국신문상 등 6개 언론상을 받았습니다.</p>
+        </article>
+        <article class="faq-card">
+          <h3>어떤 주제로 강연하나요?</h3>
+          <p>산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용을 주제로 2020년부터 44차례 강연했습니다.</p>
+        </article>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 12월 26일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var text = btn.getAttribute('data-copy');
+    var labelEl = btn.querySelector('.copy-label') || btn;
+    var original = labelEl.textContent;
+    var timer;
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function done() {
+      labelEl.textContent = '이메일이 복사되었습니다';
+      btn.classList.add('is-copied');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        labelEl.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy()) done(); });
+      } else if (fallbackCopy()) { done(); }
+      else { window.location.href = 'mailto:' + text; }
+    });
+  });
+</script>
 </body>
 </html>

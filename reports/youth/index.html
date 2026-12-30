@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -163,36 +163,49 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/" aria-current="page">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container">
-  <a class="back" href="/reports/">보도 목록</a>
-  <h1>부산청년 미래보고서</h1>
-  <p class="plan-meta">2019.09 – 2019.10 · 기사 13건</p>
-  <p>부산 청년의 일자리와 주거 실태를 조사 결과와 현장 취재로 살폈습니다.</p>
-</div>
+<section class="sub-hero">
+  <div class="wrap">
+    <a class="back-link" href="/reports/">← 보도 목록</a>
+    <h1>부산청년 미래보고서</h1>
+    <p class="plan-meta">2019.09 – 2019.10 · 기사 13건</p>
+    <p class="sub-hero-lead">부산 청년의 일자리와 주거 실태를 조사 결과와 현장 취재로 살폈습니다.</p>
 
-<main class="container">
+  </div>
+</section>
 
-  <section class="sec" id="print">
-    <h2>지면</h2>
-    <div class="sec-body">
+<main>
+  <section class="ed-sec" id="print">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Print Edition</span>
+          <h2>지면</h2>
+        </div>
+      </div>
       <div class="prints">
         <a href="/images/plans/youth-1.jpg"><img src="/images/plans/youth-1.jpg" alt="부산청년 미래보고서 지면 1" width="1064" height="1046" loading="lazy"></a>
         <a href="/images/plans/youth-2.jpg"><img src="/images/plans/youth-2.jpg" alt="부산청년 미래보고서 지면 2" width="1256" height="1139" loading="lazy"></a>
@@ -201,30 +214,40 @@
     </div>
   </section>
 
-  <section class="sec" id="articles">
-    <h2>기사</h2>
-    <div class="sec-body">
-      <ul class="rows wide">
-          <li><span class="y">2019.09.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000940034">부산 청년 10명 중 6명 “부산 떠나고 싶지는 않다”</a></span></li>
-          <li><span class="y">2019.09.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000940025">[부산청년 미래보고서] 주거비 월 40만 원 미만 선호하지만 절반 이상은 초과 지출</a></span></li>
-          <li><span class="y">2019.09.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000940026">부산이 좋아 일하고 싶지만 절반은 일자리 부족해 떠날 생각</a></span></li>
-          <li><span class="y">2019.09.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000940024">[전문가들, 조사 결과 따져보니] “지속가능한 체감형 일자리·주거 지원을”</a></span></li>
-          <li><span class="y">2019.09.16</span><span class="t"><a href="https://n.news.naver.com/article/082/0000941612">월 30만 원씩 10년 모아도… 결혼·신혼집 ‘미션 임파서블’</a></span></li>
-          <li><span class="y">2019.09.16</span><span class="t"><a href="https://n.news.naver.com/article/082/0000941615">“부산서 적당한 일자리·적당한 내 집 마련, 많은 걸 바라나요?”</a></span></li>
-          <li><span class="y">2019.09.19</span><span class="t"><a href="https://n.news.naver.com/article/082/0000942664">“청년 탈부산 막아라” 전담지원팀 ‘속속’</a></span></li>
-          <li><span class="y">2019.09.29</span><span class="t"><a href="https://n.news.naver.com/article/082/0000945174">[부산청년 미래보고서] 짊어진 건 집세뿐 민달팽이 청년들</a></span></li>
-          <li><span class="y">2019.09.29</span><span class="t"><a href="https://n.news.naver.com/article/082/0000945166">‘구옥’ 통돌이 vs ‘신축’ 드럼 세탁기… 원룸촌 가르는 빈부격차</a></span></li>
-          <li><span class="y">2019.09.29</span><span class="t"><a href="https://n.news.naver.com/article/082/0000945168">떠나고 싶어도 떠날 수 없는… 팽창하는 원룸촌의 ‘패러독스’</a></span></li>
-          <li><span class="y">2019.09.29</span><span class="t"><a href="https://n.news.naver.com/article/082/0000945165">‘신축 원룸 열풍’ 청년 주거비 상승 부추겨</a></span></li>
-          <li><span class="y">2019.10.02</span><span class="t"><a href="https://n.news.naver.com/article/082/0000946222">[부산청년 미래보고서] 2부 ③ 탈부산 or ‘빚’의 악순환</a></span></li>
-          <li><span class="y">2019.10.02</span><span class="t"><a href="https://n.news.naver.com/article/082/0000946228">[부산청년 미래보고서] 2부 ④ 구해줘 홈즈</a></span></li>
+  <section class="ed-sec ed-sec--warm ed-sec--last" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Articles</span>
+          <h2>기사 (13건)</h2>
+        </div>
+      </div>
+      <ul class="ledger ledger--date">
+        <li><span class="yr">2019.09.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000940034">부산 청년 10명 중 6명 “부산 떠나고 싶지는 않다”</a></div></li>
+        <li><span class="yr">2019.09.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000940025">[부산청년 미래보고서] 주거비 월 40만 원 미만 선호하지만 절반 이상은 초과 지출</a></div></li>
+        <li><span class="yr">2019.09.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000940026">부산이 좋아 일하고 싶지만 절반은 일자리 부족해 떠날 생각</a></div></li>
+        <li><span class="yr">2019.09.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000940024">[전문가들, 조사 결과 따져보니] “지속가능한 체감형 일자리·주거 지원을”</a></div></li>
+        <li><span class="yr">2019.09.16</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000941612">월 30만 원씩 10년 모아도… 결혼·신혼집 ‘미션 임파서블’</a></div></li>
+        <li><span class="yr">2019.09.16</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000941615">“부산서 적당한 일자리·적당한 내 집 마련, 많은 걸 바라나요?”</a></div></li>
+        <li><span class="yr">2019.09.19</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000942664">“청년 탈부산 막아라” 전담지원팀 ‘속속’</a></div></li>
+        <li><span class="yr">2019.09.29</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000945174">[부산청년 미래보고서] 짊어진 건 집세뿐 민달팽이 청년들</a></div></li>
+        <li><span class="yr">2019.09.29</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000945166">‘구옥’ 통돌이 vs ‘신축’ 드럼 세탁기… 원룸촌 가르는 빈부격차</a></div></li>
+        <li><span class="yr">2019.09.29</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000945168">떠나고 싶어도 떠날 수 없는… 팽창하는 원룸촌의 ‘패러독스’</a></div></li>
+        <li><span class="yr">2019.09.29</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000945165">‘신축 원룸 열풍’ 청년 주거비 상승 부추겨</a></div></li>
+        <li><span class="yr">2019.10.02</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000946222">[부산청년 미래보고서] 2부 ③ 탈부산 or ‘빚’의 악순환</a></div></li>
+        <li><span class="yr">2019.10.02</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000946228">[부산청년 미래보고서] 2부 ④ 구해줘 홈즈</a></div></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 11월 12일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>

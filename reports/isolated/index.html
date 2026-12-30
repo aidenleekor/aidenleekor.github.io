@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -118,61 +118,84 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/" aria-current="page">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container">
-  <a class="back" href="/reports/">보도 목록</a>
-  <h1>고립된 그들, 이젠 공존으로</h1>
-  <p class="plan-meta">2019.03 – 2019.05 · 기사 8건</p>
-  <p>조현병 환자를 둘러싼 의료·복지의 빈틈과 낙인 문제를 짚고, 공존의 길을 찾았습니다.</p>
-</div>
+<section class="sub-hero">
+  <div class="wrap">
+    <a class="back-link" href="/reports/">← 보도 목록</a>
+    <h1>고립된 그들, 이젠 공존으로</h1>
+    <p class="plan-meta">2019.03 – 2019.05 · 기사 8건</p>
+    <p class="sub-hero-lead">조현병 환자를 둘러싼 의료·복지의 빈틈과 낙인 문제를 짚고, 공존의 길을 찾았습니다.</p>
 
-<main class="container">
+  </div>
+</section>
 
-  <section class="sec" id="print">
-    <h2>지면</h2>
-    <div class="sec-body">
+<main>
+  <section class="ed-sec" id="print">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Print Edition</span>
+          <h2>지면</h2>
+        </div>
+      </div>
       <div class="prints one">
         <a href="/images/plans/isolated-1.jpg"><img src="/images/plans/isolated-1.jpg" alt="고립된 그들, 이젠 공존으로 지면 1" width="1242" height="1133" loading="lazy"></a>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="articles">
-    <h2>기사</h2>
-    <div class="sec-body">
-      <ul class="rows wide">
-          <li><span class="y">2019.03.27</span><span class="t"><a href="https://n.news.naver.com/article/082/0000890167">부산 재활시설 ‘서울 9분의 1’ 정신질환자 강력범죄에 ‘구멍’</a></span></li>
-          <li><span class="y">2019.05.06</span><span class="t"><a href="https://n.news.naver.com/article/082/0000901695">돌아갈 곳 없는 조현병 환자들… 정신재활시설 수 부산·울산·경남 ‘전국 꼴찌’</a></span></li>
-          <li><span class="y">2019.05.06</span><span class="t"><a href="https://n.news.naver.com/article/082/0000901699">[고립된 그들, 이젠 공존으로] 1. 의료·복지 울타리가 없다</a></span></li>
-          <li><span class="y">2019.05.06</span><span class="t"><a href="https://n.news.naver.com/article/082/0000901707">조현병, 편견·방치가 괴물로 키운다</a></span></li>
-          <li><span class="y">2019.05.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000902967">[고립된 그들, 이젠 공존으로] 2. 부모의 무지가 키운 병 '조현병'</a></span></li>
-          <li><span class="y">2019.05.09</span><span class="t"><a href="https://n.news.naver.com/article/082/0000902966">관리 사각 ‘조현병 1인 가구’… “사회 복귀 돕는 게 근본적 해결책”</a></span></li>
-          <li><span class="y">2019.05.13</span><span class="t"><a href="https://n.news.naver.com/article/082/0000903986">부산 조현병 환자 40% “다른 사람 알까 두렵다” 치료 망설여</a></span></li>
-          <li><span class="y">2019.05.13</span><span class="t"><a href="https://n.news.naver.com/article/082/0000903987">[고립된 그들, 이젠 공존으로] 3. 낙인과 편견 해소, 공존의 시작</a></span></li>
+  <section class="ed-sec ed-sec--warm ed-sec--last" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Articles</span>
+          <h2>기사 (8건)</h2>
+        </div>
+      </div>
+      <ul class="ledger ledger--date">
+        <li><span class="yr">2019.03.27</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000890167">부산 재활시설 ‘서울 9분의 1’ 정신질환자 강력범죄에 ‘구멍’</a></div></li>
+        <li><span class="yr">2019.05.06</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000901695">돌아갈 곳 없는 조현병 환자들… 정신재활시설 수 부산·울산·경남 ‘전국 꼴찌’</a></div></li>
+        <li><span class="yr">2019.05.06</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000901699">[고립된 그들, 이젠 공존으로] 1. 의료·복지 울타리가 없다</a></div></li>
+        <li><span class="yr">2019.05.06</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000901707">조현병, 편견·방치가 괴물로 키운다</a></div></li>
+        <li><span class="yr">2019.05.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000902967">[고립된 그들, 이젠 공존으로] 2. 부모의 무지가 키운 병 '조현병'</a></div></li>
+        <li><span class="yr">2019.05.09</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000902966">관리 사각 ‘조현병 1인 가구’… “사회 복귀 돕는 게 근본적 해결책”</a></div></li>
+        <li><span class="yr">2019.05.13</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000903986">부산 조현병 환자 40% “다른 사람 알까 두렵다” 치료 망설여</a></div></li>
+        <li><span class="yr">2019.05.13</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000903987">[고립된 그들, 이젠 공존으로] 3. 낙인과 편견 해소, 공존의 시작</a></div></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 11월 12일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>

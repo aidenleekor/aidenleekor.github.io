@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -280,79 +280,102 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/" aria-current="page">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container">
-  <a class="back" href="/reports/">보도 목록</a>
-  <h1>부산피디아</h1>
-  <p class="plan-meta">2023.04 – 2023.11 · 기사 26건</p>
-  <p>최동원, 부산어묵, BIFF처럼 부산의 인물과 음식, 역사를 회차별로 풀어내고 관련 인물을 인터뷰한 기획입니다.</p>
-</div>
+<section class="sub-hero">
+  <div class="wrap">
+    <a class="back-link" href="/reports/">← 보도 목록</a>
+    <h1>부산피디아</h1>
+    <p class="plan-meta">2023.04 – 2023.11 · 기사 26건</p>
+    <p class="sub-hero-lead">최동원, 부산어묵, BIFF처럼 부산의 인물과 음식, 역사를 회차별로 풀어내고 관련 인물을 인터뷰한 기획입니다.</p>
 
-<main class="container">
+  </div>
+</section>
 
-  <section class="sec" id="print">
-    <h2>지면</h2>
-    <div class="sec-body">
+<main>
+  <section class="ed-sec" id="print">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Print Edition</span>
+          <h2>지면</h2>
+        </div>
+      </div>
       <div class="prints one">
         <a href="/images/plans/busanpedia-1.jpg"><img src="/images/plans/busanpedia-1.jpg" alt="부산피디아 지면 1" width="1399" height="1814" loading="lazy"></a>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="articles">
-    <h2>기사</h2>
-    <div class="sec-body">
-      <ul class="rows wide">
-          <li><span class="y">2023.04.05</span><span class="t"><a href="https://n.news.naver.com/article/082/0001206062">무쇠팔 최동원이 던진 건 공이 아니라 진심이었다</a><span class="m">EP.1 최동원</span></span></li>
-          <li><span class="y">2023.04.05</span><span class="t"><a href="https://n.news.naver.com/article/082/0001206061">"부산엑스포, 함 해 보입시더" 최동원이 여는 '부산피디아'</a><span class="m">연재 시작 기사</span></span></li>
-          <li><span class="y">2023.04.19</span><span class="t"><a href="https://n.news.naver.com/article/082/0001208312">부산어묵, 피란민 허기 달래며 변신… 부산과 함께한 국민 먹거리</a><span class="m">EP.2 부산어묵</span></span></li>
-          <li><span class="y">2023.04.28</span><span class="t"><a href="https://n.news.naver.com/article/082/0001209834">"어묵의 가능성은 무궁무진" 삼진어묵 박용준 대표</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.05.08</span><span class="t"><a href="https://n.news.naver.com/article/082/0001211262">[영상] 젊은 영화인 열정·김동호의 뚝심…아시아 최고 영화제 꽃피우다</a><span class="m">EP.3 BIFF</span></span></li>
-          <li><span class="y">2023.05.12</span><span class="t"><a href="https://n.news.naver.com/article/082/0001211992">부산에 영화제? 미쳤다고 했죠 BIFF 전 이사장 김동호</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.05.17</span><span class="t"><a href="https://n.news.naver.com/article/082/0001212832">[영상] 수단의 슈바이처, 이태석 신부가 톤즈로 간 이유</a><span class="m">EP.4 이태석</span></span></li>
-          <li><span class="y">2023.05.26</span><span class="t"><a href="https://n.news.naver.com/article/082/0001214314">'추적 60분' PD가 '울지마 톤즈'를 찍은 이유… 이태석재단 구수환 이사장</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.05.31</span><span class="t"><a href="https://n.news.naver.com/article/082/0001214950">바다 위 흉물에서 랜드마크로, 부산 부의 지도 바꾼 '뷰'</a><span class="m">EP.5 광안대교</span></span></li>
-          <li><span class="y">2023.06.07</span><span class="t"><a href="https://n.news.naver.com/article/082/0001216042">Q. 광안대교는 언제 무너져요?… 조창국 전 광안대로 건설사업소장</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.06.14</span><span class="t"><a href="https://n.news.naver.com/article/082/0001217222">[영상] 부산 밀면 감칠맛 비법은 피란민의 억척스러운 삶</a><span class="m">EP.6 부산밀면</span></span></li>
-          <li><span class="y">2023.06.23</span><span class="t"><a href="https://n.news.naver.com/article/082/0001218693">100년 전통 밀면집은 식초를 넣을까? 내호냉면 4대 사장 유재우</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.06.28</span><span class="t"><a href="https://n.news.naver.com/article/082/0001219527">임진년 시월 이순신이 부산을 공격했다, 역사가 바뀌었다</a><span class="m">EP.7 부산대첩</span></span></li>
-          <li><span class="y">2023.07.13</span><span class="t"><a href="https://n.news.naver.com/article/082/0001222005">가난한 환자가 도망가도록 병원 뒷문 열어준 '바보 의사' 장기려</a><span class="m">EP.8 장기려</span></span></li>
-          <li><span class="y">2023.07.21</span><span class="t"><a href="https://n.news.naver.com/article/082/0001223317">"남 먼저 생각하는 '장기려 정신' 퍼지길" 장기려 손자 장여구 교수</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.07.31</span><span class="t"><a href="https://n.news.naver.com/article/082/0001224847">문학소녀가 독립 운동을 하게 된 이유는?</a><span class="m">EP.9 박차정</span></span></li>
-          <li><span class="y">2023.08.05</span><span class="t"><a href="https://n.news.naver.com/article/082/0001225647">박차정 의사는 절대 사회주의가 아닙니다 강대민 교수</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.08.10</span><span class="t"><a href="https://n.news.naver.com/article/082/0001226550">[영상] 일제 군수공장 방화하려다 착혈 고문 시달린 애국지사 이광우</a><span class="m">EP.10 이광우</span></span></li>
-          <li><span class="y">2023.08.16</span><span class="t"><a href="https://n.news.naver.com/article/082/0001227419">독립운동가 아버지를 고문한 친일 경찰을 쫓다… 동구문화원 이상국 위원</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.09.07</span><span class="t"><a href="https://n.news.naver.com/article/082/0001231213">2030부산엑스포 무대가 될 부산항 북항의 모든 것</a><span class="m">EP.11 북항</span></span></li>
-          <li><span class="y">2023.09.15</span><span class="t"><a href="https://n.news.naver.com/article/082/0001232514">'부산항 전도사' 이용득 부산세관박물관장</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.09.20</span><span class="t"><a href="https://n.news.naver.com/article/082/0001233400">"쾅하는 소리와 함께 사람들이 쓸려 나갔죠"</a><span class="m">EP.12 돗대산 추락사고</span></span></li>
-          <li><span class="y">2023.10.18</span><span class="t"><a href="https://n.news.naver.com/article/082/0001237404">경마장·미군기지… 질곡의 100년 넘은 부산시민공원의 모든 것</a><span class="m">EP.13 부산시민공원</span></span></li>
-          <li><span class="y">2023.10.27</span><span class="t"><a href="https://n.news.naver.com/article/082/0001238885">허운영 전 하야리아 시민공원 범시민운동본부 운영위원장</a><span class="m">WHO(後)</span></span></li>
-          <li><span class="y">2023.11.14</span><span class="t"><a href="https://n.news.naver.com/article/082/0001241648">'스포츠 변방국' 편견을 메치다…대한민국 최초 올림픽 금 양정모</a><span class="m">EP.14 양정모</span></span></li>
-          <li><span class="y">2023.11.17</span><span class="t"><a href="https://n.news.naver.com/article/082/0001242254">애국가 들리던 순간 울컥했죠 대한민국 최초의 올림픽 금메달 양정모</a><span class="m">WHO(後)</span></span></li>
+  <section class="ed-sec ed-sec--warm ed-sec--last" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Articles</span>
+          <h2>기사 (26건)</h2>
+        </div>
+      </div>
+      <ul class="ledger ledger--date">
+        <li><span class="yr">2023.04.05</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001206062">무쇠팔 최동원이 던진 건 공이 아니라 진심이었다</a><span class="item-sub">EP.1 최동원</span></div></li>
+        <li><span class="yr">2023.04.05</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001206061">"부산엑스포, 함 해 보입시더" 최동원이 여는 '부산피디아'</a><span class="item-sub">연재 시작 기사</span></div></li>
+        <li><span class="yr">2023.04.19</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001208312">부산어묵, 피란민 허기 달래며 변신… 부산과 함께한 국민 먹거리</a><span class="item-sub">EP.2 부산어묵</span></div></li>
+        <li><span class="yr">2023.04.28</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001209834">"어묵의 가능성은 무궁무진" 삼진어묵 박용준 대표</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.05.08</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001211262">[영상] 젊은 영화인 열정·김동호의 뚝심…아시아 최고 영화제 꽃피우다</a><span class="item-sub">EP.3 BIFF</span></div></li>
+        <li><span class="yr">2023.05.12</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001211992">부산에 영화제? 미쳤다고 했죠 BIFF 전 이사장 김동호</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.05.17</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001212832">[영상] 수단의 슈바이처, 이태석 신부가 톤즈로 간 이유</a><span class="item-sub">EP.4 이태석</span></div></li>
+        <li><span class="yr">2023.05.26</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001214314">'추적 60분' PD가 '울지마 톤즈'를 찍은 이유… 이태석재단 구수환 이사장</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.05.31</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001214950">바다 위 흉물에서 랜드마크로, 부산 부의 지도 바꾼 '뷰'</a><span class="item-sub">EP.5 광안대교</span></div></li>
+        <li><span class="yr">2023.06.07</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001216042">Q. 광안대교는 언제 무너져요?… 조창국 전 광안대로 건설사업소장</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.06.14</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001217222">[영상] 부산 밀면 감칠맛 비법은 피란민의 억척스러운 삶</a><span class="item-sub">EP.6 부산밀면</span></div></li>
+        <li><span class="yr">2023.06.23</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001218693">100년 전통 밀면집은 식초를 넣을까? 내호냉면 4대 사장 유재우</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.06.28</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001219527">임진년 시월 이순신이 부산을 공격했다, 역사가 바뀌었다</a><span class="item-sub">EP.7 부산대첩</span></div></li>
+        <li><span class="yr">2023.07.13</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001222005">가난한 환자가 도망가도록 병원 뒷문 열어준 '바보 의사' 장기려</a><span class="item-sub">EP.8 장기려</span></div></li>
+        <li><span class="yr">2023.07.21</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001223317">"남 먼저 생각하는 '장기려 정신' 퍼지길" 장기려 손자 장여구 교수</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.07.31</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001224847">문학소녀가 독립 운동을 하게 된 이유는?</a><span class="item-sub">EP.9 박차정</span></div></li>
+        <li><span class="yr">2023.08.05</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001225647">박차정 의사는 절대 사회주의가 아닙니다 강대민 교수</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.08.10</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001226550">[영상] 일제 군수공장 방화하려다 착혈 고문 시달린 애국지사 이광우</a><span class="item-sub">EP.10 이광우</span></div></li>
+        <li><span class="yr">2023.08.16</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001227419">독립운동가 아버지를 고문한 친일 경찰을 쫓다… 동구문화원 이상국 위원</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.09.07</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001231213">2030부산엑스포 무대가 될 부산항 북항의 모든 것</a><span class="item-sub">EP.11 북항</span></div></li>
+        <li><span class="yr">2023.09.15</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001232514">'부산항 전도사' 이용득 부산세관박물관장</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.09.20</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001233400">"쾅하는 소리와 함께 사람들이 쓸려 나갔죠"</a><span class="item-sub">EP.12 돗대산 추락사고</span></div></li>
+        <li><span class="yr">2023.10.18</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001237404">경마장·미군기지… 질곡의 100년 넘은 부산시민공원의 모든 것</a><span class="item-sub">EP.13 부산시민공원</span></div></li>
+        <li><span class="yr">2023.10.27</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001238885">허운영 전 하야리아 시민공원 범시민운동본부 운영위원장</a><span class="item-sub">WHO(後)</span></div></li>
+        <li><span class="yr">2023.11.14</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001241648">'스포츠 변방국' 편견을 메치다…대한민국 최초 올림픽 금 양정모</a><span class="item-sub">EP.14 양정모</span></div></li>
+        <li><span class="yr">2023.11.17</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001242254">애국가 들리던 순간 울컥했죠 대한민국 최초의 올림픽 금메달 양정모</a><span class="item-sub">WHO(後)</span></div></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 11월 12일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>

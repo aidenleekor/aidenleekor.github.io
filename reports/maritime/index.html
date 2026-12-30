@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -154,36 +154,49 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/" aria-current="page">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container">
-  <a class="back" href="/reports/">보도 목록</a>
-  <h1>해양대 실습생 의문의 죽음</h1>
-  <p class="plan-meta">2020.02 – 2020.08 · 기사 12건</p>
-  <p>승선 실습 중 숨진 한국해양대 실습생 사건의 경위를 추적하고, 실습 제도의 문제를 짚었습니다.</p>
-</div>
+<section class="sub-hero">
+  <div class="wrap">
+    <a class="back-link" href="/reports/">← 보도 목록</a>
+    <h1>해양대 실습생 의문의 죽음</h1>
+    <p class="plan-meta">2020.02 – 2020.08 · 기사 12건</p>
+    <p class="sub-hero-lead">승선 실습 중 숨진 한국해양대 실습생 사건의 경위를 추적하고, 실습 제도의 문제를 짚었습니다.</p>
 
-<main class="container">
+  </div>
+</section>
 
-  <section class="sec" id="print">
-    <h2>지면</h2>
-    <div class="sec-body">
+<main>
+  <section class="ed-sec" id="print">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Print Edition</span>
+          <h2>지면</h2>
+        </div>
+      </div>
       <div class="prints">
         <a href="/images/plans/maritime-1.jpg"><img src="/images/plans/maritime-1.jpg" alt="해양대 실습생 의문의 죽음 지면 1" width="1041" height="1270" loading="lazy"></a>
         <a href="/images/plans/maritime-2.jpg"><img src="/images/plans/maritime-2.jpg" alt="해양대 실습생 의문의 죽음 지면 2" width="1201" height="574" loading="lazy"></a>
@@ -191,29 +204,39 @@
     </div>
   </section>
 
-  <section class="sec" id="articles">
-    <h2>기사</h2>
-    <div class="sec-body">
-      <ul class="rows wide">
-          <li><span class="y">2020.02.10</span><span class="t"><a href="https://n.news.naver.com/article/082/0000980093">해외실습 떠난 한국해양대생 열사병 의심 증세로 사망</a></span></li>
-          <li><span class="y">2020.02.11</span><span class="t"><a href="https://n.news.naver.com/article/082/0000980335">해양대생 승선 실습 중 사망 ‘미스터리’</a></span></li>
-          <li><span class="y">2020.02.11</span><span class="t"><a href="https://n.news.naver.com/article/082/0000980330">고열·구토 위급 상황, 13시간 배 안에서 무슨 일이…해양대 실습생 사망 미스터리</a></span></li>
-          <li><span class="y">2020.02.12</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0000980617">사경 헤맨 바다 위 11시간, “엄마” 만 애타게 불렀다</a></span></li>
-          <li><span class="y">2020.02.13</span><span class="t"><a href="https://n.news.naver.com/article/082/0000980877">해수부·교육부·대학, 대책 미루는 새 ‘판박이 사고’ 되풀이</a></span></li>
-          <li><span class="y">2020.02.13</span><span class="t"><a href="https://n.news.naver.com/article/082/0000980872">'사망 해양대생' 14일 부산으로 ‘슬픈 귀향’… 검찰·해경, 수사 본격 착수</a></span></li>
-          <li><span class="y">2020.02.16</span><span class="t"><a href="https://n.news.naver.com/article/082/0000981313">“승선 실습비 25년째 한 달 30만 원… 허드렛일 도맡아”</a></span></li>
-          <li><span class="y">2020.02.17</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0000981658">“승선 실습 중 숨지는 비극, 우리 승원이가 마지막이길”</a></span></li>
-          <li><span class="y">2020.02.18</span><span class="t"><a href="https://n.news.naver.com/article/082/0000981949">“승선 실습 부조리 이젠 끊어야” 국회도 대책 마련 나서</a></span></li>
-          <li><span class="y">2020.02.20</span><span class="t"><a href="https://n.news.naver.com/article/082/0000982558">“학교 실습선만 타도 실무 익힐 수 있도록 수준 높여야”</a></span></li>
-          <li><span class="y">2020.03.05</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0000986419">‘해양대 실습생 죽음’ 선샤인호 선장 9일 국내 소환</a></span></li>
-          <li><span class="y">2020.08.19</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0001023100">“학교가 책임 회피” 실습 중 사망 해양대생 유족 소송</a></span></li>
+  <section class="ed-sec ed-sec--warm ed-sec--last" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Articles</span>
+          <h2>기사 (12건)</h2>
+        </div>
+      </div>
+      <ul class="ledger ledger--date">
+        <li><span class="yr">2020.02.10</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000980093">해외실습 떠난 한국해양대생 열사병 의심 증세로 사망</a></div></li>
+        <li><span class="yr">2020.02.11</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000980335">해양대생 승선 실습 중 사망 ‘미스터리’</a></div></li>
+        <li><span class="yr">2020.02.11</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000980330">고열·구토 위급 상황, 13시간 배 안에서 무슨 일이…해양대 실습생 사망 미스터리</a></div></li>
+        <li><span class="yr">2020.02.12</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0000980617">사경 헤맨 바다 위 11시간, “엄마” 만 애타게 불렀다</a></div></li>
+        <li><span class="yr">2020.02.13</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000980877">해수부·교육부·대학, 대책 미루는 새 ‘판박이 사고’ 되풀이</a></div></li>
+        <li><span class="yr">2020.02.13</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000980872">'사망 해양대생' 14일 부산으로 ‘슬픈 귀향’… 검찰·해경, 수사 본격 착수</a></div></li>
+        <li><span class="yr">2020.02.16</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000981313">“승선 실습비 25년째 한 달 30만 원… 허드렛일 도맡아”</a></div></li>
+        <li><span class="yr">2020.02.17</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0000981658">“승선 실습 중 숨지는 비극, 우리 승원이가 마지막이길”</a></div></li>
+        <li><span class="yr">2020.02.18</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000981949">“승선 실습 부조리 이젠 끊어야” 국회도 대책 마련 나서</a></div></li>
+        <li><span class="yr">2020.02.20</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0000982558">“학교 실습선만 타도 실무 익힐 수 있도록 수준 높여야”</a></div></li>
+        <li><span class="yr">2020.03.05</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0000986419">‘해양대 실습생 죽음’ 선샤인호 선장 9일 국내 소환</a></div></li>
+        <li><span class="yr">2020.08.19</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0001023100">“학교가 책임 회피” 실습 중 사망 해양대생 유족 소송</a></div></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 11월 12일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>

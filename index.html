@@ -16,7 +16,7 @@
 <meta name="naver-site-verification" content="c5cf4d7480654f7ff447c4e1ea0d71ca9dee46cf" />
 <meta name="naver-site-verification" content="a5ac45f8cd6b7f498f481765cfcb14f3e5ad8f41" />
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="ko_KR">
@@ -61,7 +61,7 @@
       "url": "https://sangbae.com/",
       "name": "이상배 | 부산일보 기자 · 『산복빨래방』 공동 저자",
       "inLanguage": "ko",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-30",
       "mainEntity": {
         "@id": "https://sangbae.com/#person"
       },
@@ -137,6 +137,24 @@
         "https://www.threads.com/@baesang2_"
       ],
       "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Gen AI: Unlock Foundational Concepts",
+          "credentialCategory": "certificate",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Google Skills"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Gen AI: Beyond the Chatbot",
+          "credentialCategory": "certificate",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Google Skills"
+          }
+        },
         {
           "@type": "EducationalOccupationalCredential",
           "name": "Elements of AI",
@@ -334,75 +352,388 @@
 </script>
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/" aria-current="page">홈</a></li>
         <li><a href="/reports/">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="hero container">
-  <div class="id">
-    <img class="avatar" src="/images/lee-sangbae-busan-ilbo-reporter.jpg" alt="부산일보 이상배 기자 프로필 사진" title="부산일보 이상배 기자" width="800" height="800" fetchpriority="high">
-    <div>
-      <h1>이상배</h1>
-      <p class="tagline">부산일보 기자 · 『산복빨래방』 공동 저자</p>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head">
+        <h1 class="hero-title">안녕하세요,<br>이상배입니다.</h1>
+        <p class="hero-role">부산일보 기자 · 『산복빨래방』 공동 저자</p>
+      </div>
+
+      <figure class="portrait-card">
+        <div class="portrait-frame">
+          <img src="/images/lee-sangbae-busan-ilbo-reporter.jpg" alt="부산일보 이상배 기자 프로필 사진" title="부산일보 이상배 기자" width="800" height="800" fetchpriority="high">
+        </div>
+      </figure>
+
+      <div class="hero-body">
+        <p class="hero-lead">지역의 이야기를 듣고 기록합니다. 부산 산복도로에 무료 빨래방을 열고 주민 곁에 머문 ‘산복빨래방’으로 한국기자상과 한국신문상을 받았습니다. 최근에는 일과 글쓰기에 AI를 활용하는 법도 함께 고민하고 있습니다.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary copy-btn" data-copy="sangbae@busan.com" aria-live="polite">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span class="copy-label">sangbae@busan.com</span>
+          </button>
+        </div>
+
+        <nav class="hero-social" aria-label="외부 채널">
+          <a href="https://media.naver.com/journalist/082/72835" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg>
+            네이버 기자 홈
+          </a>
+          <a href="https://www.threads.com/@baesang2_" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>
+            스레드
+          </a>
+          <a href="https://blog.naver.com/bangsaelee" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            블로그
+          </a>
+          <a href="https://www.instagram.com/baesang2_" rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+            인스타그램
+          </a>
+        </nav>
+      </div>
     </div>
   </div>
+</section>
 
-  <p class="lead">지역의 이야기를 듣고 기록합니다. 부산 산복도로에 무료 빨래방을 차려 주민 곁에 머문 ‘산복빨래방’으로 한국기자상을 받았습니다. 최근에는 AI 교육과 활용에도 관심을 두고 있습니다.</p>
-
-  <div class="cta">
-    <a class="btn copy-btn" href="mailto:sangbae@busan.com" data-copy="sangbae@busan.com" aria-live="polite"><svg class="mail-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="copy-label">sangbae@busan.com</span></a>
-    <nav class="pills" aria-label="SNS"><a class="pill-th" href="https://www.threads.com/@baesang2_" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>스레드</a><a href="https://media.naver.com/journalist/082/72835" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg>기자 홈</a><a href="https://blog.naver.com/bangsaelee" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>블로그</a><a href="https://www.instagram.com/baesang2_" rel="me"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>인스타</a></nav>
+<section class="stats-strip" aria-label="주요 이력 요약">
+  <div class="wrap">
+    <ul class="stats-grid">
+      <li>
+        <span class="stat-num">6<small>개</small></span>
+        <span class="stat-label">한국기자상 · 한국신문상 등 수상</span>
+      </li>
+      <li>
+        <span class="stat-num">35<small>+</small></span>
+        <span class="stat-label">주요 기획 · 단독 보도</span>
+      </li>
+      <li>
+        <span class="stat-num">44<small>회</small></span>
+        <span class="stat-label">학교 · 기관 · 언론사 강연</span>
+      </li>
+      <li>
+        <span class="stat-num" data-cred-count>19<small>개</small></span>
+        <span class="stat-label">AI 교육 과정 수료</span>
+      </li>
+    </ul>
   </div>
+</section>
 
+<main>
+  <section class="ed-sec" id="reports">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">01 / Journalism</span>
+          <h2>대표 보도</h2>
+        </div>
+        <a class="sec-more" href="/reports/"><span>보도 전체 보기</span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
 
-</div>
+      <article class="lead-story">
+        <a class="lead-story-media" href="/reports/sanbok/">
+          <img src="/images/topic-sanbok.jpg" alt="밤의 산복빨래방" width="900" height="600">
+        </a>
+        <div>
+          <div class="story-meta">
+            <span class="story-badge">기획 연재</span>
+            <span>2022.05 – 2022.11</span>
+          </div>
+          <h3><a href="/reports/sanbok/">세탁비는 이야기로 받습니다, 산복빨래방</a></h3>
+          <p>부산 산복도로 호천마을에 무료 빨래방을 열고 6개월 동안 세탁비 대신 주민들의 이야기를 받아 기록했습니다. 취재 과정을 담은 기사 24건과 영상 39편으로 한국기자상 등 6개 언론상을 받았습니다.</p>
+          <ul class="story-chips">
+            <li>한국기자상</li>
+            <li>한국신문상</li>
+            <li>기사 24건 · 영상 39편</li>
+          </ul>
+          <a class="story-link" href="/reports/sanbok/">기획 보도 자세히 보기 →</a>
+        </div>
+      </article>
 
-<main class="container">
+      <div class="scoops-grid">
+        <a class="scoop-card" href="https://n.news.naver.com/article/082/0001326665?type=journalists">
+          <div class="scoop-thumb">
+            <img src="/images/reports/scoop-embezzle-2025.jpg" alt="부산시교육청 전경" width="600" height="400" loading="lazy">
+          </div>
+          <div>
+            <div class="scoop-meta"><span class="scoop-tag">단독</span><span>2025.05</span></div>
+            <h3>부산 교육청 공무원이 최소 8억 횡령해 도박</h3>
+            <p>공금 약 8억 원이 9개월 동안 빠져나가도록 알아채지 못한 교육청 회계 감시의 허점을 밝혔습니다.</p>
+          </div>
+        </a>
 
-  <section class="sec" id="awards">
-    <h2>수상</h2>
-    <div class="sec-body">
-      <ul class="rows">
-        <li><span class="y">2023</span><span class="t"><a href="https://n.news.naver.com/mnews/article/082/0001196720?sid=102">한국기자상</a><span class="m">한국기자협회</span></span></li>
-        <li><span class="y">2023</span><span class="t"><a href="https://n.news.naver.com/mnews/article/082/0001204311?sid=102">한국신문상</a><span class="m">한국신문협회</span></span></li>
-        <li><span class="y">2022</span><span class="t"><a href="https://n.news.naver.com/mnews/article/082/0001186678?sid=102">제14회 한국기독언론대상 최우수상</a><span class="m">한국기독언론인연합회</span></span></li>
-        <li><span class="y">2022</span><span class="t"><a href="https://n.news.naver.com/article/082/0001182412?sid=102">지역신문 컨퍼런스 대상</a><span class="m">지역신문발전위원회</span></span></li>
-        <li><span class="y">2022</span><span class="t"><a href="https://n.news.naver.com/mnews/article/127/0000033305?sid=102">제386회 이달의 기자상</a><span class="m">한국기자협회 · 지역 기획보도 부문</span></span></li>
-        <li><span class="y">2022</span><span class="t"><a href="https://n.news.naver.com/mnews/article/082/0001184803?sid=102">제26회 일경언론상 대상</a><span class="m">일경언론문화재단</span></span></li>
-      </ul>
+        <a class="scoop-card" href="https://n.news.naver.com/article/082/0001040037">
+          <div class="scoop-thumb">
+            <img src="/images/reports/scoop-gimhae-2020.jpg" alt="김해공항 인근 부산 강서구 일대 항공 사진" width="600" height="400" loading="lazy">
+          </div>
+          <div>
+            <div class="scoop-meta"><span class="scoop-tag">단독</span><span>2020.11</span></div>
+            <h3>“김해공항 소음 피해 배상하라” 법원 첫 판결</h3>
+            <p>항공기 소음 피해를 정부가 인근 주민에게 배상하라는 첫 판결을 전했습니다.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="awards-box" id="awards">
+        <p class="sub-label">주요 수상 이력</p>
+        <ul class="awards-grid">
+          <li>
+            <span class="yr">2023</span>
+            <a href="https://n.news.naver.com/mnews/article/082/0001196720?sid=102">
+              <span class="aw-title">한국기자상</span>
+              <span class="aw-org">한국기자협회</span>
+            </a>
+          </li>
+          <li>
+            <span class="yr">2023</span>
+            <a href="https://n.news.naver.com/mnews/article/082/0001204311?sid=102">
+              <span class="aw-title">한국신문상</span>
+              <span class="aw-org">한국신문협회</span>
+            </a>
+          </li>
+          <li>
+            <span class="yr">2022</span>
+            <a href="https://n.news.naver.com/mnews/article/082/0001186678?sid=102">
+              <span class="aw-title">제14회 한국기독언론대상 최우수상</span>
+              <span class="aw-org">한국기독언론인연합회</span>
+            </a>
+          </li>
+          <li>
+            <span class="yr">2022</span>
+            <a href="https://n.news.naver.com/article/082/0001182412?sid=102">
+              <span class="aw-title">지역신문 컨퍼런스 대상</span>
+              <span class="aw-org">지역신문발전위원회</span>
+            </a>
+          </li>
+          <li>
+            <span class="yr">2022</span>
+            <a href="https://n.news.naver.com/mnews/article/127/0000033305?sid=102">
+              <span class="aw-title">제386회 이달의 기자상</span>
+              <span class="aw-org">한국기자협회 · 지역 기획보도 부문</span>
+            </a>
+          </li>
+          <li>
+            <span class="yr">2022</span>
+            <a href="https://n.news.naver.com/mnews/article/082/0001184803?sid=102">
+              <span class="aw-title">제26회 일경언론상 대상</span>
+              <span class="aw-org">일경언론문화재단</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-sec ed-sec--warm" id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">02 / Book</span>
+          <h2>책</h2>
+        </div>
+      </div>
+
+      <div class="book-layout">
+        <div class="book-cover-wrap">
+          <img src="/images/book-sanbok.jpg" alt="『세탁비는 이야기로 받습니다, 산복빨래방』 표지" width="440" height="600" loading="lazy">
+        </div>
+        <div class="book-head">
+          <h3 class="book-quote">세탁비는 이야기로 받습니다, 산복빨래방</h3>
+          <p class="book-meta">김준용·이상배 지음 · 남해의봄날 · 2023</p>
+          <div class="book-honor">
+            <img src="/images/onebook-busan.png" alt="원북원부산 로고" width="120" height="120" loading="lazy">
+            <div>
+              <strong>2024 원북원부산 올해의 책</strong>
+              <span>부산광역시 · 일반 부문</span>
+            </div>
+          </div>
+        </div>
+        <div class="book-foot">
+          <p class="book-desc">부산일보 기자 2명과 PD 2명이 부산 산복도로 호천마을에 무료 빨래방을 열고, 6개월 동안 주민들의 이야기를 기록했습니다. 세탁기가 돌아가는 시간 동안 나눈 산복도로 이웃들의 삶과 취재 뒷이야기를 한 권에 담았습니다.</p>
+          <div class="book-links">
+            <a href="https://store.kyobobook.co.kr/person/detail/1000247904">교보문고 저자 페이지 →</a>
+            <a href="https://www.yes24.com/product/author/428084">예스24 저자 페이지 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-sec" id="lectures">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">03 / Lectures</span>
+          <h2>강연</h2>
+        </div>
+        <a class="sec-more" href="/lectures/"><span>강연 전체 보기 (44건)</span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+
+      <div class="lec-layout">
+        <div class="lec-photos">
+          <figure class="lec-main">
+            <img src="/images/hero-lecture-2026-09.jpg" alt="2026년 부산광역시교육청 언어영재교육원에서 산복빨래방을 이야기하는 이상배 기자" width="1600" height="900" loading="lazy">
+            <figcaption>2026 부산광역시교육청 언어영재교육원</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/field-bookfair-stage.jpg" alt="2023 서울국제도서전 『산복빨래방』 북토크" width="900" height="675" loading="lazy">
+            <figcaption>2023 서울국제도서전</figcaption>
+          </figure>
+          <figure>
+            <img src="/images/topic-career.jpg" alt="부산동여자고등학교 진로 특강 현장" width="900" height="600" loading="lazy">
+            <figcaption>2026 부산동여자고등학교</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <p class="lec-intro">산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용을 주제로 2020년부터 학교, 도서관, 공공기관, 언론사에서 40여 차례 이야기했습니다.</p>
+
+          <ul class="topic-pills">
+            <li>
+              <strong>산복빨래방</strong>
+              <span>지역 저널리즘과 주민 곁에 머문 6개월</span>
+            </li>
+            <li>
+              <strong>기자 진로</strong>
+              <span>현장에서 취재하고 글 쓰는 사람의 하루</span>
+            </li>
+            <li>
+              <strong>AI 실무 활용</strong>
+              <span>직장인·언론인·학생을 위한 시연 중심 교육</span>
+            </li>
+          </ul>
+
+          <div class="lec-recent">
+            <p class="sub-label">최근 강연</p>
+            <ul class="ed-rows">
+              <li>
+                <span class="yr">2026</span>
+                <div>
+                  <strong>기자의 시선으로 배우는 이야기의 힘</strong>
+                  <span>지산고등학교 특강</span>
+                </div>
+              </li>
+              <li>
+                <span class="yr">2026</span>
+                <div>
+                  <strong>빨래를 핑계로, 주민 곁에 머물다</strong>
+                  <span>부산광역시 적극행정 담당자 워크숍</span>
+                </div>
+              </li>
+              <li>
+                <span class="yr">2026</span>
+                <div>
+                  <strong>이야기는 어디에나 있다: 취재하고, 글 쓰는 사람들</strong>
+                  <span>부산동여자고등학교 진로 특강</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- CREDENTIALS:START (build_credentials.py가 만듦, 직접 고치지 말 것) -->
-  <section class="sec" id="ai-education">
-    <h2>자격·수료</h2>
-    <div class="sec-body">
-      <div>
-        <ul class="rows noyear">
-          <li><span class="t org"><svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2.5a8 8 0 1 1 0 16a8 8 0 1 1 0-16ZM4.8 14.6a2.9 2.9 0 1 1 0 5.8a2.9 2.9 0 1 1 0-5.8Z"/></svg><span><a class="cert-popup" href="https://certificates.mooc.fi/validate/ki4piub1c3d" target="_blank" rel="noopener">Elements of AI</a> (University of Helsinki) 수료</span></span></li>
-          <li><span class="t org"><svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg><span><a href="/credentials/#anthropic">Anthropic Claude Academy 과정 13개 수료</a></span></span></li>
-          <li><span class="t org"><svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span><a href="/credentials/#openai">OpenAI Academy 과정 3개 수료</a></span></span></li>
-        </ul>
-        <p class="cred-more"><a href="/credentials/">전체 수료 이력 보기 (17건)</a></p>
+  <section class="ed-sec ed-sec--last" id="ai-education">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">04 / AI &amp; Education</span>
+          <h2>AI 활용 · 수료</h2>
+        </div>
+        <a class="sec-more" href="/credentials/"><span>전체 수료 이력 보기 (19건)</span><span class="more-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+
+      <div class="ai-layout">
+        <div class="ai-panel">
+          <div>
+            <p class="kicker">Journalism × AI</p>
+            <h3>현장의 언어로 푸는 <br>실무 AI 활용</h3>
+            <p>취재·편집 현장에서 직접 써 본 생성형 AI와 에이전트 워크플로를 바탕으로, 언론사·공공기관·학교에서 바로 적용할 수 있는 시연 중심 강연과 스터디를 진행합니다.</p>
+          </div>
+          <ul class="ai-tags">
+            <li>부산일보 사내 AI 시연·스터디</li>
+            <li>AI 미디어 포럼 발표</li>
+            <li>전국언론노조 간담회 패널</li>
+          </ul>
+        </div>
+
+        <div class="cred-card">
+          <ul class="cred-list">
+            <li>
+              <div class="cred-item">
+                <svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>
+                <div>
+                  <a href="/credentials/#anthropic">Anthropic Claude Academy</a>
+                  <small>Claude Code · MCP · AI Fluency 등</small>
+                </div>
+              </div>
+              <span class="cred-count">13개 과정 수료</span>
+            </li>
+            <li>
+              <div class="cred-item">
+                <svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>
+                <div>
+                  <a href="/credentials/#openai">OpenAI Academy</a>
+                  <small>Agents and Workflows · Applied AI Foundations</small>
+                </div>
+              </div>
+              <span class="cred-count">3개 과정 수료</span>
+            </li>
+            <li>
+              <div class="cred-item">
+                <svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+                <div>
+                  <a href="/credentials/#google">Google Skills</a>
+                  <small>Generative AI Leader Learning Path</small>
+                </div>
+              </div>
+              <span class="cred-count">2개 과정 수료</span>
+            </li>
+            <li>
+              <div class="cred-item">
+                <svg class="org-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2.5a8 8 0 1 1 0 16a8 8 0 1 1 0-16ZM4.8 14.6a2.9 2.9 0 1 1 0 5.8a2.9 2.9 0 1 1 0-5.8Z"/></svg>
+                <div>
+                  <a class="cert-popup" href="https://certificates.mooc.fi/validate/ki4piub1c3d" target="_blank" rel="noopener">Elements of AI</a>
+                  <small>University of Helsinki</small>
+                </div>
+              </div>
+              <span class="cred-count">수료 인증 ↗</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
   <script>
-  // 수료증 링크는 현재 탭을 두고 작은 새 창으로 연다(창이 막히면 새 탭으로 열림)
   document.querySelectorAll('a.cert-popup').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var w = Math.min(960, screen.availWidth - 40), h = Math.min(700, screen.availHeight - 80);
@@ -412,108 +743,48 @@
   });
   </script>
   <!-- CREDENTIALS:END -->
-
-  <section class="sec" id="reports">
-    <h2>대표 보도</h2>
-    <div class="sec-body">
-      <ul class="feat-list">
-        <li><a href="/reports/sanbok/">
-          <img src="/images/topic-sanbok.jpg" alt="밤의 산복빨래방" width="900" height="600" loading="lazy">
-          <div><span class="y">2022 · 기획 연재</span><b>세탁비는 이야기로 받습니다, 산복빨래방</b><p>산복도로에 무료 빨래방을 열고 6개월 동안 주민 이야기를 기록했습니다.</p></div>
-        </a></li>
-        <li><a href="https://n.news.naver.com/article/082/0001326665?type=journalists">
-          <img src="/images/reports/scoop-embezzle-2025.jpg" alt="부산시교육청 전경" width="600" height="400" loading="lazy">
-          <div><span class="y">2025</span><b>[단독] 부산 교육청 공무원이 최소 8억 횡령해 도박</b><p>공금 약 8억 원이 9개월 동안 빠져나가도록 알아채지 못한 교육청 회계 감시의 허점을 밝혔습니다.</p></div>
-        </a></li>
-        <li><a href="https://n.news.naver.com/article/082/0001040037">
-          <img src="/images/reports/scoop-gimhae-2020.jpg" alt="김해공항 인근 부산 강서구 일대 항공 사진" width="600" height="400" loading="lazy">
-          <div><span class="y">2020</span><b>[단독] “김해공항 소음 피해 배상하라” 법원 첫 판결</b><p>항공기 소음 피해를 정부가 인근 주민에게 배상하라는 첫 판결을 전했습니다.</p></div>
-        </a></li>
-      </ul>
-      <p style="margin-top:24px"><a class="more" href="/reports/">보도 전체 보기</a></p>
-    </div>
-  </section>
-
-  <section class="sec" id="book">
-    <h2>책</h2>
-    <div class="sec-body">
-      <div class="book">
-        <img src="/images/book-sanbok.jpg" alt="『세탁비는 이야기로 받습니다, 산복빨래방』 표지" width="440" height="600" loading="lazy">
-        <div>
-          <h3>세탁비는 이야기로 받습니다, 산복빨래방</h3>
-          <p class="meta">김준용·이상배 지음 · 남해의봄날 · 2023</p>
-          <p class="desc">부산일보 기자 2명과 PD 2명이 부산 산복도로 호천마을에 무료 빨래방을 열고, 6개월 동안 주민들의 이야기를 기록했습니다.</p>
-          <p class="meta award-line"><img src="/images/onebook-busan.png" alt="원북원부산 로고" width="120" height="120" loading="lazy"><span>2024 원북원부산 올해의 책(일반 부문)</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="lectures">
-    <h2>강연</h2>
-    <div class="sec-body">
-      <div class="lec-gallery">
-        <figure class="lec-main"><img src="/images/hero-lecture-2026-09.jpg" alt="2026년 부산광역시교육청 언어영재교육원에서 산복빨래방을 이야기하는 이상배 기자" width="1600" height="900" loading="lazy"><figcaption>2026 부산광역시교육청 언어영재교육원</figcaption></figure>
-        <figure><img src="/images/field-bookfair-stage.jpg" alt="2023 서울국제도서전 『산복빨래방』 북토크" width="900" height="675" loading="lazy"><figcaption>2023 서울국제도서전</figcaption></figure>
-        <figure><img src="/images/topic-career.jpg" alt="부산동여자고등학교 진로 특강 현장" width="900" height="600" loading="lazy"><figcaption>2026 부산동여자고등학교</figcaption></figure>
-      </div>
-      <div>
-        <p class="lec-intro">산복빨래방과 지역 저널리즘, 기자 진로, 업무용 AI 활용을 주제로 2020년부터 학교, 도서관, 공공기관, 언론사에서 40여 차례 이야기했습니다.</p>
-        <p class="label" style="margin-top:28px">최근 강연</p>
-        <ul class="rows">
-          <li><span class="y">2026</span><span class="t">기자의 시선으로 배우는 이야기의 힘<span class="m">지산고등학교 특강</span></span></li>
-          <li><span class="y">2026</span><span class="t">빨래를 핑계로, 주민 곁에 머물다<span class="m">부산광역시 적극행정 담당자 워크숍</span></span></li>
-          <li><span class="y">2026</span><span class="t">이야기는 어디에나 있다: 취재하고, 글 쓰는 사람들<span class="m">부산동여자고등학교 진로 특강</span></span></li>
-        </ul>
-        <p style="margin-top:20px"><a class="more" href="/lectures/">강연 전체 보기</a></p>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer class="container">
-  <p><a href="/profile/">약력</a> · 최종 업데이트 2026년 12월 18일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
-  // 이메일 버튼: 누르면 주소를 복사하고 잠시 '복사되었습니다'로 바뀐다
-  (function () {
-    var btn = document.querySelector('.copy-btn');
-    if (!btn) return;
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
     var text = btn.getAttribute('data-copy');
     var labelEl = btn.querySelector('.copy-label') || btn;
-    var label = labelEl.textContent;
+    var original = labelEl.textContent;
     var timer;
     function fallbackCopy() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', '');
       ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) {}
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
       return ok;
     }
     function done() {
-      labelEl.textContent = '복사되었습니다';
+      labelEl.textContent = '이메일이 복사되었습니다';
       btn.classList.add('is-copied');
       clearTimeout(timer);
       timer = setTimeout(function () {
-        labelEl.textContent = label;
+        labelEl.textContent = original;
         btn.classList.remove('is-copied');
-      }, 1600);
+      }, 1800);
     }
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
+    btn.addEventListener('click', function () {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy()) done(); });
-      } else if (fallbackCopy()) {
-        done();
-      } else {
-        window.location.href = btn.getAttribute('href');
-      }
+      } else if (fallbackCopy()) { done(); }
+      else { window.location.href = 'mailto:' + text; }
     });
-  })();
+  });
 </script>
 </body>
 </html>

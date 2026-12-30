@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="이상배">
 <meta name="author" content="이상배">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="이상배 기자">
@@ -118,36 +118,49 @@
 }
 </script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container">
-    <a class="brand" href="/"><img src="/assets/logo.svg" alt="이상배" width="185" height="18"></a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="이상배 홈">
+      <img src="/assets/logo.svg" alt="이상배" width="185" height="18">
+    </a>
     <nav aria-label="주요 메뉴">
-      <ul class="tabs">
+      <ul class="nav-links">
         <li><a href="/">홈</a></li>
         <li><a href="/reports/" aria-current="page">보도</a></li>
         <li><a href="/lectures/">강연</a></li>
+        <li><a href="/profile/">약력</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-head container">
-  <a class="back" href="/reports/">보도 목록</a>
-  <h1>존엄한 죽음, 공영장례</h1>
-  <p class="plan-meta">2021.08 – 2021.10 · 기사 8건</p>
-  <p>무연고 사망자 10명 중 7명에게 연고가 있었다는 사실을 밝히고, 부산의 공영장례제 도입 과정까지 따라갔습니다.</p>
-</div>
+<section class="sub-hero">
+  <div class="wrap">
+    <a class="back-link" href="/reports/">← 보도 목록</a>
+    <h1>존엄한 죽음, 공영장례</h1>
+    <p class="plan-meta">2021.08 – 2021.10 · 기사 8건</p>
+    <p class="sub-hero-lead">무연고 사망자 10명 중 7명에게 연고가 있었다는 사실을 밝히고, 부산의 공영장례제 도입 과정까지 따라갔습니다.</p>
 
-<main class="container">
+  </div>
+</section>
 
-  <section class="sec" id="print">
-    <h2>지면</h2>
-    <div class="sec-body">
+<main>
+  <section class="ed-sec" id="print">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Print Edition</span>
+          <h2>지면</h2>
+        </div>
+      </div>
       <div class="prints">
         <a href="/images/plans/funeral-1.jpg"><img src="/images/plans/funeral-1.jpg" alt="존엄한 죽음, 공영장례 지면 1" width="1016" height="1040" loading="lazy"></a>
         <a href="/images/plans/funeral-2.jpg"><img src="/images/plans/funeral-2.jpg" alt="존엄한 죽음, 공영장례 지면 2" width="1265" height="1134" loading="lazy"></a>
@@ -155,25 +168,35 @@
     </div>
   </section>
 
-  <section class="sec" id="articles">
-    <h2>기사</h2>
-    <div class="sec-body">
-      <ul class="rows wide">
-          <li><span class="y">2021.08.18</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0001114069">부산 무연고 사망 10명 중 7명 ‘연고’ 있었다</a></span></li>
-          <li><span class="y">2021.08.18</span><span class="t"><span class="tag">단독</span><a href="https://n.news.naver.com/article/082/0001114064">죽음마저 홀로, 빈소 없이 ‘처리’… 제대로 눈감지 못하는 이들</a></span></li>
-          <li><span class="y">2021.08.18</span><span class="t"><a href="https://n.news.naver.com/article/082/0001114063">‘무연고 죽음’ 지역 따라 차별받는 마지막 길</a></span></li>
-          <li><span class="y">2021.08.22</span><span class="t"><a href="https://n.news.naver.com/article/082/0001114642">부산 무연고 사망자·저소득 시민도 ‘존엄한 죽음’ 길 열린다</a></span></li>
-          <li><span class="y">2021.08.29</span><span class="t"><a href="https://n.news.naver.com/article/082/0001115922">“연고자가 장애인·미성년자일 때만”… 지원 범위 너무 좁은 부산 공영장례</a></span></li>
-          <li><span class="y">2021.09.06</span><span class="t"><a href="https://n.news.naver.com/article/082/0001117810">쪽방촌 죽음, 마지막 가는 길은 외롭지 않았다</a></span></li>
-          <li><span class="y">2021.09.20</span><span class="t"><a href="https://n.news.naver.com/article/082/0001120212">무연고 사망자 ‘공영장례 조례’ 활성화 돼야</a></span></li>
-          <li><span class="y">2021.10.06</span><span class="t"><a href="https://n.news.naver.com/article/082/0001122081">부산에도 무연고자·저소득층 위한 ‘공영장례제’ 도입된다</a></span></li>
+  <section class="ed-sec ed-sec--warm ed-sec--last" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">Articles</span>
+          <h2>기사 (8건)</h2>
+        </div>
+      </div>
+      <ul class="ledger ledger--date">
+        <li><span class="yr">2021.08.18</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0001114069">부산 무연고 사망 10명 중 7명 ‘연고’ 있었다</a></div></li>
+        <li><span class="yr">2021.08.18</span><div class="item-title"><span class="tag-scoop">단독</span><a href="https://n.news.naver.com/article/082/0001114064">죽음마저 홀로, 빈소 없이 ‘처리’… 제대로 눈감지 못하는 이들</a></div></li>
+        <li><span class="yr">2021.08.18</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001114063">‘무연고 죽음’ 지역 따라 차별받는 마지막 길</a></div></li>
+        <li><span class="yr">2021.08.22</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001114642">부산 무연고 사망자·저소득 시민도 ‘존엄한 죽음’ 길 열린다</a></div></li>
+        <li><span class="yr">2021.08.29</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001115922">“연고자가 장애인·미성년자일 때만”… 지원 범위 너무 좁은 부산 공영장례</a></div></li>
+        <li><span class="yr">2021.09.06</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001117810">쪽방촌 죽음, 마지막 가는 길은 외롭지 않았다</a></div></li>
+        <li><span class="yr">2021.09.20</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001120212">무연고 사망자 ‘공영장례 조례’ 활성화 돼야</a></div></li>
+        <li><span class="yr">2021.10.06</span><div class="item-title"><a href="https://n.news.naver.com/article/082/0001122081">부산에도 무연고자·저소득층 위한 ‘공영장례제’ 도입된다</a></div></li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="container">
-  <p>최종 업데이트 2026년 11월 12일 · © 2026 이상배</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-left">
+      <img src="/assets/logo.svg" alt="이상배" width="140" height="13">
+    </div>
+    <p class="footer-copy">© 2026 이상배. All rights reserved.</p>
+  </div>
 </footer>
 
 </body>
